@@ -14,6 +14,7 @@ Commands:
 1. `python synthetic/generate.py`: writes weekly CSVs and `stores.csv` to `synthetic/`.
 2. Upload to `/Volumes/workspace/default/lakestream/pulse/`, then run `pipelines/lakestream_pulse.sql` in a SQL warehouse.
 3. `python pulse/build.py`: needs the Databricks CLI login; open `pulse/index.html`.
+4. `pip install --group dev`, then the offline CI gates: `ruff check .`, `ruff format --check .`, `python ci/strict.py`, `coverage run -m pytest`. After fixing strict violations, `python ci/strict.py --update` lowers the baseline; it may never grow.
 
 The project was once called LakeStream. The S3 bucket, the volume path and some file names keep that name; don't rename them.
 
@@ -28,8 +29,9 @@ The project was once called LakeStream. The S3 bucket, the volume path and some 
 - Branches: `feat/<ticket-id>-slug` or `fix/<ticket-id>-slug`. `prototype/` and `research/` stay for wayfinder tickets.
 - Commits: imperative sentence-case subject, no prefix, small commits.
 - Open the PR yourself after pushing. The body has the ticket link (`Closes #N`), what changed, and how it was verified. PRs merge with merge commits.
+- Every ready PR auto-merges once CI is green (`automerge.yml` plus the "main requires green CI" ruleset). `Closes #N` then closes the ticket. Open a draft PR to hold a change back.
 - Comment on the ticket with the PR link and the verification result. Never close a ticket by hand; the merge closes it.
-- After a merge, remove the worktree and delete the local and remote branch.
+- After a merge, remove the worktree and delete the local branch. GitHub deletes the remote branch.
 
 ## Definition of done
 
@@ -49,7 +51,7 @@ The change ran against real Databricks data or a real build: run the SQL pipelin
 ## Autonomy
 
 - Without asking: edit files, run read-only SQL and scripts, commit, push the feature branch, open the PR.
-- Ask first: merging, deleting anything, force-pushing, writes outside `workspace.default`.
+- Ask first: merging by hand while CI is red, deleting anything, force-pushing, writes outside `workspace.default`.
 
 ## Hygiene
 

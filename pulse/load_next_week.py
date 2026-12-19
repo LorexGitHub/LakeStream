@@ -7,6 +7,7 @@ python pulse/build.py.
 Run:  python pulse/load_next_week.py           # load one more week
       python pulse/load_next_week.py --reset   # empty the volume folder and tables, start over
 """
+
 import argparse
 import pathlib
 
@@ -26,8 +27,12 @@ REFRESH = [
 
 
 def run_sql(warehouse, statement):
-    res = databricks("api", "post", "/api/2.0/sql/statements",
-                     body={"warehouse_id": warehouse, "statement": statement, "wait_timeout": "50s"})
+    res = databricks(
+        "api",
+        "post",
+        "/api/2.0/sql/statements",
+        body={"warehouse_id": warehouse, "statement": statement, "wait_timeout": "50s"},
+    )
     while res["status"]["state"] in ("PENDING", "RUNNING"):
         res = databricks("api", "get", f"/api/2.0/sql/statements/{res['statement_id']}")
     if res["status"]["state"] != "SUCCEEDED":
@@ -64,8 +69,9 @@ def main():
     databricks("fs", "cp", str(nxt), f"{VOLUME}/{nxt.name}")
     for statement in REFRESH:
         run_sql(warehouse, statement)
-    rows, files = run_sql(warehouse, "SELECT count(*), count(DISTINCT source_file) "
-                                     "FROM workspace.default.pulse_transactions_bronze")[0]
+    rows, files = run_sql(
+        warehouse, "SELECT count(*), count(DISTINCT source_file) FROM workspace.default.pulse_transactions_bronze"
+    )[0]
     print(f"loaded {nxt.name}: bronze now has {rows} rows from {files} files, {len(missing) - 1} weeks left")
 
 

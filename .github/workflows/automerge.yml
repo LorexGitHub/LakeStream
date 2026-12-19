@@ -1,0 +1,21 @@
+# Turn on auto-merge for every ready PR. GitHub merges it (with a merge commit) once the
+# required checks in the "main requires green CI" ruleset pass. "Closes #N" in the body
+# then closes the ticket.
+# It runs as AUTOMERGE_TOKEN, a fine-grained token on this repo: a merge made with
+# GITHUB_TOKEN skips "Closes #N", branch deletion and the CI run on main.
+name: automerge
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  enable:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr merge --auto --merge "$PR_URL"
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}

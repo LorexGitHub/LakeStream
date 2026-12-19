@@ -1,0 +1,19 @@
+{
+  "pipelines/lakestream_pulse.sql|AL01": 7,
+  "pipelines/lakestream_pulse.sql|AL10": 1,
+  "pipelines/lakestream_pulse.sql|AM04": 3,
+  "pipelines/lakestream_pulse.sql|AM05": 1,
+  "pipelines/lakestream_pulse.sql|CP02": 2,
+  "pipelines/lakestream_pulse.sql|CP03": 3,
+  "pipelines/lakestream_pulse.sql|CP04": 6,
+  "pipelines/lakestream_pulse.sql|LT01": 16,
+  "pipelines/lakestream_pulse.sql|LT02": 58,
+  "pipelines/lakestream_pulse.sql|LT09": 6,
+  "pipelines/lakestream_pulse.sql|ST06": 1,
+  "pipelines/lakestream_pulse.sql|ST07": 1,
+  "pulse/build.py|S310": 1,
+  "pulse/build.py|S608": 1,
+  "synthetic/generate.py|PLR2004": 9,
+  "synthetic/generate.py|PTH123": 3,
+  "synthetic/generate.py|S311": 8
+}
