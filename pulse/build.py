@@ -23,7 +23,8 @@ FROM {TABLE} ORDER BY transaction_ts
 def databricks(*args, body=None):
     cli = shutil.which("databricks") or "databricks"
     cmd = [cli, *args] + (["--json", json.dumps(body)] if body else [])
-    return json.loads(subprocess.run(cmd, check=True, capture_output=True, text=True).stdout)
+    out = subprocess.run(cmd, check=True, capture_output=True, text=True).stdout.strip()
+    return json.loads(out) if out[:1] in ("[", "{") else out  # fs cp/rm print plain text
 
 
 def default_warehouse():
