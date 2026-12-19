@@ -7,6 +7,8 @@ import pathlib
 import subprocess
 import tempfile
 
+from PIL import Image
+
 OUT = pathlib.Path(__file__).parent
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 INK, DOT, RED, FG_LIGHT, FG_DARK = "#16181d", "#eceef2", "#e63b2e", "#16181d", "#eceef2"
@@ -115,8 +117,6 @@ def render(svg_text, w, h, out):
 
 
 def main():
-    from PIL import Image  # only the PNG export needs Pillow
-
     for name, text in ASSETS.items():
         (OUT / name).write_text(text, encoding="utf-8")
     for png, (src, w, h) in PNGS.items():

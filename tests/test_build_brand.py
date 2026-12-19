@@ -2,6 +2,7 @@ import pathlib
 
 import build_brand
 import pytest
+from PIL import Image
 
 ASSETS = pathlib.Path(__file__).parent.parent / "assets"
 
@@ -12,8 +13,6 @@ def test_svgs_match_the_committed_brand_files(name):
 
 
 def test_main_writes_every_asset(tmp_path, monkeypatch):
-    from PIL import Image
-
     def render(svg_text, w, h, out):
         Image.new("RGBA", (w, h)).save(out)
 
