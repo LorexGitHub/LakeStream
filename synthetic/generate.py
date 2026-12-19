@@ -46,6 +46,18 @@ FIELDS = ["transaction_id", "transaction_date", "customer_id", "product_id", "pr
           "quantity", "unit_price", "total_amount", "store_location", "payment_method"]
 
 
+def region_of(lon, lat):
+    if lon < -30:
+        return "North America" if lat > 12 else "South America"
+    if lon > 110 and lat < -10:
+        return "Oceania"
+    if lon < 40 and lat > 35:
+        return "Europe"
+    if lon < 52 and lat < 35:
+        return "Africa"
+    return "Asia"
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     names, weights = list(CITIES), [c[2] for c in CITIES.values()]
@@ -69,6 +81,11 @@ def main():
             for r in rows:
                 n += 1
                 out.writerow([f"STX{n:06d}", r[0].strftime("%Y-%m-%d %H:%M:%S"), *r[1:]])
+    with open(OUT.parent / "stores.csv", "w", newline="") as f:
+        out = csv.writer(f)
+        out.writerow(["store_location", "longitude", "latitude", "region"])
+        for city, (lon, lat, _) in CITIES.items():
+            out.writerow([city, lon, lat, region_of(lon, lat)])
     print(f"wrote {n} rows across {WEEKS} weeks and {len(CITIES)} stores to {OUT}")
 
 

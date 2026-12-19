@@ -1,0 +1,42 @@
+store_location,longitude,latitude,region
+London,-0.13,51.51,Europe
+Paris,2.35,48.86,Europe
+Berlin,13.4,52.52,Europe
+Madrid,-3.7,40.42,Europe
+Barcelona,2.17,41.39,Europe
+Rome,12.5,41.9,Europe
+Milan,9.19,45.46,Europe
+Amsterdam,4.9,52.37,Europe
+Brussels,4.35,50.85,Europe
+Vienna,16.37,48.21,Europe
+Prague,14.44,50.08,Europe
+Warsaw,21.01,52.23,Europe
+Munich,11.58,48.14,Europe
+Hamburg,9.99,53.55,Europe
+Zurich,8.54,47.38,Europe
+Copenhagen,12.57,55.68,Europe
+Stockholm,18.07,59.33,Europe
+Oslo,10.75,59.91,Europe
+Dublin,-6.26,53.35,Europe
+Lisbon,-9.14,38.72,Europe
+Budapest,19.04,47.5,Europe
+Athens,23.73,37.98,Europe
+Helsinki,24.94,60.17,Europe
+Lyon,4.84,45.76,Europe
+New York,-74.01,40.71,North America
+Los Angeles,-118.24,34.05,North America
+Chicago,-87.63,41.88,North America
+Toronto,-79.38,43.65,North America
+Mexico City,-99.13,19.43,North America
+Sao Paulo,-46.63,-23.55,South America
+Buenos Aires,-58.38,-34.6,South America
+Tokyo,139.69,35.69,Asia
+Seoul,126.98,37.57,Asia
+Shanghai,121.47,31.23,Asia
+Singapore,103.82,1.35,Asia
+Mumbai,72.88,19.08,Asia
+Dubai,55.27,25.2,Asia
+Sydney,151.21,-33.87,Oceania
+Cape Town,18.42,-33.92,Africa
+Lagos,3.38,6.52,Africa
+Istanbul,28.98,41.01,Europe
