@@ -1,4 +1,9 @@
-<p align="center"><img src="assets/logo.png" width="420" alt="LakeStream"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-full-dark-bg.png">
+    <img src="assets/logo-full-light-bg.png" width="420" alt="LakeStream">
+  </picture>
+</p>
 
 # LakeStream
 
