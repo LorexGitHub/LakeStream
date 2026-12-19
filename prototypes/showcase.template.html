@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LakeStream Live Map</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<style>
+:root{--bg:#0b1220;--fg:#e8eef9;--mut:#8a97ad;--acc:#38bdf8;--card:#131c2e}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:22px 16px 24px}
+.note{position:fixed;top:0;left:0;right:0;background:#facc15;color:#111;font-size:12px;text-align:center;padding:3px;z-index:9}
+h1{font-size:24px;margin:8px 0 2px}.sub{color:var(--mut)}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin:14px 0}
+.big{font-size:38px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 260px;gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:14px;padding:14px}
+.lb div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff10;font-variant-numeric:tabular-nums}
+.legend span{display:inline-flex;align-items:center;gap:5px;margin:4px 10px 0 0;font-size:12px;color:var(--mut)}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ctl{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.ctl button{background:#1e293b;color:var(--fg);border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+.ctl button.on{background:var(--acc);color:#04121f}
+#m{display:block;border-radius:10px;background:#081626}
+.sea{fill:#0c2a44}.grat{fill:none;stroke:#ffffff12;stroke-width:.5}
+.land{fill:#1f3a2e}.border{fill:none;stroke:#6b9a7e;stroke-width:.6}
+.store{fill:#38bdf8;opacity:.9;stroke:#04121f;stroke-width:.8}
+.lbl{fill:#d5e2f5;font-size:10px;paint-order:stroke;stroke:#0c2a44;stroke-width:3px}
+</style></head><body>
+<div class="note">PROTOTYPE: AI-generated synthetic transactions, for showcase only. Amounts in EUR.</div>
+<div class="wrap">
+ <h1>LakeStream, live</h1><div class="sub">Every purchase lights up its store as it lands in the lakehouse.</div>
+ <div class="kpis">
+  <div><div class="big" id="rev">0 €</div><div class="sub">revenue</div></div>
+  <div><div class="big" id="ord">0</div><div class="sub">orders</div></div>
+  <div><div class="big" id="clk" style="font-size:24px;padding-top:10px">-</div><div class="sub">stream clock</div></div>
+ </div>
+ <div class="grid">
+  <div class="card"><svg viewBox="0 0 960 500" width="100%" id="m"></svg><div class="legend" id="lg"></div>
+   <div class="ctl">View <button data-v="world" class="on">World</button><button data-v="europe">Europe</button><button data-v="namerica">North America</button><button data-v="samerica">South America</button><button data-v="asia">Asia</button><button data-v="africa">Africa</button><button data-v="oceania">Oceania</button>
+    </div><div class="ctl">Speed <button data-s="1">1×</button><button data-s="3" class="on">3×</button><button data-s="10">10×</button><button id="pp">Pause</button></div></div>
+  <div class="card"><b id="lbt">Top stores</b><div class="lb" id="lb"></div><br><b>Just sold</b><div class="lb" id="js" style="font-size:13px"></div></div>
+ </div>
+</div>
+<script>
+const D=__DATA__; // {cities:{name:[lon,lat]}, cats:[...], tx:[[ts,cityIdx,catIdx,amount,product],...]}
+const CN=Object.keys(D.cities), COL=['#38bdf8','#34d399','#f472b6','#facc15','#a78bfa','#fb923c','#f87171','#2dd4bf','#e879f9'];
+const W=960,H=500,svg=d3.select('#m'),$=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('de-DE')+' €';
+const proj=d3.geoNaturalEarth1(),path=d3.geoPath(proj);
+const REGIONS={"europe": [[-11, 35], [32, 62]], "namerica": [[-125, 14], [-65, 52]], "samerica": [[-82, -40], [-34, 8]], "asia": [[50, -5], [145, 45]], "africa": [[-18, -36], [52, 37]], "oceania": [[110, -45], [180, -5]]}; // [[west,south],[east,north]]
+const inRegion=(c,[[w,s],[e,n]])=>c[0]>=w&&c[0]<=e&&c[1]>=s&&c[1]<=n;
+const fitOf=v=>v=='world'?{type:'Sphere'}:{type:'MultiPoint',coordinates:REGIONS[v]};
+// in world view, label the big hubs only so labels don't pile up over Europe
+const WORLD_LABELS=new Set(['London','Paris','Berlin','Madrid','Rome','Istanbul','New York','Los Angeles','Mexico City','Sao Paulo','Buenos Aires','Tokyo','Shanghai','Singapore','Mumbai','Dubai','Sydney','Cape Town','Lagos','Toronto']);
+let view='world',land,borders,tot=new Array(CN.length).fill(0);
+const sea=svg.append('path').attr('class','sea'),grat=svg.append('path').attr('class','grat').datum(d3.geoGraticule10());
+const landP=svg.append('path').attr('class','land'),bordP=svg.append('path').attr('class','border');
+const pulses=svg.append('g'),stores=svg.append('g'),labels=svg.append('g');
+const xy=i=>proj(D.cities[CN[i]]);
+function draw(){
+ proj.fitExtent([[6,6],[W-6,H-6]],fitOf(view));
+ sea.attr('d',view=='world'?path({type:'Sphere'}):`M0,0H${W}V${H}H0Z`);
+ grat.attr('d',path);landP.attr('d',path(land));bordP.attr('d',path(borders));
+ stores.selectAll('circle').data(CN).join('circle').attr('class','store').attr('id',(d,i)=>'s'+i)
+  .attr('cx',(d,i)=>xy(i)[0]).attr('cy',(d,i)=>xy(i)[1]);
+ const shown=CN.map((c,i)=>i).filter(i=>view=='world'?WORLD_LABELS.has(CN[i]):inRegion(D.cities[CN[i]],REGIONS[view]));
+ labels.selectAll('text').data(shown).join('text').attr('class','lbl')
+  .attr('x',i=>xy(i)[0]+7).attr('y',i=>xy(i)[1]+3).text(i=>CN[i]);
+ resize();}
+function resize(){const max=Math.max(...tot,1),k=view=='world'?9:14;tot.forEach((v,j)=>$('s'+j)?.setAttribute('r',3+Math.sqrt(v/max)*k))}
+let i=0,rev=0,speed=3,paused=false;
+function pulse(t){const[x,y]=xy(t[1]);
+ pulses.append('circle').attr('cx',x).attr('cy',y).attr('r',3).attr('fill','none').attr('stroke',COL[t[2]%COL.length]).attr('stroke-width',2)
+  .transition().duration(1400).attr('r',6+Math.sqrt(t[3])*(view=='world'?1.4:2.2)).style('opacity',0).remove()}
+function tick(){if(paused)return;
+ for(let k=0;k<speed;k++){if(i>=D.tx.length){i=0;rev=0;tot.fill(0);$('js').innerHTML=''}
+  const t=D.tx[i++];rev+=t[3];tot[t[1]]+=t[3];pulse(t);
+  const el=document.createElement('div');el.innerHTML=`<span>${t[4]} · ${CN[t[1]]}</span><span>${fmt(t[3])}</span>`;$('js').prepend(el);if($('js').children.length>6)$('js').lastChild.remove();}
+ resize();const s=D.tx[i-1][0];
+ $('rev').textContent=fmt(rev);$('ord').textContent=i.toLocaleString('de-DE');$('clk').textContent=`${s.slice(8,10)}.${s.slice(5,7)}.${s.slice(0,4)} ${s.slice(11,16)}`;
+ $('lbt').textContent=view=='world'?'Top stores':'Top stores · '+document.querySelector('[data-v].on').textContent;
+ $('lb').innerHTML=tot.map((v,j)=>[CN[j],v]).filter(([c])=>view=='world'||inRegion(D.cities[c],REGIONS[view])).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,v],r)=>`<div><span>${r+1}. ${c}</span><span>${fmt(v)}</span></div>`).join('')}
+$('lg').innerHTML=D.cats.map((c,i)=>`<span><i style="background:${COL[i%COL.length]}"></i>${c}</span>`).join('');
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x==b))});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x==b));pulses.selectAll('*').remove();draw()});
+$('pp').onclick=()=>{paused=!paused;$('pp').textContent=paused?'Play':'Pause'};
+Promise.resolve(__WORLD__).then(w=>{ // world-atlas 2.0.2 countries-50m, inlined at build
+ land=topojson.feature(w,w.objects.land);borders=topojson.mesh(w,w.objects.countries,(a,b)=>a!==b);
+ draw();setInterval(tick,120)});
+</script></body></html>
