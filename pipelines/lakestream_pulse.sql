@@ -1,4 +1,4 @@
--- LakeStream Pulse: streaming tables and materialized views (Databricks SQL)
+-- Store Atlas Pulse: streaming tables and materialized views (Databricks SQL)
 -- Run each statement in a SQL warehouse; Databricks manages the refreshes.
 -- Source: synthetic data from synthetic/generate.py, uploaded to the volume below.
 -- Upload users_dirty.csv to pulse/users/ as well.
@@ -102,9 +102,9 @@ AS SELECT * FROM (
 QUALIFY row_number() OVER (
   PARTITION BY user_id ORDER BY file_modified_at DESC, ingested_at DESC, signup_date DESC NULLS LAST) = 1;
 
--- Gold: one row per transaction with its map position. LakeStream Pulse reads this table.
+-- Gold: one row per transaction with its map position. Store Atlas Pulse reads this table.
 CREATE OR REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_events
-COMMENT 'Map feed for LakeStream Pulse: transactions joined to store geography'
+COMMENT 'Map feed for Store Atlas Pulse: transactions joined to store geography'
 AS SELECT t.transaction_ts, t.store_location, t.region, s.longitude, s.latitude,
           t.category, t.product_name, t.total_amount
 FROM workspace.default.pulse_transactions_silver t
