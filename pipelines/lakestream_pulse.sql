@@ -4,13 +4,17 @@
 -- Upload users_dirty.csv to pulse/users/ as well.
 -- Writes pulse_* tables to workspace.default, apart from the video-data pipeline.
 
--- Bronze: Auto Loader picks up each new weekly CSV once.
+-- Bronze: Auto Loader picks up each new weekly CSV once. Every column stays a STRING on purpose,
+-- so typing happens in silver; unexpected columns and malformed values land in _rescued_data.
 CREATE OR REFRESH STREAMING TABLE workspace.default.pulse_transactions_bronze
 COMMENT 'Raw synthetic transactions, ingested incrementally from the pulse volume folder'
-AS SELECT *, _metadata.file_name AS source_file
+AS SELECT *,
+  _metadata.file_path AS source_file,
+  _metadata.file_modification_time AS file_modified_at,
+  current_timestamp() AS ingested_at
 FROM STREAM read_files(
   '/Volumes/workspace/default/lakestream/pulse/transactions/',
-  format => 'csv', header => true, schema => '
+  format => 'csv', header => true, rescuedDataColumn => '_rescued_data', schema => '
     transaction_id STRING, transaction_date STRING, customer_id STRING, product_id STRING,
     product_name STRING, category STRING, quantity STRING, unit_price STRING,
     total_amount STRING, store_location STRING, payment_method STRING'
@@ -19,39 +23,63 @@ FROM STREAM read_files(
 -- Bronze: raw users, one row per CSV line. Expects users_dirty.csv in the pulse/users/ folder.
 CREATE OR REFRESH STREAMING TABLE workspace.default.pulse_users_bronze
 COMMENT 'Raw users, ingested incrementally from the pulse volume folder'
-AS SELECT *, _metadata.file_name AS source_file
+AS SELECT *,
+  _metadata.file_path AS source_file,
+  _metadata.file_modification_time AS file_modified_at,
+  current_timestamp() AS ingested_at
 FROM STREAM read_files(
   '/Volumes/workspace/default/lakestream/pulse/users/',
-  format => 'csv', header => true, schema => '
+  format => 'csv', header => true, rescuedDataColumn => '_rescued_data', schema => '
     user_id STRING, first_name STRING, last_name STRING, email STRING,
     signup_date STRING, country STRING, referral_source STRING'
 );
 
--- Silver: typed and checked. Rows that break a rule are dropped and counted in the event log.
-CREATE OR REFRESH STREAMING TABLE workspace.default.pulse_transactions_silver (
+-- Store dimension: coordinates and region for the map.
+CREATE OR REFRESH MATERIALIZED VIEW workspace.default.pulse_dim_stores
+COMMENT 'One row per store with coordinates and region'
+AS SELECT store_location, CAST(longitude AS DOUBLE) AS longitude, CAST(latitude AS DOUBLE) AS latitude, region
+FROM read_files('/Volumes/workspace/default/lakestream/pulse/stores.csv', format => 'csv', header => true);
+
+-- Silver step 1: typed and checked, one row per bronze row that passes. Rows that break a rule
+-- are dropped and counted in the event log. Stores are checked against the store dimension.
+CREATE OR REFRESH STREAMING TABLE workspace.default.pulse_transactions_validated (
   CONSTRAINT valid_id      EXPECT (transaction_id IS NOT NULL)        ON VIOLATION DROP ROW,
   CONSTRAINT valid_time    EXPECT (transaction_ts IS NOT NULL)        ON VIOLATION DROP ROW,
   CONSTRAINT positive_qty  EXPECT (quantity > 0)                      ON VIOLATION DROP ROW,
   CONSTRAINT amount_math   EXPECT (abs(total_amount - quantity * unit_price) < 0.01) ON VIOLATION DROP ROW,
-  CONSTRAINT known_store   EXPECT (store_location IS NOT NULL)        ON VIOLATION DROP ROW
+  CONSTRAINT known_store   EXPECT (region IS NOT NULL)                ON VIOLATION DROP ROW
 )
-COMMENT 'Cleaned synthetic transactions'
+COMMENT 'Typed transactions that pass every rule; may hold several versions of one transaction_id'
 AS SELECT
-  transaction_id,
-  try_to_timestamp(transaction_date, 'yyyy-MM-dd HH:mm:ss') AS transaction_ts,
-  customer_id,
-  product_id,
-  initcap(regexp_replace(trim(product_name), '\\s+', ' ')) AS product_name,
-  category,
-  try_cast(quantity AS INT) AS quantity,
-  try_cast(unit_price AS DECIMAL(10,2)) AS unit_price,
-  try_cast(total_amount AS DECIMAL(12,2)) AS total_amount,
-  trim(store_location) AS store_location,
-  payment_method,
-  source_file
-FROM STREAM workspace.default.pulse_transactions_bronze;
+  trim(b.transaction_id) AS transaction_id,
+  try_to_timestamp(b.transaction_date, 'yyyy-MM-dd HH:mm:ss') AS transaction_ts,
+  b.customer_id,
+  b.product_id,
+  initcap(regexp_replace(trim(b.product_name), '\\s+', ' ')) AS product_name,
+  b.category,
+  try_cast(b.quantity AS INT) AS quantity,
+  try_cast(b.unit_price AS DECIMAL(10,2)) AS unit_price,
+  try_cast(b.total_amount AS DECIMAL(12,2)) AS total_amount,
+  trim(b.store_location) AS store_location,
+  s.region,
+  b.payment_method,
+  b._rescued_data IS NOT NULL AS has_rescued_data,
+  b.source_file,
+  b.file_modified_at,
+  b.ingested_at
+FROM STREAM workspace.default.pulse_transactions_bronze b
+LEFT JOIN workspace.default.pulse_dim_stores s ON trim(b.store_location) = s.store_location;
 
--- Silver: one row per user. signup_date arrives as M/d/yy or M.d.yy; duplicate users keep their latest signup.
+-- Silver step 2: one row per transaction_id. A correction arrives as a new file; the version
+-- from the newest file wins, so a corrected transaction is never counted twice.
+CREATE OR REFRESH MATERIALIZED VIEW workspace.default.pulse_transactions_silver
+COMMENT 'Cleaned transactions, one row per transaction_id (latest file wins)'
+AS SELECT * FROM workspace.default.pulse_transactions_validated
+QUALIFY row_number() OVER (
+  PARTITION BY transaction_id ORDER BY file_modified_at DESC, source_file DESC, ingested_at DESC) = 1;
+
+-- Silver: one row per user_id. signup_date arrives as M/d/yy or M.d.yy. users is a snapshot file,
+-- so the row from the newest file wins; within one file the latest valid signup wins.
 CREATE OR REFRESH MATERIALIZED VIEW workspace.default.pulse_users_silver (
   CONSTRAINT valid_id       EXPECT (user_id IS NOT NULL)                          ON VIOLATION DROP ROW,
   CONSTRAINT valid_signup   EXPECT (signup_date IS NOT NULL)                      ON VIOLATION DROP ROW,
@@ -66,22 +94,18 @@ AS SELECT * FROM (
     lower(trim(email)) AS email,
     coalesce(try_to_date(trim(signup_date), 'M/d/yy'), try_to_date(trim(signup_date), 'M.d.yy')) AS signup_date,
     upper(trim(country)) AS country,
-    lower(trim(referral_source)) AS referral_source
+    lower(trim(referral_source)) AS referral_source,
+    file_modified_at,
+    ingested_at
   FROM workspace.default.pulse_users_bronze
 )
-QUALIFY row_number() OVER (PARTITION BY user_id ORDER BY signup_date DESC NULLS LAST) = 1
-    AND row_number() OVER (PARTITION BY email ORDER BY signup_date DESC NULLS LAST) = 1;
-
--- Store dimension: coordinates and region for the map.
-CREATE OR REFRESH MATERIALIZED VIEW workspace.default.pulse_dim_stores
-COMMENT 'One row per store with coordinates and region'
-AS SELECT store_location, CAST(longitude AS DOUBLE) AS longitude, CAST(latitude AS DOUBLE) AS latitude, region
-FROM read_files('/Volumes/workspace/default/lakestream/pulse/stores.csv', format => 'csv', header => true);
+QUALIFY row_number() OVER (
+  PARTITION BY user_id ORDER BY file_modified_at DESC, ingested_at DESC, signup_date DESC NULLS LAST) = 1;
 
 -- Gold: one row per transaction with its map position. LakeStream Pulse reads this table.
 CREATE OR REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_events
 COMMENT 'Map feed for LakeStream Pulse: transactions joined to store geography'
-AS SELECT t.transaction_ts, t.store_location, s.region, s.longitude, s.latitude,
+AS SELECT t.transaction_ts, t.store_location, t.region, s.longitude, s.latitude,
           t.category, t.product_name, t.total_amount
 FROM workspace.default.pulse_transactions_silver t
 JOIN workspace.default.pulse_dim_stores s USING (store_location);
@@ -89,10 +113,9 @@ JOIN workspace.default.pulse_dim_stores s USING (store_location);
 -- Gold: daily trend by region and category, for the dashboard.
 CREATE OR REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_daily_sales
 COMMENT 'Orders, units and revenue per day, region and category'
-AS SELECT CAST(t.transaction_ts AS DATE) AS sale_date, s.region, t.category,
+AS SELECT CAST(t.transaction_ts AS DATE) AS sale_date, t.region, t.category,
           count(*) AS orders, sum(t.quantity) AS units, sum(t.total_amount) AS revenue
 FROM workspace.default.pulse_transactions_silver t
-JOIN workspace.default.pulse_dim_stores s USING (store_location)
 GROUP BY ALL;
 
 -- Gold: one row per customer with lifetime spend and user attributes.
