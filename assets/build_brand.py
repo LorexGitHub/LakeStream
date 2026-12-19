@@ -2,7 +2,11 @@
 
 Run: python assets/build_brand.py   (PNG export needs Microsoft Edge installed)
 """
-import pathlib, subprocess, tempfile
+
+import pathlib
+import subprocess
+import tempfile
+
 from PIL import Image
 
 OUT = pathlib.Path(__file__).parent
@@ -37,16 +41,22 @@ def tile(stores, x0=0, y0=0, size=100):
             cx, cy = pad + x * cell + cell / 2, oy + y * cell + cell / 2
             if store:
                 r = cell * 0.55
-                parts.append(f'<rect x="{cx-r:.2f}" y="{cy-r:.2f}" width="{2*r:.2f}" height="{2*r:.2f}" rx="{r*.25:.2f}" fill="{RED}"/>')
+                parts.append(
+                    f'<rect x="{cx - r:.2f}" y="{cy - r:.2f}" width="{2 * r:.2f}" height="{2 * r:.2f}" '
+                    f'rx="{r * 0.25:.2f}" fill="{RED}"/>'
+                )
             else:
-                parts.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{cell*.36:.2f}" fill="{DOT}"/>')
+                parts.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{cell * 0.36:.2f}" fill="{DOT}"/>')
     s = size / 100
     return f'<g transform="translate({x0} {y0}) scale({s})">{"".join(parts)}</g>'
 
 
 def word(x, y, fg, size=64):
-    return (f'<text x="{x}" y="{y}" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" '
-            f'font-size="{size}" letter-spacing="-1"><tspan fill="{fg}">Store</tspan> <tspan fill="{RED}">Atlas</tspan></text>')
+    return (
+        f'<text x="{x}" y="{y}" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" '
+        f'font-size="{size}" letter-spacing="-1"><tspan fill="{fg}">Store</tspan> '
+        f'<tspan fill="{RED}">Atlas</tspan></text>'
+    )
 
 
 def svg(w, h, body):
@@ -56,14 +66,24 @@ def svg(w, h, body):
 ASSETS = {
     "icon.svg": svg(100, 100, tile(ICON_STORES)),
     "logo.svg": svg(100, 100, tile(LOGO_STORES)),
-    "logo-full-light-bg.svg": svg(440, 250, tile(LOGO_STORES, 145, 10, 150) + word(220, 232, FG_LIGHT).replace("<text", '<text text-anchor="middle"')),
-    "logo-full-dark-bg.svg": svg(440, 250, tile(LOGO_STORES, 145, 10, 150) + word(220, 232, FG_DARK).replace("<text", '<text text-anchor="middle"')),
+    "logo-full-light-bg.svg": svg(
+        440,
+        250,
+        tile(LOGO_STORES, 145, 10, 150) + word(220, 232, FG_LIGHT).replace("<text", '<text text-anchor="middle"'),
+    ),
+    "logo-full-dark-bg.svg": svg(
+        440,
+        250,
+        tile(LOGO_STORES, 145, 10, 150) + word(220, 232, FG_DARK).replace("<text", '<text text-anchor="middle"'),
+    ),
     "wordmark-light-bg.svg": svg(420, 90, word(0, 66, FG_LIGHT)),
     "wordmark-dark-bg.svg": svg(420, 90, word(0, 66, FG_DARK)),
 }
 PNGS = {  # png name: (svg, width, height)
-    "icon.png": ("icon.svg", 512, 512), "icon-512.png": ("icon.svg", 512, 512),
-    "icon-192.png": ("icon.svg", 192, 192), "icon-32.png": ("icon.svg", 32, 32),
+    "icon.png": ("icon.svg", 512, 512),
+    "icon-512.png": ("icon.svg", 512, 512),
+    "icon-192.png": ("icon.svg", 192, 192),
+    "icon-32.png": ("icon.svg", 32, 32),
     "logo.png": ("logo.svg", 512, 512),
     "logo-full-light-bg.png": ("logo-full-light-bg.svg", 880, 500),
     "logo-full-dark-bg.png": ("logo-full-dark-bg.svg", 880, 500),
@@ -75,15 +95,35 @@ PNGS = {  # png name: (svg, width, height)
 def render(svg_text, w, h, out):
     with tempfile.TemporaryDirectory() as tmp:
         page = pathlib.Path(tmp, "p.html")
-        page.write_text(f'<html><body style="margin:0;background:transparent">'
-                        f'{svg_text.replace("<svg ", f"<svg style=\"display:block;width:{w}px;height:{h}px\" ", 1)}</body></html>', encoding="utf-8")
-        subprocess.run([EDGE, "--headless", "--disable-gpu", "--hide-scrollbars", "--default-background-color=00000000",
-                        f"--window-size={w},{h}", f"--screenshot={out}", page.as_uri()], check=True, capture_output=True)
+        page.write_text(
+            f'<html><body style="margin:0;background:transparent">'
+            f"{svg_text.replace('<svg ', f'<svg style="display:block;width:{w}px;height:{h}px" ', 1)}</body></html>",
+            encoding="utf-8",
+        )
+        subprocess.run(
+            [
+                EDGE,
+                "--headless",
+                "--disable-gpu",
+                "--hide-scrollbars",
+                "--default-background-color=00000000",
+                f"--window-size={w},{h}",
+                f"--screenshot={out}",
+                page.as_uri(),
+            ],
+            check=True,
+            capture_output=True,
+        )
 
 
-for name, text in ASSETS.items():
-    (OUT / name).write_text(text, encoding="utf-8")
-for png, (src, w, h) in PNGS.items():
-    render(ASSETS[src], w, h, OUT / png)
-Image.open(OUT / "icon-512.png").save(OUT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
-print("built", len(ASSETS), "svg,", len(PNGS), "png, favicon.ico")
+def main():
+    for name, text in ASSETS.items():
+        (OUT / name).write_text(text, encoding="utf-8")
+    for png, (src, w, h) in PNGS.items():
+        render(ASSETS[src], w, h, OUT / png)
+    Image.open(OUT / "icon-512.png").save(OUT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    print("built", len(ASSETS), "svg,", len(PNGS), "png, favicon.ico")
+
+
+if __name__ == "__main__":
+    main()

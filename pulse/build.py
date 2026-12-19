@@ -3,6 +3,7 @@
 Uses your Databricks CLI login (`databricks auth login`) and a SQL warehouse.
 Run: python pulse/build.py [--warehouse <id>]
 """
+
 import argparse
 import json
 import pathlib
@@ -34,9 +35,18 @@ def default_warehouse():
 
 
 def fetch_rows(warehouse):
-    res = databricks("api", "post", "/api/2.0/sql/statements", body={
-        "warehouse_id": warehouse, "statement": QUERY, "wait_timeout": "50s",
-        "disposition": "INLINE", "format": "JSON_ARRAY"})
+    res = databricks(
+        "api",
+        "post",
+        "/api/2.0/sql/statements",
+        body={
+            "warehouse_id": warehouse,
+            "statement": QUERY,
+            "wait_timeout": "50s",
+            "disposition": "INLINE",
+            "format": "JSON_ARRAY",
+        },
+    )
     while res["status"]["state"] in ("PENDING", "RUNNING"):
         res = databricks("api", "get", f"/api/2.0/sql/statements/{res['statement_id']}")
     if res["status"]["state"] != "SUCCEEDED":
@@ -61,19 +71,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--warehouse", help="SQL warehouse id (default: first running warehouse)")
     rows = fetch_rows(ap.parse_args().warehouse or default_warehouse())
+    payload = to_payload(rows)
+    html = (HERE / "template.html").read_text(encoding="utf-8")
+    html = html.replace("__WORLD__", world_atlas()).replace("__DATA__", json.dumps(payload, separators=(",", ":")))
+    (HERE / "index.html").write_text(html, encoding="utf-8")
+    print(f"{len(payload['tx'])} transactions from {TABLE}, {len(payload['cities'])} stores -> {HERE / 'index.html'}")
 
+
+def to_payload(rows):
+    """Shape gold_pulse_events rows into the compact JSON the map reads: stores and categories become indexes."""
     cities = {}
     for _, store, region, lon, lat, *_ in rows:
         cities.setdefault(store, [float(lon), float(lat), region])
     names, cats = list(cities), sorted({r[5] for r in rows})
-    tx = [[ts, names.index(store), cats.index(cat), float(amount), product]
-          for ts, store, _, _, _, cat, product, amount in rows]
-
-    data = json.dumps({"cities": cities, "cats": cats, "tx": tx}, separators=(",", ":"))
-    html = (HERE / "template.html").read_text(encoding="utf-8")
-    html = html.replace("__WORLD__", world_atlas()).replace("__DATA__", data)
-    (HERE / "index.html").write_text(html, encoding="utf-8")
-    print(f"{len(tx)} transactions from {TABLE}, {len(cities)} stores -> {HERE / 'index.html'}")
+    tx = [
+        [ts, names.index(store), cats.index(cat), float(amount), product]
+        for ts, store, _, _, _, cat, product, amount in rows
+    ]
+    return {"cities": cities, "cats": cats, "tx": tx}
 
 
 if __name__ == "__main__":
