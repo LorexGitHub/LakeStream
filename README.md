@@ -1,8 +1,8 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center"><img src="assets/logo.png" width="420" alt="LakeStream"></p>
 
-# databricks-project
+# LakeStream
 
-A hands-on Databricks data engineering project using sample transaction and user data.
+A hands-on Databricks data engineering project using sample transaction and user data stored in Amazon S3.
 
 ## Inspiration
 
@@ -10,5 +10,5 @@ This project is inspired by the [Data Engineering](https://github.com/AlexTheAna
 
 ## Contents
 
-- `transactions_2025_01_*.csv`: weekly transaction files
+- `transactions/`: weekly transaction files
 - `users_dirty.csv`: user data for cleaning exercises
