@@ -1,4 +1,4 @@
-"""Build LakeStream Pulse (pulse/index.html) from the gold_pulse_events table.
+"""Build Store Atlas Pulse (pulse/index.html) from the gold_pulse_events table.
 
 Uses your Databricks CLI login (`databricks auth login`) and a SQL warehouse.
 Run: python pulse/build.py [--warehouse <id>]

@@ -1,13 +1,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-full-dark-bg.png">
-    <img src="assets/logo-full-light-bg.png" width="420" alt="LakeStream">
+    <img src="assets/logo-full-light-bg.png" width="420" alt="Store Atlas">
   </picture>
 </p>
 
-# LakeStream
+# Store Atlas
 
 A hands-on Databricks data engineering project using sample transaction and user data stored in Amazon S3.
+
+The project started as LakeStream, so the S3 bucket, the volume path (`/Volumes/workspace/default/lakestream`) and some file names still use that name.
 
 ## Inspiration
 
@@ -18,7 +20,7 @@ This project is inspired by the [Data Engineering](https://github.com/AlexTheAna
 - `transactions/`: weekly transaction files
 - `users_dirty.csv`: user data for cleaning exercises
 
-## LakeStream Pulse
+## Store Atlas Pulse
 
 A live world map where every purchase pulses on its store, with World and per-continent views. It runs on synthetic data (seeded, 9,700 transactions across 41 stores), kept apart from the video datasets above.
 
