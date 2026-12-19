@@ -14,6 +14,7 @@ Commands:
 1. `python synthetic/generate.py`: writes weekly CSVs and `stores.csv` to `synthetic/`.
 2. Upload to `/Volumes/workspace/default/lakestream/pulse/`, then run `pipelines/lakestream_pulse.sql` in a SQL warehouse.
 3. `python pulse/build.py`: needs the Databricks CLI login; open `pulse/index.html`.
+4. `pip install --group dev`, then the offline CI gates: `ruff check .`, `ruff format --check .`, `python ci/strict.py`, `coverage run -m pytest`. After fixing strict violations, `python ci/strict.py --update` lowers the baseline; it may never grow.
 
 The project was once called LakeStream. The S3 bucket, the volume path and some file names keep that name; don't rename them.
 
