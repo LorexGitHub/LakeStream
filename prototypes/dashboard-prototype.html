@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LakeStream dashboard PROTOTYPE</title>
+<style>
+body{font:14px system-ui;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}
+h1{margin:0 0 4px}small{color:#94a3b8}
+.tag{background:#b45309;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px}
+.kpis{display:flex;gap:12px;margin:16px 0}.k{background:#1e293b;padding:12px 16px;border-radius:8px;flex:1}
+.k b{display:block;font-size:24px}.grid{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.c{background:#1e293b;border-radius:8px;padding:12px}.c h3{margin:0 0 8px;font-size:13px;color:#94a3b8}
+.row{display:flex;align-items:center;margin:3px 0;font-size:12px}.row span:first-child{width:130px}
+.bar{background:#38bdf8;height:12px;border-radius:2px;margin-right:6px}
+select{background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:4px}
+td,th{padding:3px 8px;text-align:right;font-size:12px}th{color:#94a3b8}td:first-child,th:first-child{text-align:left}
+</style></head><body>
+<h1>LakeStream <span class="tag">PROTOTYPE</span></h1><small>Draft gold tables · 2025-01-06 → 2025-01-26 · 150 transactions</small>
+<div style="margin:12px 0">Store: <select id="store" onchange="draw()"><option>All</option></select> (filter only affects store panel in this draft)</div>
+<div class="kpis" id="kpis"></div>
+<div class="grid"><div class="c"><h3>Daily revenue (gold_daily_sales)</h3><svg id="line" width="100%" height="200" viewBox="0 0 640 200"></svg></div>
+<div class="c"><h3>Revenue by store (gold_store_sales)</h3><div id="stores"></div></div>
+<div class="c"><h3>Top products by revenue (gold_product_sales)</h3><div id="prods"></div></div>
+<div class="c"><h3>Revenue by category</h3><div id="cats"></div>
+<h3 style="margin-top:12px">Payment method mix</h3><div id="pay"></div></div></div>
+<script>
+const daily=[["01-06",14,49,1549.84],["01-07",7,18,380.14],["01-08",4,13,176.63],["01-09",5,15,440.89],["01-10",6,23,868.05],["01-11",5,8,167.46],["01-12",9,22,667.78],["01-13",3,11,739.89],["01-14",7,16,480.84],["01-15",10,31,858.58],["01-16",9,31,870.25],["01-17",7,19,687.68],["01-18",9,28,497.08],["01-19",5,14,400.94],["01-20",8,31,643.32],["01-21",3,14,416.21],["01-22",10,38,913.42],["01-23",7,13,300.41],["01-24",5,15,523.42],["01-25",9,29,1518.24],["01-26",8,24,650.80]];
+const prod=[["Wireless Mouse","Electronics",849.66],["Usb-c Cable","Electronics",300],["Mechanical Keyboard","Electronics",2429.73],["Notebook","Office Supplies",263.25],["Ballpoint Pen Pack","Office Supplies",305.64],["Coffee Mug","Kitchen",314.79],["Water Bottle","Kitchen",479.76],["Desk Lamp","Home",621],["Phone Charger","Electronics",985.42],["Backpack","Accessories",1749.65],["T-shirt","Apparel",774],["Running Shoes","Apparel",2639.67],["Yoga Mat","Fitness",779.74],["Protein Bar","Food",59.76],["Headphones","Electronics",1199.8]];
+const st=[["Atlanta","Credit Card",4,535.9],["Atlanta","Google Pay",3,91.99],["Atlanta","Debit Card",11,598.85],["Atlanta","Apple Pay",5,707.32],["Atlanta","Cash",4,393.68],["Charleston","Credit Card",5,343.2],["Charleston","Apple Pay",4,214.4],["Charleston","Cash",2,244.94],["Charleston","Debit Card",9,1450.74],["Charleston","Google Pay",3,358.89],["Dallas","Apple Pay",4,610.13],["Dallas","Google Pay",4,251.44],["Dallas","Cash",9,1084.8],["Dallas","Debit Card",4,277.89],["Dallas","Credit Card",5,130.92],["Nashville","Cash",7,592.76],["Nashville","Apple Pay",4,317.93],["Nashville","Google Pay",3,111.43],["Nashville","Debit Card",3,166.4],["Nashville","Credit Card",3,174.48]];
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),f$=n=>"$"+n.toLocaleString(undefined,{maximumFractionDigits:0});
+const group=(a,k,v)=>Object.entries(a.reduce((m,x)=>(m[k(x)]=(m[k(x)]||0)+v(x),m),{})).sort((a,b)=>b[1]-a[1]);
+const bars=(id,rows)=>{const m=rows[0][1];document.getElementById(id).innerHTML=rows.map(([n,v])=>`<div class=row><span>${n}</span><div class=bar style="width:${v/m*140}px"></div>${f$(v)}</div>`).join("")};
+const sel=document.getElementById("store");[...new Set(st.map(x=>x[0]))].forEach(s=>sel.add(new Option(s)));
+function draw(){const rev=sum(daily,d=>d[3]),tx=sum(daily,d=>d[1]);
+kpis.innerHTML=[["Revenue",f$(rev)],["Transactions",tx],["Units",sum(daily,d=>d[2])],["Avg order","$"+(rev/tx).toFixed(2)]].map(([a,b])=>`<div class=k><small>${a}</small><b>${b}</b></div>`).join("");
+const mx=Math.max(...daily.map(d=>d[3]));line.innerHTML=`<polyline fill=none stroke="#38bdf8" stroke-width=2 points="${daily.map((d,i)=>`${20+i*30},${180-d[3]/mx*160}`).join(" ")}"/>`+daily.map((d,i)=>i%3==0?`<text x=${20+i*30} y=198 fill="#94a3b8" font-size=10>${d[0]}</text>`:"").join("");
+const s=sel.value;bars("stores",group(st.filter(x=>s=="All"||x[0]==s),x=>x[0],x=>x[3]));
+bars("prods",prod.map(p=>[p[0],p[2]]).sort((a,b)=>b[1]-a[1]).slice(0,8));bars("cats",group(prod,p=>p[1],p=>p[2]));
+bars("pay",group(st.filter(x=>s=="All"||x[0]==s),x=>x[1],x=>x[3]))}
+draw();
+</script></body></html>
