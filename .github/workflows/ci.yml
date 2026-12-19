@@ -1,0 +1,94 @@
+# Offline merge gates: a PR merges only when every job here passes.
+# Nothing here talks to Databricks; the real-data run comes later, on merge to main.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  # unclebob's tools, pinned like ibbun pins them.
+  CRAPPER_SHA: 6fd92c4c9bcc56efb64a2f8743d5a2993bcfd42d
+  DRYER_SHA: 66ff6d21a42c04afcad89c78a80066176d1294b0
+
+jobs:
+  static:
+    name: ruff, sqlfluff, strict ratchet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v6
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - run: pip install -q --upgrade pip && pip install -q --group dev
+      - run: ruff check .
+      - run: ruff format --check .
+      - name: The pipeline SQL parses as Databricks SQL
+        run: sqlfluff parse pipelines/ > /dev/null
+      - name: Strict rules against the shrinking baseline
+        run: python ci/strict.py --base-ref origin/${{ github.base_ref || 'main' }}
+
+  test:
+    name: pytest with coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - run: pip install -q --upgrade pip && pip install -q --group dev
+      - run: coverage run -m pytest
+      - run: coverage report --fail-under=90
+
+  ub-gates:
+    name: crapper, dryer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v6
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - run: pip install -q --upgrade pip && pip install -q --group dev
+      - name: Cache crapper's tree-sitter parsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/tree-sitter-language-pack
+          key: tree-sitter-parsers-${{ env.CRAPPER_SHA }}
+      - name: Install crapper and dryer
+        # tree-sitter-language-pack 2.0.0 dropped `download`, which both tools import.
+        run: |
+          for tool in crapper:$CRAPPER_SHA dryer:$DRYER_SHA; do
+            name=${tool%%:*}; sha=${tool#*:}
+            git init -q "../$name"
+            git -C "../$name" fetch -q --depth 1 "https://github.com/unclebob/$name" "$sha"
+            git -C "../$name" checkout -q FETCH_HEAD
+          done
+          python -m venv ../ub
+          ../ub/bin/pip install -q -e ../crapper -e ../dryer 'tree-sitter-language-pack<2'
+      - name: Coverage as LCOV for crapper
+        run: coverage run -m pytest -q && coverage lcov -o coverage/lcov.info
+      - name: Show this change to --changed
+        # crapper reads --changed from `git status`. A soft reset to the merge base
+        # leaves every file the PR adds or edits staged.
+        run: |
+          base=${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+          git reset -q --soft "$(git merge-base "$base" HEAD)"
+          git status --short
+      - name: crapper --changed (fails at CRAP 10 or above)
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if ../ub/bin/python -m crapper --changed --use-existing-coverage --threshold 9.99 2>&1 | tee crapper.log; then exit 0; fi
+            grep -q DownloadError crapper.log || exit 1
+            echo "parser download failed (attempt $attempt); retrying"; sleep $((attempt * 30))
+          done
+          exit 1
+      - name: dryer (fails on any duplicate pair at 0.8)
+        run: |
+          ../ub/bin/python -m dryer --threshold 0.8 pulse synthetic ci assets tests | tee dryer.log
+          grep -q "No duplicate candidates found" dryer.log
