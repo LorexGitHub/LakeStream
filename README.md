@@ -17,3 +17,11 @@ This project is inspired by the [Data Engineering](https://github.com/AlexTheAna
 
 - `transactions/`: weekly transaction files
 - `users_dirty.csv`: user data for cleaning exercises
+
+## LakeStream Pulse
+
+A live world map where every purchase pulses on its store, with World and per-continent views. It runs on synthetic data (seeded, 9,700 transactions across 41 stores), kept apart from the video datasets above.
+
+1. `python synthetic/generate.py` writes weekly CSVs and `stores.csv` to `synthetic/`.
+2. Upload them to `/Volumes/workspace/default/lakestream/pulse/` and run `pipelines/lakestream_pulse.sql` in a SQL warehouse: Auto Loader bronze, silver with data quality expectations, and the `gold_pulse_events` map feed.
+3. `python pulse/build.py` reads `gold_pulse_events` with your Databricks CLI login and writes `pulse/index.html`. Open it in a browser.
