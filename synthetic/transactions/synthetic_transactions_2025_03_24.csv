@@ -1,910 +1,927 @@
 transaction_id,transaction_date,customer_id,product_id,product_name,category,quantity,unit_price,total_amount,store_location,payment_method
-STX008792,2025-03-24 08:13:20,C5566,P014,Protein Bar,Food,2,2.49,4.98,Chicago,Credit Card
-STX008793,2025-03-24 08:18:41,C4932,P010,Backpack,Accessories,3,49.99,149.97,Sao Paulo,Mobile Pay
-STX008794,2025-03-24 08:42:35,C6273,P015,Headphones,Electronics,1,59.99,59.99,London,Mobile Pay
-STX008795,2025-03-24 09:04:58,C1635,P011,T-Shirt,Apparel,2,18.0,36.0,Istanbul,Mobile Pay
-STX008796,2025-03-24 09:14:31,C9994,P013,Yoga Mat,Fitness,1,29.99,29.99,Seoul,Debit Card
-STX008797,2025-03-24 09:32:04,C1129,P002,USB-C Cable,Electronics,2,12.5,25.0,Helsinki,Credit Card
-STX008798,2025-03-24 09:48:18,C8853,P015,Headphones,Electronics,1,59.99,59.99,Rome,Debit Card
-STX008799,2025-03-24 10:03:38,C2077,P011,T-Shirt,Apparel,2,18.0,36.0,Munich,Debit Card
-STX008800,2025-03-24 10:09:15,C5615,P002,USB-C Cable,Electronics,5,12.5,62.5,Lyon,Debit Card
-STX008801,2025-03-24 10:34:05,C2591,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Hamburg,Debit Card
-STX008802,2025-03-24 10:35:36,C2910,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,London,Debit Card
-STX008803,2025-03-24 10:36:41,C5120,P013,Yoga Mat,Fitness,2,29.99,59.98,Tokyo,Mobile Pay
-STX008804,2025-03-24 10:58:00,C8877,P010,Backpack,Accessories,3,49.99,149.97,Madrid,Debit Card
-STX008805,2025-03-24 10:59:05,C4700,P012,Running Shoes,Apparel,1,79.99,79.99,New York,Mobile Pay
-STX008806,2025-03-24 10:59:43,C5270,P011,T-Shirt,Apparel,2,18.0,36.0,Mumbai,Credit Card
-STX008807,2025-03-24 11:19:14,C6598,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Shanghai,Debit Card
-STX008808,2025-03-24 11:45:48,C9241,P013,Yoga Mat,Fitness,2,29.99,59.98,Lyon,Debit Card
-STX008809,2025-03-24 11:58:30,C5729,P013,Yoga Mat,Fitness,1,29.99,29.99,Barcelona,Debit Card
-STX008810,2025-03-24 12:00:40,C9706,P014,Protein Bar,Food,1,2.49,2.49,London,Debit Card
-STX008811,2025-03-24 12:02:16,C7779,P007,Water Bottle,Kitchen,3,19.99,59.97,Prague,Credit Card
-STX008812,2025-03-24 12:13:03,C7339,P006,Coffee Mug,Kitchen,4,14.99,59.96,Warsaw,Debit Card
-STX008813,2025-03-24 12:14:12,C6491,P015,Headphones,Electronics,3,59.99,179.97,Tokyo,Mobile Pay
-STX008814,2025-03-24 12:16:25,C1598,P011,T-Shirt,Apparel,3,18.0,54.0,Shanghai,Debit Card
-STX008815,2025-03-24 12:34:40,C6878,P015,Headphones,Electronics,3,59.99,179.97,Amsterdam,Cash
-STX008816,2025-03-24 12:36:26,C3053,P011,T-Shirt,Apparel,2,18.0,36.0,Sao Paulo,Debit Card
-STX008817,2025-03-24 12:38:08,C3126,P010,Backpack,Accessories,1,49.99,49.99,Los Angeles,Debit Card
-STX008818,2025-03-24 12:49:47,C5587,P002,USB-C Cable,Electronics,1,12.5,12.5,Hamburg,Debit Card
-STX008819,2025-03-24 12:54:19,C3364,P011,T-Shirt,Apparel,2,18.0,36.0,Warsaw,Credit Card
-STX008820,2025-03-24 12:54:53,C6324,P008,Desk Lamp,Home,1,34.5,34.5,Mumbai,Credit Card
-STX008821,2025-03-24 12:55:47,C9555,P007,Water Bottle,Kitchen,1,19.99,19.99,Singapore,Debit Card
-STX008822,2025-03-24 12:55:53,C4101,P013,Yoga Mat,Fitness,5,29.99,149.95,Singapore,Mobile Pay
-STX008823,2025-03-24 12:56:11,C4453,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Singapore,Debit Card
-STX008824,2025-03-24 12:59:15,C6083,P013,Yoga Mat,Fitness,2,29.99,59.98,Mumbai,Debit Card
-STX008825,2025-03-24 13:04:11,C4353,P015,Headphones,Electronics,1,59.99,59.99,Mexico City,Credit Card
-STX008826,2025-03-24 13:06:03,C7169,P010,Backpack,Accessories,2,49.99,99.98,Tokyo,Credit Card
-STX008827,2025-03-24 13:14:03,C5460,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Seoul,Debit Card
-STX008828,2025-03-24 13:15:35,C4239,P012,Running Shoes,Apparel,1,79.99,79.99,Shanghai,Credit Card
-STX008829,2025-03-24 13:20:35,C1892,P002,USB-C Cable,Electronics,1,12.5,12.5,Singapore,Cash
-STX008830,2025-03-24 13:30:47,C8808,P015,Headphones,Electronics,1,59.99,59.99,London,Debit Card
-STX008831,2025-03-24 13:44:25,C2149,P012,Running Shoes,Apparel,1,79.99,79.99,Vienna,Debit Card
-STX008832,2025-03-24 13:47:31,C8719,P013,Yoga Mat,Fitness,4,29.99,119.96,Mexico City,Credit Card
-STX008833,2025-03-24 13:48:31,C1693,P006,Coffee Mug,Kitchen,2,14.99,29.98,Mexico City,Debit Card
-STX008834,2025-03-24 13:54:03,C5904,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Dublin,Debit Card
-STX008835,2025-03-24 14:04:47,C9035,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Sao Paulo,Mobile Pay
-STX008836,2025-03-24 14:54:33,C9744,P007,Water Bottle,Kitchen,1,19.99,19.99,Oslo,Credit Card
-STX008837,2025-03-24 15:16:09,C6558,P004,Notebook,Office Supplies,1,6.75,6.75,Milan,Debit Card
-STX008838,2025-03-24 15:26:36,C1394,P001,Wireless Mouse,Electronics,3,24.99,74.97,Munich,Debit Card
-STX008839,2025-03-24 15:38:57,C1287,P008,Desk Lamp,Home,2,34.5,69.0,Stockholm,Debit Card
-STX008840,2025-03-24 15:52:01,C6746,P009,Phone Charger,Electronics,2,16.99,33.98,Buenos Aires,Debit Card
-STX008841,2025-03-24 15:59:43,C3118,P008,Desk Lamp,Home,3,34.5,103.5,Sao Paulo,Credit Card
-STX008842,2025-03-24 16:04:03,C1476,P002,USB-C Cable,Electronics,2,12.5,25.0,Budapest,Debit Card
-STX008843,2025-03-24 16:05:51,C9125,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Lisbon,Mobile Pay
-STX008844,2025-03-24 16:17:07,C1096,P002,USB-C Cable,Electronics,2,12.5,25.0,Lisbon,Mobile Pay
-STX008845,2025-03-24 16:39:28,C6506,P004,Notebook,Office Supplies,2,6.75,13.5,Tokyo,Mobile Pay
-STX008846,2025-03-24 16:42:05,C7062,P007,Water Bottle,Kitchen,1,19.99,19.99,Oslo,Debit Card
-STX008847,2025-03-24 16:42:57,C3476,P001,Wireless Mouse,Electronics,1,24.99,24.99,Tokyo,Mobile Pay
-STX008848,2025-03-24 16:45:56,C9752,P010,Backpack,Accessories,1,49.99,49.99,Los Angeles,Cash
-STX008849,2025-03-24 16:57:04,C9981,P014,Protein Bar,Food,2,2.49,4.98,Oslo,Mobile Pay
-STX008850,2025-03-24 17:08:25,C5429,P008,Desk Lamp,Home,1,34.5,34.5,Mexico City,Debit Card
-STX008851,2025-03-24 17:15:21,C1052,P011,T-Shirt,Apparel,2,18.0,36.0,Shanghai,Credit Card
-STX008852,2025-03-24 17:21:25,C6587,P012,Running Shoes,Apparel,3,79.99,239.97,Singapore,Debit Card
-STX008853,2025-03-24 17:25:46,C1723,P014,Protein Bar,Food,4,2.49,9.96,Berlin,Credit Card
-STX008854,2025-03-24 17:27:54,C6418,P004,Notebook,Office Supplies,1,6.75,6.75,Berlin,Mobile Pay
-STX008855,2025-03-24 17:28:46,C5691,P014,Protein Bar,Food,1,2.49,2.49,Chicago,Cash
-STX008856,2025-03-24 17:34:06,C9275,P002,USB-C Cable,Electronics,4,12.5,50.0,Berlin,Debit Card
-STX008857,2025-03-24 17:34:08,C4249,P004,Notebook,Office Supplies,3,6.75,20.25,Prague,Debit Card
-STX008858,2025-03-24 17:34:56,C9921,P002,USB-C Cable,Electronics,2,12.5,25.0,London,Debit Card
-STX008859,2025-03-24 17:35:49,C2332,P015,Headphones,Electronics,4,59.99,239.96,Lisbon,Credit Card
-STX008860,2025-03-24 17:42:05,C8777,P009,Phone Charger,Electronics,1,16.99,16.99,Buenos Aires,Debit Card
-STX008861,2025-03-24 17:43:10,C2653,P009,Phone Charger,Electronics,2,16.99,33.98,Seoul,Cash
-STX008862,2025-03-24 17:45:43,C9562,P012,Running Shoes,Apparel,4,79.99,319.96,Istanbul,Debit Card
-STX008863,2025-03-24 17:53:34,C1547,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Sao Paulo,Mobile Pay
-STX008864,2025-03-24 17:54:53,C9215,P014,Protein Bar,Food,1,2.49,2.49,Lyon,Debit Card
-STX008865,2025-03-24 18:04:38,C5727,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Mumbai,Credit Card
-STX008866,2025-03-24 18:07:40,C7080,P004,Notebook,Office Supplies,3,6.75,20.25,Sao Paulo,Cash
-STX008867,2025-03-24 18:10:53,C9305,P008,Desk Lamp,Home,1,34.5,34.5,Brussels,Credit Card
-STX008868,2025-03-24 18:14:44,C7315,P007,Water Bottle,Kitchen,1,19.99,19.99,Buenos Aires,Debit Card
-STX008869,2025-03-24 18:18:48,C9493,P002,USB-C Cable,Electronics,2,12.5,25.0,Toronto,Debit Card
-STX008870,2025-03-24 18:29:50,C8200,P009,Phone Charger,Electronics,1,16.99,16.99,Budapest,Credit Card
-STX008871,2025-03-24 18:31:51,C7298,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,New York,Debit Card
-STX008872,2025-03-24 18:35:14,C2434,P014,Protein Bar,Food,1,2.49,2.49,Milan,Debit Card
-STX008873,2025-03-24 18:36:39,C5580,P007,Water Bottle,Kitchen,1,19.99,19.99,Lisbon,Mobile Pay
-STX008874,2025-03-24 18:37:27,C6114,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Los Angeles,Mobile Pay
-STX008875,2025-03-24 18:59:04,C4416,P004,Notebook,Office Supplies,1,6.75,6.75,Berlin,Debit Card
-STX008876,2025-03-24 19:00:47,C5682,P002,USB-C Cable,Electronics,1,12.5,12.5,Prague,Mobile Pay
-STX008877,2025-03-24 19:02:09,C4524,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,New York,Mobile Pay
-STX008878,2025-03-24 19:02:47,C1863,P015,Headphones,Electronics,1,59.99,59.99,Lyon,Debit Card
-STX008879,2025-03-24 19:13:48,C6551,P010,Backpack,Accessories,1,49.99,49.99,Los Angeles,Cash
-STX008880,2025-03-24 19:19:01,C5860,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Warsaw,Debit Card
-STX008881,2025-03-24 19:19:47,C8205,P012,Running Shoes,Apparel,3,79.99,239.97,Budapest,Debit Card
-STX008882,2025-03-24 19:23:50,C9946,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Los Angeles,Debit Card
-STX008883,2025-03-24 19:25:22,C2566,P006,Coffee Mug,Kitchen,2,14.99,29.98,Lagos,Credit Card
-STX008884,2025-03-24 19:26:47,C6964,P006,Coffee Mug,Kitchen,2,14.99,29.98,Chicago,Credit Card
-STX008885,2025-03-24 19:29:00,C6836,P009,Phone Charger,Electronics,1,16.99,16.99,Toronto,Debit Card
-STX008886,2025-03-24 19:35:34,C8229,P015,Headphones,Electronics,2,59.99,119.98,Prague,Debit Card
-STX008887,2025-03-24 19:36:45,C4521,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Lisbon,Debit Card
-STX008888,2025-03-24 19:43:03,C2866,P002,USB-C Cable,Electronics,2,12.5,25.0,Warsaw,Mobile Pay
-STX008889,2025-03-24 19:52:43,C3506,P009,Phone Charger,Electronics,2,16.99,33.98,Stockholm,Credit Card
-STX008890,2025-03-24 19:57:11,C7559,P010,Backpack,Accessories,2,49.99,99.98,Tokyo,Debit Card
-STX008891,2025-03-24 20:00:43,C4581,P004,Notebook,Office Supplies,1,6.75,6.75,Stockholm,Mobile Pay
-STX008892,2025-03-24 20:10:14,C6896,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Lyon,Mobile Pay
-STX008893,2025-03-24 20:12:10,C9315,P015,Headphones,Electronics,2,59.99,119.98,Istanbul,Debit Card
-STX008894,2025-03-24 20:15:16,C6991,P006,Coffee Mug,Kitchen,1,14.99,14.99,Zurich,Mobile Pay
-STX008895,2025-03-24 20:26:28,C5324,P012,Running Shoes,Apparel,1,79.99,79.99,Mumbai,Debit Card
-STX008896,2025-03-24 20:27:53,C9613,P013,Yoga Mat,Fitness,3,29.99,89.97,Dubai,Debit Card
-STX008897,2025-03-24 20:32:01,C1689,P015,Headphones,Electronics,1,59.99,59.99,Vienna,Credit Card
-STX008898,2025-03-24 20:58:31,C7527,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Sydney,Cash
-STX008899,2025-03-24 20:59:14,C2376,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Buenos Aires,Debit Card
-STX008900,2025-03-24 21:07:03,C4864,P011,T-Shirt,Apparel,1,18.0,18.0,Warsaw,Cash
-STX008901,2025-03-24 21:09:25,C9160,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Sydney,Cash
-STX008902,2025-03-24 21:39:26,C2432,P013,Yoga Mat,Fitness,1,29.99,29.99,Toronto,Credit Card
-STX008903,2025-03-24 21:42:48,C2857,P007,Water Bottle,Kitchen,1,19.99,19.99,Rome,Mobile Pay
-STX008904,2025-03-24 21:43:13,C4770,P002,USB-C Cable,Electronics,1,12.5,12.5,Tokyo,Debit Card
-STX008905,2025-03-25 08:09:38,C1345,P002,USB-C Cable,Electronics,5,12.5,62.5,Milan,Debit Card
-STX008906,2025-03-25 08:14:38,C2487,P001,Wireless Mouse,Electronics,2,24.99,49.98,Paris,Cash
-STX008907,2025-03-25 08:16:10,C9835,P009,Phone Charger,Electronics,1,16.99,16.99,Dubai,Credit Card
-STX008908,2025-03-25 08:36:16,C2735,P014,Protein Bar,Food,2,2.49,4.98,Paris,Debit Card
-STX008909,2025-03-25 09:02:08,C6124,P005,Ballpoint Pen Pack,Office Supplies,5,8.49,42.45,Lyon,Mobile Pay
-STX008910,2025-03-25 09:02:29,C9694,P013,Yoga Mat,Fitness,1,29.99,29.99,Sydney,Debit Card
-STX008911,2025-03-25 09:10:15,C5060,P006,Coffee Mug,Kitchen,2,14.99,29.98,Berlin,Mobile Pay
-STX008912,2025-03-25 09:41:55,C1950,P004,Notebook,Office Supplies,1,6.75,6.75,New York,Credit Card
-STX008913,2025-03-25 09:43:43,C8487,P009,Phone Charger,Electronics,5,16.99,84.95,London,Credit Card
-STX008914,2025-03-25 09:46:29,C9297,P002,USB-C Cable,Electronics,2,12.5,25.0,Sydney,Debit Card
-STX008915,2025-03-25 09:48:39,C3185,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Copenhagen,Credit Card
-STX008916,2025-03-25 10:03:11,C7612,P004,Notebook,Office Supplies,1,6.75,6.75,Warsaw,Credit Card
-STX008917,2025-03-25 10:19:16,C8971,P006,Coffee Mug,Kitchen,2,14.99,29.98,Oslo,Debit Card
-STX008918,2025-03-25 10:24:46,C4809,P012,Running Shoes,Apparel,2,79.99,159.98,Sydney,Debit Card
-STX008919,2025-03-25 10:34:55,C2081,P011,T-Shirt,Apparel,1,18.0,18.0,Sao Paulo,Debit Card
-STX008920,2025-03-25 10:40:35,C1623,P015,Headphones,Electronics,1,59.99,59.99,Mexico City,Debit Card
-STX008921,2025-03-25 11:09:47,C1379,P012,Running Shoes,Apparel,1,79.99,79.99,Barcelona,Debit Card
-STX008922,2025-03-25 11:16:27,C2856,P015,Headphones,Electronics,4,59.99,239.96,Los Angeles,Debit Card
-STX008923,2025-03-25 11:24:54,C7743,P007,Water Bottle,Kitchen,3,19.99,59.97,Singapore,Mobile Pay
-STX008924,2025-03-25 11:40:16,C2742,P009,Phone Charger,Electronics,2,16.99,33.98,New York,Mobile Pay
-STX008925,2025-03-25 12:00:01,C5095,P001,Wireless Mouse,Electronics,1,24.99,24.99,Toronto,Credit Card
-STX008926,2025-03-25 12:06:25,C1263,P004,Notebook,Office Supplies,1,6.75,6.75,Budapest,Debit Card
-STX008927,2025-03-25 12:07:40,C5941,P013,Yoga Mat,Fitness,1,29.99,29.99,New York,Mobile Pay
-STX008928,2025-03-25 12:07:44,C8497,P004,Notebook,Office Supplies,1,6.75,6.75,Chicago,Mobile Pay
-STX008929,2025-03-25 12:12:33,C4652,P004,Notebook,Office Supplies,5,6.75,33.75,Tokyo,Debit Card
-STX008930,2025-03-25 12:33:40,C9737,P015,Headphones,Electronics,1,59.99,59.99,Helsinki,Credit Card
-STX008931,2025-03-25 12:35:41,C1060,P007,Water Bottle,Kitchen,1,19.99,19.99,Berlin,Mobile Pay
-STX008932,2025-03-25 12:36:25,C9842,P001,Wireless Mouse,Electronics,2,24.99,49.98,Istanbul,Credit Card
-STX008933,2025-03-25 12:37:26,C8525,P012,Running Shoes,Apparel,1,79.99,79.99,Mexico City,Debit Card
-STX008934,2025-03-25 12:43:19,C5819,P001,Wireless Mouse,Electronics,1,24.99,24.99,Shanghai,Credit Card
-STX008935,2025-03-25 12:49:28,C5556,P013,Yoga Mat,Fitness,3,29.99,89.97,Vienna,Mobile Pay
-STX008936,2025-03-25 12:50:34,C3147,P002,USB-C Cable,Electronics,1,12.5,12.5,London,Cash
-STX008937,2025-03-25 13:14:30,C4777,P008,Desk Lamp,Home,1,34.5,34.5,Zurich,Debit Card
-STX008938,2025-03-25 13:17:58,C7408,P004,Notebook,Office Supplies,3,6.75,20.25,Brussels,Mobile Pay
-STX008939,2025-03-25 13:32:10,C3236,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Milan,Credit Card
-STX008940,2025-03-25 13:32:14,C9200,P009,Phone Charger,Electronics,1,16.99,16.99,Lyon,Debit Card
-STX008941,2025-03-25 13:34:51,C9682,P014,Protein Bar,Food,1,2.49,2.49,Rome,Mobile Pay
-STX008942,2025-03-25 13:39:42,C3469,P007,Water Bottle,Kitchen,2,19.99,39.98,London,Credit Card
-STX008943,2025-03-25 13:39:53,C8025,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Zurich,Debit Card
-STX008944,2025-03-25 13:47:47,C4785,P014,Protein Bar,Food,1,2.49,2.49,London,Debit Card
-STX008945,2025-03-25 14:31:07,C3961,P006,Coffee Mug,Kitchen,3,14.99,44.97,Berlin,Credit Card
-STX008946,2025-03-25 14:39:45,C6504,P015,Headphones,Electronics,1,59.99,59.99,Singapore,Debit Card
-STX008947,2025-03-25 14:42:33,C9551,P013,Yoga Mat,Fitness,1,29.99,29.99,Mexico City,Mobile Pay
-STX008948,2025-03-25 14:49:07,C8230,P012,Running Shoes,Apparel,1,79.99,79.99,Seoul,Debit Card
-STX008949,2025-03-25 14:56:45,C2875,P009,Phone Charger,Electronics,1,16.99,16.99,Sao Paulo,Debit Card
-STX008950,2025-03-25 15:07:54,C6791,P009,Phone Charger,Electronics,1,16.99,16.99,Stockholm,Mobile Pay
-STX008951,2025-03-25 15:15:36,C7707,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Chicago,Debit Card
-STX008952,2025-03-25 15:15:56,C3303,P008,Desk Lamp,Home,1,34.5,34.5,Oslo,Debit Card
-STX008953,2025-03-25 15:29:48,C3681,P008,Desk Lamp,Home,2,34.5,69.0,New York,Cash
-STX008954,2025-03-25 15:43:18,C4278,P008,Desk Lamp,Home,1,34.5,34.5,Hamburg,Mobile Pay
-STX008955,2025-03-25 15:46:34,C1391,P002,USB-C Cable,Electronics,2,12.5,25.0,Seoul,Cash
-STX008956,2025-03-25 15:57:37,C1755,P004,Notebook,Office Supplies,1,6.75,6.75,New York,Debit Card
-STX008957,2025-03-25 16:06:10,C5258,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Lagos,Cash
-STX008958,2025-03-25 16:10:28,C4435,P008,Desk Lamp,Home,1,34.5,34.5,Shanghai,Mobile Pay
-STX008959,2025-03-25 16:14:15,C9068,P009,Phone Charger,Electronics,1,16.99,16.99,Dubai,Debit Card
-STX008960,2025-03-25 17:13:19,C5272,P004,Notebook,Office Supplies,4,6.75,27.0,Sydney,Cash
-STX008961,2025-03-25 17:14:57,C4667,P001,Wireless Mouse,Electronics,3,24.99,74.97,Lagos,Mobile Pay
-STX008962,2025-03-25 17:16:28,C4098,P002,USB-C Cable,Electronics,1,12.5,12.5,Tokyo,Debit Card
-STX008963,2025-03-25 17:18:09,C7828,P013,Yoga Mat,Fitness,1,29.99,29.99,Madrid,Credit Card
-STX008964,2025-03-25 17:20:22,C7401,P008,Desk Lamp,Home,1,34.5,34.5,Barcelona,Cash
-STX008965,2025-03-25 17:21:18,C3334,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Athens,Credit Card
-STX008966,2025-03-25 17:21:35,C6303,P001,Wireless Mouse,Electronics,1,24.99,24.99,Los Angeles,Debit Card
-STX008967,2025-03-25 17:23:36,C8670,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Athens,Credit Card
-STX008968,2025-03-25 17:41:31,C9467,P009,Phone Charger,Electronics,2,16.99,33.98,Sao Paulo,Debit Card
-STX008969,2025-03-25 17:47:41,C8623,P014,Protein Bar,Food,1,2.49,2.49,London,Debit Card
-STX008970,2025-03-25 17:54:43,C8573,P002,USB-C Cable,Electronics,4,12.5,50.0,Rome,Debit Card
-STX008971,2025-03-25 17:54:56,C3460,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Istanbul,Debit Card
-STX008972,2025-03-25 17:55:26,C4620,P013,Yoga Mat,Fitness,1,29.99,29.99,Los Angeles,Debit Card
-STX008973,2025-03-25 17:57:22,C1344,P015,Headphones,Electronics,1,59.99,59.99,Tokyo,Debit Card
-STX008974,2025-03-25 18:04:37,C2511,P001,Wireless Mouse,Electronics,1,24.99,24.99,Zurich,Mobile Pay
-STX008975,2025-03-25 18:09:56,C2174,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Sao Paulo,Credit Card
-STX008976,2025-03-25 18:11:54,C7609,P009,Phone Charger,Electronics,1,16.99,16.99,Warsaw,Mobile Pay
-STX008977,2025-03-25 18:12:11,C2561,P014,Protein Bar,Food,2,2.49,4.98,Munich,Debit Card
-STX008978,2025-03-25 18:13:48,C9896,P014,Protein Bar,Food,2,2.49,4.98,Copenhagen,Debit Card
-STX008979,2025-03-25 18:14:55,C7097,P004,Notebook,Office Supplies,2,6.75,13.5,Berlin,Debit Card
-STX008980,2025-03-25 18:20:05,C8749,P002,USB-C Cable,Electronics,5,12.5,62.5,Mexico City,Credit Card
-STX008981,2025-03-25 18:46:47,C9026,P004,Notebook,Office Supplies,2,6.75,13.5,Stockholm,Credit Card
-STX008982,2025-03-25 18:58:13,C5134,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Lisbon,Debit Card
-STX008983,2025-03-25 19:14:50,C3351,P014,Protein Bar,Food,3,2.49,7.47,Dubai,Debit Card
-STX008984,2025-03-25 19:23:23,C1183,P007,Water Bottle,Kitchen,1,19.99,19.99,Amsterdam,Cash
-STX008985,2025-03-25 19:25:49,C5175,P015,Headphones,Electronics,2,59.99,119.98,Lyon,Credit Card
-STX008986,2025-03-25 19:30:54,C9233,P008,Desk Lamp,Home,2,34.5,69.0,Sao Paulo,Mobile Pay
-STX008987,2025-03-25 19:35:57,C2695,P002,USB-C Cable,Electronics,2,12.5,25.0,Sao Paulo,Debit Card
-STX008988,2025-03-25 19:36:30,C8698,P001,Wireless Mouse,Electronics,4,24.99,99.96,Hamburg,Cash
-STX008989,2025-03-25 19:38:06,C8130,P012,Running Shoes,Apparel,3,79.99,239.97,Madrid,Credit Card
-STX008990,2025-03-25 19:41:05,C6359,P002,USB-C Cable,Electronics,1,12.5,12.5,Toronto,Mobile Pay
-STX008991,2025-03-25 19:41:37,C4062,P015,Headphones,Electronics,1,59.99,59.99,Dublin,Mobile Pay
-STX008992,2025-03-25 19:50:04,C7900,P001,Wireless Mouse,Electronics,1,24.99,24.99,Los Angeles,Debit Card
-STX008993,2025-03-25 19:55:59,C6250,P011,T-Shirt,Apparel,3,18.0,54.0,Rome,Mobile Pay
-STX008994,2025-03-25 20:11:23,C7787,P011,T-Shirt,Apparel,1,18.0,18.0,Mexico City,Credit Card
-STX008995,2025-03-25 20:16:01,C2939,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Barcelona,Credit Card
-STX008996,2025-03-25 20:21:51,C1032,P013,Yoga Mat,Fitness,4,29.99,119.96,London,Debit Card
-STX008997,2025-03-25 20:30:28,C4602,P007,Water Bottle,Kitchen,2,19.99,39.98,Prague,Cash
-STX008998,2025-03-25 20:34:38,C3588,P008,Desk Lamp,Home,3,34.5,103.5,Sydney,Mobile Pay
-STX008999,2025-03-25 20:37:29,C5576,P001,Wireless Mouse,Electronics,1,24.99,24.99,Tokyo,Mobile Pay
-STX009000,2025-03-25 20:38:53,C2273,P015,Headphones,Electronics,1,59.99,59.99,Mexico City,Credit Card
-STX009001,2025-03-25 21:03:47,C8374,P011,T-Shirt,Apparel,1,18.0,18.0,Dubai,Mobile Pay
-STX009002,2025-03-25 21:05:34,C4735,P014,Protein Bar,Food,2,2.49,4.98,Warsaw,Cash
-STX009003,2025-03-25 21:07:23,C9380,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Shanghai,Credit Card
-STX009004,2025-03-25 21:24:06,C4029,P006,Coffee Mug,Kitchen,1,14.99,14.99,Sydney,Debit Card
-STX009005,2025-03-25 21:30:47,C5380,P001,Wireless Mouse,Electronics,1,24.99,24.99,London,Cash
-STX009006,2025-03-25 21:37:56,C2248,P004,Notebook,Office Supplies,2,6.75,13.5,Oslo,Mobile Pay
-STX009007,2025-03-26 08:19:23,C9928,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Tokyo,Credit Card
-STX009008,2025-03-26 08:21:16,C2816,P002,USB-C Cable,Electronics,4,12.5,50.0,Warsaw,Debit Card
-STX009009,2025-03-26 08:24:54,C3616,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Amsterdam,Debit Card
-STX009010,2025-03-26 08:25:06,C5905,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Milan,Debit Card
-STX009011,2025-03-26 08:26:38,C9964,P011,T-Shirt,Apparel,2,18.0,36.0,Berlin,Mobile Pay
-STX009012,2025-03-26 08:28:10,C6006,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Stockholm,Credit Card
-STX009013,2025-03-26 08:32:51,C9474,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Sao Paulo,Debit Card
-STX009014,2025-03-26 08:58:22,C4570,P015,Headphones,Electronics,1,59.99,59.99,Paris,Debit Card
-STX009015,2025-03-26 08:58:54,C2684,P007,Water Bottle,Kitchen,1,19.99,19.99,Seoul,Credit Card
-STX009016,2025-03-26 09:02:49,C6442,P011,T-Shirt,Apparel,2,18.0,36.0,Dubai,Mobile Pay
-STX009017,2025-03-26 09:17:52,C6177,P006,Coffee Mug,Kitchen,3,14.99,44.97,Tokyo,Debit Card
-STX009018,2025-03-26 09:21:12,C9869,P013,Yoga Mat,Fitness,3,29.99,89.97,Sao Paulo,Credit Card
-STX009019,2025-03-26 09:24:36,C1824,P010,Backpack,Accessories,2,49.99,99.98,Vienna,Mobile Pay
-STX009020,2025-03-26 09:26:45,C2995,P002,USB-C Cable,Electronics,2,12.5,25.0,Barcelona,Mobile Pay
-STX009021,2025-03-26 09:36:18,C9567,P013,Yoga Mat,Fitness,5,29.99,149.95,Sao Paulo,Credit Card
-STX009022,2025-03-26 09:36:40,C6993,P010,Backpack,Accessories,3,49.99,149.97,New York,Debit Card
-STX009023,2025-03-26 09:44:52,C6424,P015,Headphones,Electronics,1,59.99,59.99,Rome,Credit Card
-STX009024,2025-03-26 09:59:26,C6711,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Sydney,Debit Card
-STX009025,2025-03-26 10:01:43,C2155,P013,Yoga Mat,Fitness,1,29.99,29.99,Hamburg,Mobile Pay
-STX009026,2025-03-26 10:46:00,C5821,P006,Coffee Mug,Kitchen,1,14.99,14.99,Dubai,Mobile Pay
-STX009027,2025-03-26 10:58:54,C8036,P009,Phone Charger,Electronics,1,16.99,16.99,Sao Paulo,Debit Card
-STX009028,2025-03-26 11:05:47,C6342,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Vienna,Debit Card
-STX009029,2025-03-26 11:13:17,C2190,P006,Coffee Mug,Kitchen,2,14.99,29.98,Berlin,Debit Card
-STX009030,2025-03-26 11:14:42,C7917,P008,Desk Lamp,Home,1,34.5,34.5,Amsterdam,Mobile Pay
-STX009031,2025-03-26 11:46:37,C8506,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Lyon,Debit Card
-STX009032,2025-03-26 12:04:28,C6610,P015,Headphones,Electronics,1,59.99,59.99,Cape Town,Cash
-STX009033,2025-03-26 12:06:36,C9624,P006,Coffee Mug,Kitchen,2,14.99,29.98,Lyon,Debit Card
-STX009034,2025-03-26 12:07:06,C7745,P014,Protein Bar,Food,1,2.49,2.49,Athens,Credit Card
-STX009035,2025-03-26 12:09:04,C4678,P004,Notebook,Office Supplies,1,6.75,6.75,Rome,Mobile Pay
-STX009036,2025-03-26 12:26:09,C9376,P006,Coffee Mug,Kitchen,1,14.99,14.99,Sydney,Mobile Pay
-STX009037,2025-03-26 12:30:44,C4742,P013,Yoga Mat,Fitness,2,29.99,59.98,Mumbai,Debit Card
-STX009038,2025-03-26 12:38:01,C5116,P014,Protein Bar,Food,1,2.49,2.49,Milan,Debit Card
-STX009039,2025-03-26 12:38:10,C2421,P014,Protein Bar,Food,4,2.49,9.96,Milan,Debit Card
-STX009040,2025-03-26 12:41:16,C4459,P001,Wireless Mouse,Electronics,2,24.99,49.98,New York,Cash
-STX009041,2025-03-26 12:54:34,C9053,P013,Yoga Mat,Fitness,2,29.99,59.98,Los Angeles,Debit Card
-STX009042,2025-03-26 12:57:16,C3766,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Dublin,Debit Card
-STX009043,2025-03-26 13:05:56,C1027,P009,Phone Charger,Electronics,3,16.99,50.97,Toronto,Mobile Pay
-STX009044,2025-03-26 13:09:20,C9539,P007,Water Bottle,Kitchen,1,19.99,19.99,Sydney,Mobile Pay
-STX009045,2025-03-26 13:20:18,C4700,P012,Running Shoes,Apparel,1,79.99,79.99,Munich,Debit Card
-STX009046,2025-03-26 13:38:06,C3330,P009,Phone Charger,Electronics,4,16.99,67.96,Los Angeles,Mobile Pay
-STX009047,2025-03-26 13:39:26,C8075,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Shanghai,Debit Card
-STX009048,2025-03-26 13:49:17,C6488,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Berlin,Mobile Pay
-STX009049,2025-03-26 13:51:30,C9848,P011,T-Shirt,Apparel,2,18.0,36.0,New York,Credit Card
-STX009050,2025-03-26 13:52:09,C1229,P013,Yoga Mat,Fitness,1,29.99,29.99,London,Cash
-STX009051,2025-03-26 14:00:39,C6486,P014,Protein Bar,Food,2,2.49,4.98,Sydney,Debit Card
-STX009052,2025-03-26 14:01:10,C4611,P015,Headphones,Electronics,1,59.99,59.99,Rome,Credit Card
-STX009053,2025-03-26 14:09:23,C4610,P010,Backpack,Accessories,2,49.99,99.98,Dubai,Debit Card
-STX009054,2025-03-26 14:10:44,C6188,P014,Protein Bar,Food,4,2.49,9.96,Paris,Cash
-STX009055,2025-03-26 14:31:30,C8889,P013,Yoga Mat,Fitness,2,29.99,59.98,Dubai,Debit Card
-STX009056,2025-03-26 14:40:11,C5888,P001,Wireless Mouse,Electronics,1,24.99,24.99,London,Debit Card
-STX009057,2025-03-26 14:40:48,C9557,P004,Notebook,Office Supplies,1,6.75,6.75,Toronto,Debit Card
-STX009058,2025-03-26 15:06:18,C3399,P001,Wireless Mouse,Electronics,1,24.99,24.99,Toronto,Credit Card
-STX009059,2025-03-26 15:42:52,C4173,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Barcelona,Credit Card
-STX009060,2025-03-26 15:54:00,C7481,P014,Protein Bar,Food,4,2.49,9.96,London,Credit Card
-STX009061,2025-03-26 16:12:25,C2136,P015,Headphones,Electronics,4,59.99,239.96,Amsterdam,Credit Card
-STX009062,2025-03-26 16:24:07,C9440,P014,Protein Bar,Food,1,2.49,2.49,Oslo,Debit Card
-STX009063,2025-03-26 16:28:41,C5631,P015,Headphones,Electronics,1,59.99,59.99,Hamburg,Credit Card
-STX009064,2025-03-26 16:40:19,C3018,P012,Running Shoes,Apparel,2,79.99,159.98,Tokyo,Debit Card
-STX009065,2025-03-26 17:16:22,C3609,P010,Backpack,Accessories,3,49.99,149.97,Prague,Credit Card
-STX009066,2025-03-26 17:20:16,C9859,P001,Wireless Mouse,Electronics,3,24.99,74.97,Budapest,Credit Card
-STX009067,2025-03-26 17:25:37,C3449,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Dubai,Debit Card
-STX009068,2025-03-26 17:33:36,C5751,P009,Phone Charger,Electronics,2,16.99,33.98,Stockholm,Mobile Pay
-STX009069,2025-03-26 17:34:24,C3851,P009,Phone Charger,Electronics,5,16.99,84.95,Mexico City,Debit Card
-STX009070,2025-03-26 17:44:53,C6860,P008,Desk Lamp,Home,2,34.5,69.0,Brussels,Credit Card
-STX009071,2025-03-26 17:46:44,C7662,P015,Headphones,Electronics,1,59.99,59.99,Los Angeles,Cash
-STX009072,2025-03-26 17:50:44,C1680,P001,Wireless Mouse,Electronics,1,24.99,24.99,Rome,Mobile Pay
-STX009073,2025-03-26 17:53:38,C6961,P004,Notebook,Office Supplies,2,6.75,13.5,Madrid,Debit Card
-STX009074,2025-03-26 18:00:28,C4117,P011,T-Shirt,Apparel,4,18.0,72.0,Singapore,Debit Card
-STX009075,2025-03-26 18:04:29,C4111,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Singapore,Debit Card
-STX009076,2025-03-26 18:04:33,C7601,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Toronto,Cash
-STX009077,2025-03-26 18:04:55,C7473,P006,Coffee Mug,Kitchen,1,14.99,14.99,Paris,Credit Card
-STX009078,2025-03-26 18:07:29,C5487,P005,Ballpoint Pen Pack,Office Supplies,5,8.49,42.45,London,Credit Card
-STX009079,2025-03-26 18:08:31,C1496,P011,T-Shirt,Apparel,1,18.0,18.0,Hamburg,Debit Card
-STX009080,2025-03-26 18:08:58,C1270,P001,Wireless Mouse,Electronics,1,24.99,24.99,Mumbai,Debit Card
-STX009081,2025-03-26 18:11:31,C5509,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Barcelona,Debit Card
-STX009082,2025-03-26 18:20:26,C4609,P002,USB-C Cable,Electronics,1,12.5,12.5,Zurich,Mobile Pay
-STX009083,2025-03-26 18:39:12,C9773,P007,Water Bottle,Kitchen,1,19.99,19.99,Sao Paulo,Credit Card
-STX009084,2025-03-26 18:45:34,C9647,P010,Backpack,Accessories,1,49.99,49.99,Oslo,Credit Card
-STX009085,2025-03-26 18:48:26,C1207,P012,Running Shoes,Apparel,1,79.99,79.99,Munich,Mobile Pay
-STX009086,2025-03-26 18:49:56,C6924,P009,Phone Charger,Electronics,4,16.99,67.96,Sao Paulo,Debit Card
-STX009087,2025-03-26 18:51:25,C8732,P014,Protein Bar,Food,1,2.49,2.49,Mexico City,Cash
-STX009088,2025-03-26 19:03:22,C3311,P013,Yoga Mat,Fitness,4,29.99,119.96,Lyon,Mobile Pay
-STX009089,2025-03-26 19:04:03,C5224,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Vienna,Debit Card
-STX009090,2025-03-26 19:06:15,C8897,P002,USB-C Cable,Electronics,4,12.5,50.0,Dublin,Mobile Pay
-STX009091,2025-03-26 19:09:03,C4139,P006,Coffee Mug,Kitchen,2,14.99,29.98,Mexico City,Debit Card
-STX009092,2025-03-26 19:09:31,C4445,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Amsterdam,Credit Card
-STX009093,2025-03-26 19:10:39,C5894,P007,Water Bottle,Kitchen,5,19.99,99.95,Rome,Credit Card
-STX009094,2025-03-26 19:12:14,C9418,P012,Running Shoes,Apparel,3,79.99,239.97,London,Debit Card
-STX009095,2025-03-26 19:13:09,C5081,P012,Running Shoes,Apparel,2,79.99,159.98,Dublin,Debit Card
-STX009096,2025-03-26 19:17:30,C8140,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,London,Debit Card
-STX009097,2025-03-26 19:29:31,C4178,P003,Mechanical Keyboard,Electronics,4,89.99,359.96,Paris,Mobile Pay
-STX009098,2025-03-26 19:32:26,C5905,P009,Phone Charger,Electronics,1,16.99,16.99,Stockholm,Mobile Pay
-STX009099,2025-03-26 19:32:27,C4214,P011,T-Shirt,Apparel,4,18.0,72.0,Lagos,Debit Card
-STX009100,2025-03-26 19:33:04,C4752,P004,Notebook,Office Supplies,1,6.75,6.75,Vienna,Debit Card
-STX009101,2025-03-26 19:34:49,C4788,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Paris,Credit Card
-STX009102,2025-03-26 19:39:46,C4965,P006,Coffee Mug,Kitchen,2,14.99,29.98,Berlin,Debit Card
-STX009103,2025-03-26 19:41:03,C4766,P003,Mechanical Keyboard,Electronics,5,89.99,449.95,Lyon,Mobile Pay
-STX009104,2025-03-26 19:43:43,C3390,P006,Coffee Mug,Kitchen,3,14.99,44.97,Athens,Credit Card
-STX009105,2025-03-26 19:51:21,C5304,P010,Backpack,Accessories,3,49.99,149.97,Berlin,Debit Card
-STX009106,2025-03-26 20:09:27,C2730,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Madrid,Mobile Pay
-STX009107,2025-03-26 20:13:29,C5651,P010,Backpack,Accessories,2,49.99,99.98,Oslo,Credit Card
-STX009108,2025-03-26 20:33:34,C5728,P013,Yoga Mat,Fitness,2,29.99,59.98,Los Angeles,Mobile Pay
-STX009109,2025-03-26 20:40:32,C5033,P009,Phone Charger,Electronics,1,16.99,16.99,Madrid,Credit Card
-STX009110,2025-03-26 20:44:53,C6584,P002,USB-C Cable,Electronics,2,12.5,25.0,Rome,Debit Card
-STX009111,2025-03-26 20:48:22,C1252,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Madrid,Debit Card
-STX009112,2025-03-26 20:49:42,C4297,P007,Water Bottle,Kitchen,1,19.99,19.99,Munich,Debit Card
-STX009113,2025-03-26 21:19:06,C3362,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Sydney,Mobile Pay
-STX009114,2025-03-26 21:29:28,C5695,P010,Backpack,Accessories,3,49.99,149.97,Chicago,Mobile Pay
-STX009115,2025-03-26 21:32:50,C5260,P012,Running Shoes,Apparel,1,79.99,79.99,Tokyo,Debit Card
-STX009116,2025-03-26 21:40:42,C6316,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Los Angeles,Debit Card
-STX009117,2025-03-26 21:41:48,C3159,P015,Headphones,Electronics,1,59.99,59.99,Madrid,Mobile Pay
-STX009118,2025-03-26 21:43:53,C9514,P010,Backpack,Accessories,1,49.99,49.99,Paris,Debit Card
-STX009119,2025-03-26 21:55:27,C8010,P009,Phone Charger,Electronics,5,16.99,84.95,Stockholm,Credit Card
-STX009120,2025-03-26 21:59:03,C4037,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Prague,Credit Card
-STX009121,2025-03-27 08:17:53,C8029,P002,USB-C Cable,Electronics,4,12.5,50.0,Zurich,Mobile Pay
-STX009122,2025-03-27 08:35:13,C4057,P001,Wireless Mouse,Electronics,2,24.99,49.98,London,Mobile Pay
-STX009123,2025-03-27 08:45:44,C6955,P002,USB-C Cable,Electronics,1,12.5,12.5,London,Mobile Pay
-STX009124,2025-03-27 09:01:49,C7305,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Sydney,Credit Card
-STX009125,2025-03-27 09:05:32,C1041,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Rome,Debit Card
-STX009126,2025-03-27 10:06:49,C6391,P007,Water Bottle,Kitchen,2,19.99,39.98,Sydney,Credit Card
-STX009127,2025-03-27 10:12:58,C9576,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Prague,Debit Card
-STX009128,2025-03-27 10:21:40,C7949,P004,Notebook,Office Supplies,2,6.75,13.5,Mexico City,Mobile Pay
-STX009129,2025-03-27 10:25:42,C8702,P006,Coffee Mug,Kitchen,2,14.99,29.98,Shanghai,Mobile Pay
-STX009130,2025-03-27 10:41:14,C8866,P012,Running Shoes,Apparel,1,79.99,79.99,Paris,Credit Card
-STX009131,2025-03-27 10:43:59,C8902,P002,USB-C Cable,Electronics,2,12.5,25.0,Warsaw,Debit Card
-STX009132,2025-03-27 10:50:07,C8907,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Barcelona,Credit Card
-STX009133,2025-03-27 11:26:42,C7801,P010,Backpack,Accessories,2,49.99,99.98,Warsaw,Cash
-STX009134,2025-03-27 11:28:06,C1022,P010,Backpack,Accessories,1,49.99,49.99,Mumbai,Cash
-STX009135,2025-03-27 11:50:27,C3476,P001,Wireless Mouse,Electronics,3,24.99,74.97,Berlin,Mobile Pay
-STX009136,2025-03-27 11:50:37,C6875,P011,T-Shirt,Apparel,1,18.0,18.0,Amsterdam,Debit Card
-STX009137,2025-03-27 11:51:28,C9410,P001,Wireless Mouse,Electronics,2,24.99,49.98,London,Mobile Pay
-STX009138,2025-03-27 12:06:30,C5786,P013,Yoga Mat,Fitness,3,29.99,89.97,Singapore,Cash
-STX009139,2025-03-27 12:10:11,C5335,P011,T-Shirt,Apparel,2,18.0,36.0,New York,Debit Card
-STX009140,2025-03-27 12:17:06,C3565,P008,Desk Lamp,Home,4,34.5,138.0,Lisbon,Credit Card
-STX009141,2025-03-27 12:22:51,C6528,P012,Running Shoes,Apparel,4,79.99,319.96,Toronto,Debit Card
-STX009142,2025-03-27 12:27:39,C7804,P015,Headphones,Electronics,1,59.99,59.99,Los Angeles,Credit Card
-STX009143,2025-03-27 12:33:05,C6632,P010,Backpack,Accessories,5,49.99,249.95,Sydney,Debit Card
-STX009144,2025-03-27 12:43:39,C7240,P008,Desk Lamp,Home,4,34.5,138.0,Shanghai,Debit Card
-STX009145,2025-03-27 12:44:08,C3199,P014,Protein Bar,Food,1,2.49,2.49,Paris,Mobile Pay
-STX009146,2025-03-27 12:50:40,C4713,P004,Notebook,Office Supplies,2,6.75,13.5,Shanghai,Mobile Pay
-STX009147,2025-03-27 12:52:52,C6549,P012,Running Shoes,Apparel,1,79.99,79.99,Amsterdam,Mobile Pay
-STX009148,2025-03-27 12:57:03,C6865,P003,Mechanical Keyboard,Electronics,5,89.99,449.95,Stockholm,Debit Card
-STX009149,2025-03-27 13:03:02,C5265,P009,Phone Charger,Electronics,1,16.99,16.99,Prague,Mobile Pay
-STX009150,2025-03-27 13:08:17,C8726,P009,Phone Charger,Electronics,1,16.99,16.99,Budapest,Debit Card
-STX009151,2025-03-27 13:24:51,C2420,P013,Yoga Mat,Fitness,2,29.99,59.98,Sao Paulo,Debit Card
-STX009152,2025-03-27 13:38:57,C2479,P014,Protein Bar,Food,5,2.49,12.45,Hamburg,Cash
-STX009153,2025-03-27 14:00:17,C3115,P014,Protein Bar,Food,1,2.49,2.49,Tokyo,Debit Card
-STX009154,2025-03-27 14:01:28,C5790,P012,Running Shoes,Apparel,2,79.99,159.98,Dubai,Debit Card
-STX009155,2025-03-27 14:10:15,C3958,P007,Water Bottle,Kitchen,1,19.99,19.99,Los Angeles,Debit Card
-STX009156,2025-03-27 14:14:24,C7367,P006,Coffee Mug,Kitchen,1,14.99,14.99,Buenos Aires,Debit Card
-STX009157,2025-03-27 14:38:36,C5263,P015,Headphones,Electronics,1,59.99,59.99,Dublin,Debit Card
-STX009158,2025-03-27 14:40:07,C4895,P002,USB-C Cable,Electronics,1,12.5,12.5,Athens,Debit Card
-STX009159,2025-03-27 14:54:33,C6115,P012,Running Shoes,Apparel,1,79.99,79.99,Berlin,Debit Card
-STX009160,2025-03-27 15:01:45,C7553,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Copenhagen,Debit Card
-STX009161,2025-03-27 15:16:02,C3870,P011,T-Shirt,Apparel,1,18.0,18.0,Munich,Mobile Pay
-STX009162,2025-03-27 15:44:28,C5947,P013,Yoga Mat,Fitness,2,29.99,59.98,London,Mobile Pay
-STX009163,2025-03-27 15:52:34,C7334,P008,Desk Lamp,Home,3,34.5,103.5,Paris,Debit Card
-STX009164,2025-03-27 16:05:02,C3713,P001,Wireless Mouse,Electronics,1,24.99,24.99,Zurich,Debit Card
-STX009165,2025-03-27 16:23:29,C6794,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Istanbul,Mobile Pay
-STX009166,2025-03-27 16:29:44,C5619,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Milan,Debit Card
-STX009167,2025-03-27 16:46:45,C8678,P007,Water Bottle,Kitchen,2,19.99,39.98,Seoul,Debit Card
-STX009168,2025-03-27 16:53:14,C1369,P009,Phone Charger,Electronics,1,16.99,16.99,Chicago,Mobile Pay
-STX009169,2025-03-27 16:59:13,C6091,P010,Backpack,Accessories,2,49.99,99.98,Vienna,Debit Card
-STX009170,2025-03-27 17:04:32,C3865,P007,Water Bottle,Kitchen,2,19.99,39.98,Paris,Cash
-STX009171,2025-03-27 17:14:33,C6028,P015,Headphones,Electronics,1,59.99,59.99,Copenhagen,Debit Card
-STX009172,2025-03-27 17:15:05,C6563,P008,Desk Lamp,Home,1,34.5,34.5,New York,Cash
-STX009173,2025-03-27 17:24:27,C7316,P011,T-Shirt,Apparel,5,18.0,90.0,Paris,Mobile Pay
-STX009174,2025-03-27 17:37:03,C6731,P002,USB-C Cable,Electronics,5,12.5,62.5,Madrid,Debit Card
-STX009175,2025-03-27 17:37:11,C6176,P007,Water Bottle,Kitchen,1,19.99,19.99,Oslo,Mobile Pay
-STX009176,2025-03-27 17:37:58,C7693,P011,T-Shirt,Apparel,2,18.0,36.0,Brussels,Mobile Pay
-STX009177,2025-03-27 17:50:21,C2041,P011,T-Shirt,Apparel,2,18.0,36.0,London,Mobile Pay
-STX009178,2025-03-27 17:51:53,C5061,P014,Protein Bar,Food,1,2.49,2.49,Istanbul,Cash
-STX009179,2025-03-27 18:03:09,C2931,P014,Protein Bar,Food,1,2.49,2.49,London,Debit Card
-STX009180,2025-03-27 18:06:40,C8228,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Tokyo,Credit Card
-STX009181,2025-03-27 18:17:24,C1446,P002,USB-C Cable,Electronics,4,12.5,50.0,Dublin,Debit Card
-STX009182,2025-03-27 18:18:43,C7502,P013,Yoga Mat,Fitness,3,29.99,89.97,Mexico City,Mobile Pay
-STX009183,2025-03-27 18:21:54,C9229,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Mexico City,Mobile Pay
-STX009184,2025-03-27 18:29:35,C5394,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Seoul,Credit Card
-STX009185,2025-03-27 18:30:06,C3405,P002,USB-C Cable,Electronics,1,12.5,12.5,Milan,Debit Card
-STX009186,2025-03-27 18:32:57,C1368,P009,Phone Charger,Electronics,1,16.99,16.99,Sao Paulo,Debit Card
-STX009187,2025-03-27 18:34:55,C6498,P012,Running Shoes,Apparel,2,79.99,159.98,Los Angeles,Debit Card
-STX009188,2025-03-27 18:39:50,C5993,P004,Notebook,Office Supplies,1,6.75,6.75,Hamburg,Credit Card
-STX009189,2025-03-27 18:40:44,C7444,P006,Coffee Mug,Kitchen,1,14.99,14.99,Warsaw,Debit Card
-STX009190,2025-03-27 18:46:59,C8654,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Shanghai,Debit Card
-STX009191,2025-03-27 18:51:26,C3681,P002,USB-C Cable,Electronics,3,12.5,37.5,Barcelona,Debit Card
-STX009192,2025-03-27 18:58:00,C7273,P009,Phone Charger,Electronics,2,16.99,33.98,Vienna,Debit Card
-STX009193,2025-03-27 18:58:22,C8118,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Singapore,Mobile Pay
-STX009194,2025-03-27 19:04:13,C1669,P009,Phone Charger,Electronics,1,16.99,16.99,Vienna,Debit Card
-STX009195,2025-03-27 19:05:24,C8783,P012,Running Shoes,Apparel,1,79.99,79.99,Barcelona,Mobile Pay
-STX009196,2025-03-27 19:09:36,C9863,P002,USB-C Cable,Electronics,1,12.5,12.5,Budapest,Debit Card
-STX009197,2025-03-27 19:10:27,C8514,P007,Water Bottle,Kitchen,1,19.99,19.99,Berlin,Credit Card
-STX009198,2025-03-27 19:12:04,C7767,P007,Water Bottle,Kitchen,4,19.99,79.96,Tokyo,Debit Card
-STX009199,2025-03-27 19:13:49,C8386,P013,Yoga Mat,Fitness,2,29.99,59.98,Hamburg,Mobile Pay
-STX009200,2025-03-27 19:16:49,C5668,P009,Phone Charger,Electronics,2,16.99,33.98,Zurich,Debit Card
-STX009201,2025-03-27 19:20:26,C4574,P002,USB-C Cable,Electronics,1,12.5,12.5,Seoul,Debit Card
-STX009202,2025-03-27 19:35:07,C6993,P011,T-Shirt,Apparel,3,18.0,54.0,Istanbul,Cash
-STX009203,2025-03-27 19:40:41,C5278,P002,USB-C Cable,Electronics,1,12.5,12.5,Amsterdam,Cash
-STX009204,2025-03-27 19:41:28,C6010,P012,Running Shoes,Apparel,2,79.99,159.98,Los Angeles,Debit Card
-STX009205,2025-03-27 19:43:02,C6439,P008,Desk Lamp,Home,1,34.5,34.5,Chicago,Debit Card
-STX009206,2025-03-27 19:46:45,C3192,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Sydney,Mobile Pay
-STX009207,2025-03-27 19:47:02,C8577,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Budapest,Credit Card
-STX009208,2025-03-27 19:50:32,C4914,P015,Headphones,Electronics,1,59.99,59.99,Rome,Debit Card
-STX009209,2025-03-27 19:51:24,C2345,P002,USB-C Cable,Electronics,4,12.5,50.0,London,Debit Card
-STX009210,2025-03-27 19:52:43,C8518,P001,Wireless Mouse,Electronics,2,24.99,49.98,Los Angeles,Debit Card
-STX009211,2025-03-27 19:53:41,C3574,P012,Running Shoes,Apparel,1,79.99,79.99,New York,Debit Card
-STX009212,2025-03-27 19:54:27,C7840,P006,Coffee Mug,Kitchen,1,14.99,14.99,London,Debit Card
-STX009213,2025-03-27 20:04:48,C3069,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Mumbai,Debit Card
-STX009214,2025-03-27 20:14:56,C7508,P007,Water Bottle,Kitchen,2,19.99,39.98,Seoul,Mobile Pay
-STX009215,2025-03-27 20:34:13,C2012,P010,Backpack,Accessories,1,49.99,49.99,New York,Debit Card
-STX009216,2025-03-27 20:38:10,C4764,P002,USB-C Cable,Electronics,2,12.5,25.0,Paris,Debit Card
-STX009217,2025-03-27 20:48:35,C2938,P008,Desk Lamp,Home,1,34.5,34.5,Sao Paulo,Credit Card
-STX009218,2025-03-27 21:04:44,C5359,P015,Headphones,Electronics,1,59.99,59.99,Hamburg,Cash
-STX009219,2025-03-27 21:07:51,C9010,P011,T-Shirt,Apparel,3,18.0,54.0,New York,Debit Card
-STX009220,2025-03-27 21:13:43,C5186,P002,USB-C Cable,Electronics,1,12.5,12.5,Toronto,Debit Card
-STX009221,2025-03-27 21:24:55,C2031,P014,Protein Bar,Food,3,2.49,7.47,Toronto,Debit Card
-STX009222,2025-03-27 21:28:56,C7448,P002,USB-C Cable,Electronics,1,12.5,12.5,Warsaw,Credit Card
-STX009223,2025-03-27 21:34:17,C4200,P007,Water Bottle,Kitchen,1,19.99,19.99,Seoul,Credit Card
-STX009224,2025-03-27 21:38:42,C3980,P001,Wireless Mouse,Electronics,1,24.99,24.99,Budapest,Debit Card
-STX009225,2025-03-27 21:48:56,C2178,P012,Running Shoes,Apparel,1,79.99,79.99,Mumbai,Debit Card
-STX009226,2025-03-28 08:02:05,C6371,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Madrid,Mobile Pay
-STX009227,2025-03-28 08:02:13,C3989,P007,Water Bottle,Kitchen,1,19.99,19.99,Shanghai,Debit Card
-STX009228,2025-03-28 08:11:29,C6937,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Munich,Cash
-STX009229,2025-03-28 08:24:44,C7975,P014,Protein Bar,Food,1,2.49,2.49,Paris,Mobile Pay
-STX009230,2025-03-28 08:39:27,C7730,P011,T-Shirt,Apparel,2,18.0,36.0,Singapore,Debit Card
-STX009231,2025-03-28 08:40:05,C6854,P001,Wireless Mouse,Electronics,4,24.99,99.96,London,Credit Card
-STX009232,2025-03-28 08:52:56,C4010,P007,Water Bottle,Kitchen,1,19.99,19.99,Milan,Debit Card
-STX009233,2025-03-28 08:55:27,C4310,P001,Wireless Mouse,Electronics,2,24.99,49.98,Lyon,Mobile Pay
-STX009234,2025-03-28 08:59:01,C3760,P013,Yoga Mat,Fitness,3,29.99,89.97,Amsterdam,Debit Card
-STX009235,2025-03-28 09:13:34,C9013,P009,Phone Charger,Electronics,1,16.99,16.99,Oslo,Mobile Pay
-STX009236,2025-03-28 09:18:15,C9971,P004,Notebook,Office Supplies,1,6.75,6.75,Dublin,Debit Card
-STX009237,2025-03-28 09:31:02,C5271,P011,T-Shirt,Apparel,1,18.0,18.0,Tokyo,Debit Card
-STX009238,2025-03-28 09:32:42,C3835,P009,Phone Charger,Electronics,1,16.99,16.99,Milan,Debit Card
-STX009239,2025-03-28 09:36:55,C7253,P012,Running Shoes,Apparel,3,79.99,239.97,New York,Debit Card
-STX009240,2025-03-28 09:44:26,C6449,P011,T-Shirt,Apparel,1,18.0,18.0,Sydney,Debit Card
-STX009241,2025-03-28 10:00:23,C4782,P013,Yoga Mat,Fitness,2,29.99,59.98,Copenhagen,Credit Card
-STX009242,2025-03-28 10:05:01,C9212,P014,Protein Bar,Food,1,2.49,2.49,London,Cash
-STX009243,2025-03-28 10:12:27,C8862,P014,Protein Bar,Food,1,2.49,2.49,Berlin,Debit Card
-STX009244,2025-03-28 10:30:47,C3874,P009,Phone Charger,Electronics,1,16.99,16.99,Istanbul,Mobile Pay
-STX009245,2025-03-28 10:31:40,C3192,P014,Protein Bar,Food,4,2.49,9.96,Istanbul,Debit Card
-STX009246,2025-03-28 10:32:52,C6085,P013,Yoga Mat,Fitness,5,29.99,149.95,London,Cash
-STX009247,2025-03-28 10:37:06,C4996,P009,Phone Charger,Electronics,3,16.99,50.97,Sydney,Credit Card
-STX009248,2025-03-28 10:37:18,C1195,P011,T-Shirt,Apparel,2,18.0,36.0,Buenos Aires,Debit Card
-STX009249,2025-03-28 10:51:55,C6651,P002,USB-C Cable,Electronics,1,12.5,12.5,Toronto,Debit Card
-STX009250,2025-03-28 10:55:40,C9702,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Paris,Mobile Pay
-STX009251,2025-03-28 10:57:45,C7692,P004,Notebook,Office Supplies,1,6.75,6.75,Sao Paulo,Credit Card
-STX009252,2025-03-28 11:03:52,C2419,P007,Water Bottle,Kitchen,2,19.99,39.98,Istanbul,Cash
-STX009253,2025-03-28 11:07:01,C5404,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Warsaw,Mobile Pay
-STX009254,2025-03-28 11:15:06,C2361,P014,Protein Bar,Food,1,2.49,2.49,London,Credit Card
-STX009255,2025-03-28 11:38:14,C7119,P011,T-Shirt,Apparel,1,18.0,18.0,Helsinki,Credit Card
-STX009256,2025-03-28 11:40:13,C7392,P004,Notebook,Office Supplies,1,6.75,6.75,Sao Paulo,Mobile Pay
-STX009257,2025-03-28 11:45:39,C1309,P007,Water Bottle,Kitchen,1,19.99,19.99,Dublin,Cash
-STX009258,2025-03-28 11:47:24,C7970,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Vienna,Debit Card
-STX009259,2025-03-28 11:58:17,C3906,P008,Desk Lamp,Home,2,34.5,69.0,Mumbai,Mobile Pay
-STX009260,2025-03-28 11:59:19,C5919,P014,Protein Bar,Food,1,2.49,2.49,Sao Paulo,Credit Card
-STX009261,2025-03-28 12:02:37,C5924,P008,Desk Lamp,Home,1,34.5,34.5,Rome,Debit Card
-STX009262,2025-03-28 12:04:45,C5197,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Paris,Debit Card
-STX009263,2025-03-28 12:15:11,C5519,P015,Headphones,Electronics,1,59.99,59.99,Zurich,Debit Card
-STX009264,2025-03-28 12:19:55,C2386,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Chicago,Mobile Pay
-STX009265,2025-03-28 12:20:34,C6222,P006,Coffee Mug,Kitchen,4,14.99,59.96,Singapore,Credit Card
-STX009266,2025-03-28 12:21:13,C3646,P010,Backpack,Accessories,2,49.99,99.98,Budapest,Credit Card
-STX009267,2025-03-28 12:23:15,C1765,P004,Notebook,Office Supplies,1,6.75,6.75,Istanbul,Debit Card
-STX009268,2025-03-28 12:23:42,C7069,P007,Water Bottle,Kitchen,5,19.99,99.95,Lagos,Mobile Pay
-STX009269,2025-03-28 12:24:42,C9780,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Cape Town,Credit Card
-STX009270,2025-03-28 12:24:55,C4858,P010,Backpack,Accessories,2,49.99,99.98,Toronto,Debit Card
-STX009271,2025-03-28 12:28:29,C7152,P015,Headphones,Electronics,3,59.99,179.97,Tokyo,Credit Card
-STX009272,2025-03-28 12:34:36,C2137,P002,USB-C Cable,Electronics,3,12.5,37.5,Milan,Credit Card
-STX009273,2025-03-28 12:43:34,C5923,P012,Running Shoes,Apparel,1,79.99,79.99,Stockholm,Credit Card
-STX009274,2025-03-28 13:02:37,C5187,P007,Water Bottle,Kitchen,1,19.99,19.99,Stockholm,Mobile Pay
-STX009275,2025-03-28 13:04:44,C3548,P011,T-Shirt,Apparel,5,18.0,90.0,Toronto,Debit Card
-STX009276,2025-03-28 13:27:36,C5008,P006,Coffee Mug,Kitchen,1,14.99,14.99,Munich,Debit Card
-STX009277,2025-03-28 13:36:34,C4098,P008,Desk Lamp,Home,1,34.5,34.5,Sao Paulo,Debit Card
-STX009278,2025-03-28 13:38:14,C5577,P001,Wireless Mouse,Electronics,1,24.99,24.99,Munich,Mobile Pay
-STX009279,2025-03-28 13:48:59,C8470,P011,T-Shirt,Apparel,2,18.0,36.0,Mexico City,Debit Card
-STX009280,2025-03-28 13:50:38,C3659,P015,Headphones,Electronics,1,59.99,59.99,Budapest,Debit Card
-STX009281,2025-03-28 13:54:31,C3915,P004,Notebook,Office Supplies,2,6.75,13.5,Istanbul,Mobile Pay
-STX009282,2025-03-28 13:54:46,C1654,P008,Desk Lamp,Home,1,34.5,34.5,Amsterdam,Credit Card
-STX009283,2025-03-28 14:17:19,C6010,P010,Backpack,Accessories,1,49.99,49.99,Sydney,Credit Card
-STX009284,2025-03-28 14:22:02,C4859,P008,Desk Lamp,Home,4,34.5,138.0,Seoul,Mobile Pay
-STX009285,2025-03-28 14:42:37,C6385,P006,Coffee Mug,Kitchen,1,14.99,14.99,Mexico City,Debit Card
-STX009286,2025-03-28 14:55:20,C6759,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Sao Paulo,Credit Card
-STX009287,2025-03-28 14:55:48,C4457,P001,Wireless Mouse,Electronics,2,24.99,49.98,Rome,Debit Card
-STX009288,2025-03-28 14:57:13,C9137,P007,Water Bottle,Kitchen,1,19.99,19.99,Rome,Debit Card
-STX009289,2025-03-28 15:10:01,C2609,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Madrid,Debit Card
-STX009290,2025-03-28 15:13:21,C6919,P004,Notebook,Office Supplies,1,6.75,6.75,Dubai,Debit Card
-STX009291,2025-03-28 15:20:32,C3549,P007,Water Bottle,Kitchen,3,19.99,59.97,New York,Debit Card
-STX009292,2025-03-28 15:29:06,C7244,P004,Notebook,Office Supplies,2,6.75,13.5,Chicago,Debit Card
-STX009293,2025-03-28 15:30:42,C5017,P009,Phone Charger,Electronics,2,16.99,33.98,Budapest,Debit Card
-STX009294,2025-03-28 15:31:27,C7577,P014,Protein Bar,Food,1,2.49,2.49,Vienna,Credit Card
-STX009295,2025-03-28 15:50:33,C5806,P001,Wireless Mouse,Electronics,1,24.99,24.99,Barcelona,Credit Card
-STX009296,2025-03-28 15:54:33,C6883,P011,T-Shirt,Apparel,2,18.0,36.0,Sydney,Debit Card
-STX009297,2025-03-28 16:00:26,C7439,P012,Running Shoes,Apparel,1,79.99,79.99,Budapest,Mobile Pay
-STX009298,2025-03-28 16:05:19,C6741,P008,Desk Lamp,Home,4,34.5,138.0,Los Angeles,Credit Card
-STX009299,2025-03-28 16:06:19,C7331,P002,USB-C Cable,Electronics,2,12.5,25.0,Warsaw,Credit Card
-STX009300,2025-03-28 16:07:06,C3118,P009,Phone Charger,Electronics,1,16.99,16.99,Sao Paulo,Debit Card
-STX009301,2025-03-28 16:19:14,C7748,P013,Yoga Mat,Fitness,1,29.99,29.99,Dublin,Debit Card
-STX009302,2025-03-28 16:23:28,C1315,P006,Coffee Mug,Kitchen,2,14.99,29.98,Rome,Mobile Pay
-STX009303,2025-03-28 16:24:01,C7465,P009,Phone Charger,Electronics,1,16.99,16.99,Warsaw,Debit Card
-STX009304,2025-03-28 16:24:16,C8879,P015,Headphones,Electronics,1,59.99,59.99,Amsterdam,Credit Card
-STX009305,2025-03-28 16:38:47,C1730,P008,Desk Lamp,Home,1,34.5,34.5,Berlin,Debit Card
-STX009306,2025-03-28 16:48:37,C9252,P011,T-Shirt,Apparel,1,18.0,18.0,Los Angeles,Mobile Pay
-STX009307,2025-03-28 16:52:31,C4256,P001,Wireless Mouse,Electronics,1,24.99,24.99,Toronto,Debit Card
-STX009308,2025-03-28 16:59:12,C4215,P009,Phone Charger,Electronics,2,16.99,33.98,Sydney,Credit Card
-STX009309,2025-03-28 17:00:40,C6253,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Mumbai,Cash
-STX009310,2025-03-28 17:03:22,C2601,P009,Phone Charger,Electronics,1,16.99,16.99,Seoul,Debit Card
-STX009311,2025-03-28 17:06:40,C9911,P006,Coffee Mug,Kitchen,1,14.99,14.99,Paris,Mobile Pay
-STX009312,2025-03-28 17:07:20,C5427,P006,Coffee Mug,Kitchen,2,14.99,29.98,Berlin,Debit Card
-STX009313,2025-03-28 17:07:38,C7172,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Brussels,Mobile Pay
-STX009314,2025-03-28 17:08:03,C8997,P002,USB-C Cable,Electronics,1,12.5,12.5,Chicago,Mobile Pay
-STX009315,2025-03-28 17:12:21,C9740,P013,Yoga Mat,Fitness,2,29.99,59.98,Chicago,Mobile Pay
-STX009316,2025-03-28 17:17:42,C5458,P009,Phone Charger,Electronics,1,16.99,16.99,New York,Credit Card
-STX009317,2025-03-28 17:22:26,C4662,P003,Mechanical Keyboard,Electronics,5,89.99,449.95,Seoul,Debit Card
-STX009318,2025-03-28 17:27:40,C6594,P001,Wireless Mouse,Electronics,2,24.99,49.98,Stockholm,Debit Card
-STX009319,2025-03-28 17:49:14,C7041,P001,Wireless Mouse,Electronics,1,24.99,24.99,Budapest,Mobile Pay
-STX009320,2025-03-28 18:11:51,C4637,P011,T-Shirt,Apparel,1,18.0,18.0,Barcelona,Mobile Pay
-STX009321,2025-03-28 18:22:15,C8907,P011,T-Shirt,Apparel,1,18.0,18.0,London,Debit Card
-STX009322,2025-03-28 18:24:55,C1882,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Munich,Credit Card
-STX009323,2025-03-28 18:39:31,C9462,P006,Coffee Mug,Kitchen,1,14.99,14.99,Tokyo,Cash
-STX009324,2025-03-28 18:42:07,C7684,P011,T-Shirt,Apparel,1,18.0,18.0,Sao Paulo,Debit Card
-STX009325,2025-03-28 18:53:58,C8602,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Berlin,Debit Card
-STX009326,2025-03-28 18:57:17,C2689,P015,Headphones,Electronics,1,59.99,59.99,Rome,Credit Card
-STX009327,2025-03-28 18:59:55,C2502,P014,Protein Bar,Food,2,2.49,4.98,Vienna,Credit Card
-STX009328,2025-03-28 19:02:14,C9420,P010,Backpack,Accessories,4,49.99,199.96,Madrid,Debit Card
-STX009329,2025-03-28 19:05:39,C1289,P002,USB-C Cable,Electronics,1,12.5,12.5,Warsaw,Cash
-STX009330,2025-03-28 19:09:13,C1646,P011,T-Shirt,Apparel,2,18.0,36.0,Mexico City,Mobile Pay
-STX009331,2025-03-28 19:13:15,C4598,P007,Water Bottle,Kitchen,3,19.99,59.97,Sydney,Debit Card
-STX009332,2025-03-28 19:14:32,C6813,P001,Wireless Mouse,Electronics,3,24.99,74.97,Prague,Credit Card
-STX009333,2025-03-28 19:19:50,C1023,P007,Water Bottle,Kitchen,1,19.99,19.99,Lyon,Debit Card
-STX009334,2025-03-28 19:21:47,C4519,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Paris,Mobile Pay
-STX009335,2025-03-28 19:29:23,C7038,P015,Headphones,Electronics,1,59.99,59.99,Copenhagen,Debit Card
-STX009336,2025-03-28 19:30:50,C3586,P015,Headphones,Electronics,1,59.99,59.99,Buenos Aires,Debit Card
-STX009337,2025-03-28 19:32:58,C6895,P008,Desk Lamp,Home,1,34.5,34.5,Rome,Cash
-STX009338,2025-03-28 19:36:43,C1798,P013,Yoga Mat,Fitness,1,29.99,29.99,Berlin,Credit Card
-STX009339,2025-03-28 19:46:32,C8776,P011,T-Shirt,Apparel,1,18.0,18.0,Rome,Debit Card
-STX009340,2025-03-28 19:47:31,C9462,P001,Wireless Mouse,Electronics,4,24.99,99.96,Berlin,Mobile Pay
-STX009341,2025-03-28 19:53:18,C2047,P013,Yoga Mat,Fitness,2,29.99,59.98,Hamburg,Debit Card
-STX009342,2025-03-28 19:54:07,C9225,P004,Notebook,Office Supplies,4,6.75,27.0,Lisbon,Cash
-STX009343,2025-03-28 19:55:40,C7875,P009,Phone Charger,Electronics,1,16.99,16.99,Chicago,Credit Card
-STX009344,2025-03-28 19:58:00,C7820,P012,Running Shoes,Apparel,1,79.99,79.99,Singapore,Credit Card
-STX009345,2025-03-28 20:21:46,C5356,P007,Water Bottle,Kitchen,4,19.99,79.96,Rome,Cash
-STX009346,2025-03-28 20:38:51,C7580,P001,Wireless Mouse,Electronics,1,24.99,24.99,Prague,Debit Card
-STX009347,2025-03-28 20:56:03,C6801,P008,Desk Lamp,Home,1,34.5,34.5,Sydney,Credit Card
-STX009348,2025-03-28 21:01:04,C2606,P010,Backpack,Accessories,1,49.99,49.99,Los Angeles,Mobile Pay
-STX009349,2025-03-28 21:04:10,C4201,P006,Coffee Mug,Kitchen,4,14.99,59.96,Zurich,Mobile Pay
-STX009350,2025-03-28 21:13:14,C9723,P006,Coffee Mug,Kitchen,1,14.99,14.99,Paris,Debit Card
-STX009351,2025-03-28 21:23:47,C3553,P014,Protein Bar,Food,1,2.49,2.49,Dublin,Debit Card
-STX009352,2025-03-28 21:32:18,C7625,P004,Notebook,Office Supplies,1,6.75,6.75,Sao Paulo,Credit Card
-STX009353,2025-03-28 21:35:38,C2215,P004,Notebook,Office Supplies,3,6.75,20.25,Los Angeles,Debit Card
-STX009354,2025-03-28 21:50:55,C7075,P002,USB-C Cable,Electronics,1,12.5,12.5,Los Angeles,Debit Card
-STX009355,2025-03-29 08:02:17,C8330,P009,Phone Charger,Electronics,3,16.99,50.97,Madrid,Debit Card
-STX009356,2025-03-29 08:08:12,C2537,P010,Backpack,Accessories,1,49.99,49.99,Istanbul,Debit Card
-STX009357,2025-03-29 08:13:08,C9977,P002,USB-C Cable,Electronics,2,12.5,25.0,London,Debit Card
-STX009358,2025-03-29 08:19:29,C1691,P013,Yoga Mat,Fitness,3,29.99,89.97,Mexico City,Debit Card
-STX009359,2025-03-29 08:23:36,C9155,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Rome,Debit Card
-STX009360,2025-03-29 08:34:03,C9158,P013,Yoga Mat,Fitness,1,29.99,29.99,Warsaw,Mobile Pay
-STX009361,2025-03-29 08:43:00,C8345,P006,Coffee Mug,Kitchen,1,14.99,14.99,Chicago,Credit Card
-STX009362,2025-03-29 08:46:36,C6892,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Rome,Mobile Pay
-STX009363,2025-03-29 08:54:42,C9575,P009,Phone Charger,Electronics,4,16.99,67.96,Stockholm,Debit Card
-STX009364,2025-03-29 08:55:12,C2995,P012,Running Shoes,Apparel,2,79.99,159.98,Chicago,Mobile Pay
-STX009365,2025-03-29 09:02:20,C8517,P010,Backpack,Accessories,1,49.99,49.99,Istanbul,Debit Card
-STX009366,2025-03-29 09:23:23,C9297,P006,Coffee Mug,Kitchen,1,14.99,14.99,Lyon,Debit Card
-STX009367,2025-03-29 09:30:55,C3085,P001,Wireless Mouse,Electronics,2,24.99,49.98,Lyon,Cash
-STX009368,2025-03-29 09:57:07,C8867,P013,Yoga Mat,Fitness,1,29.99,29.99,Singapore,Debit Card
-STX009369,2025-03-29 10:14:19,C9362,P013,Yoga Mat,Fitness,1,29.99,29.99,Berlin,Mobile Pay
-STX009370,2025-03-29 10:27:58,C4477,P013,Yoga Mat,Fitness,1,29.99,29.99,Stockholm,Mobile Pay
-STX009371,2025-03-29 10:28:05,C6797,P004,Notebook,Office Supplies,1,6.75,6.75,Lagos,Credit Card
-STX009372,2025-03-29 10:36:39,C2248,P012,Running Shoes,Apparel,1,79.99,79.99,Chicago,Cash
-STX009373,2025-03-29 10:42:23,C1296,P015,Headphones,Electronics,1,59.99,59.99,Hamburg,Mobile Pay
-STX009374,2025-03-29 10:46:57,C4025,P002,USB-C Cable,Electronics,1,12.5,12.5,Vienna,Debit Card
-STX009375,2025-03-29 10:48:18,C7558,P004,Notebook,Office Supplies,1,6.75,6.75,New York,Credit Card
-STX009376,2025-03-29 11:10:51,C5431,P011,T-Shirt,Apparel,1,18.0,18.0,Mexico City,Debit Card
-STX009377,2025-03-29 11:23:21,C6845,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Lyon,Credit Card
-STX009378,2025-03-29 11:26:46,C5764,P013,Yoga Mat,Fitness,3,29.99,89.97,Paris,Debit Card
-STX009379,2025-03-29 11:30:37,C3556,P005,Ballpoint Pen Pack,Office Supplies,5,8.49,42.45,Seoul,Cash
-STX009380,2025-03-29 11:34:32,C5642,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Singapore,Debit Card
-STX009381,2025-03-29 11:34:35,C2493,P009,Phone Charger,Electronics,1,16.99,16.99,Paris,Cash
-STX009382,2025-03-29 11:35:42,C1255,P013,Yoga Mat,Fitness,1,29.99,29.99,Tokyo,Debit Card
-STX009383,2025-03-29 11:36:25,C6199,P006,Coffee Mug,Kitchen,1,14.99,14.99,Paris,Debit Card
-STX009384,2025-03-29 11:41:44,C3671,P014,Protein Bar,Food,1,2.49,2.49,Munich,Credit Card
-STX009385,2025-03-29 11:44:26,C1864,P014,Protein Bar,Food,2,2.49,4.98,Stockholm,Debit Card
-STX009386,2025-03-29 11:44:39,C1611,P013,Yoga Mat,Fitness,2,29.99,59.98,Singapore,Mobile Pay
-STX009387,2025-03-29 11:45:59,C9053,P013,Yoga Mat,Fitness,1,29.99,29.99,Barcelona,Debit Card
-STX009388,2025-03-29 11:46:08,C1121,P013,Yoga Mat,Fitness,2,29.99,59.98,Sydney,Debit Card
-STX009389,2025-03-29 11:54:28,C1845,P010,Backpack,Accessories,1,49.99,49.99,Brussels,Mobile Pay
-STX009390,2025-03-29 11:57:18,C8625,P001,Wireless Mouse,Electronics,1,24.99,24.99,Hamburg,Debit Card
-STX009391,2025-03-29 12:01:12,C7023,P012,Running Shoes,Apparel,1,79.99,79.99,Madrid,Mobile Pay
-STX009392,2025-03-29 12:01:13,C8256,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Brussels,Debit Card
-STX009393,2025-03-29 12:04:56,C6700,P007,Water Bottle,Kitchen,3,19.99,59.97,Toronto,Cash
-STX009394,2025-03-29 12:05:18,C4225,P002,USB-C Cable,Electronics,2,12.5,25.0,Shanghai,Credit Card
-STX009395,2025-03-29 12:08:53,C3094,P011,T-Shirt,Apparel,2,18.0,36.0,Vienna,Mobile Pay
-STX009396,2025-03-29 12:09:22,C6848,P003,Mechanical Keyboard,Electronics,4,89.99,359.96,Rome,Credit Card
-STX009397,2025-03-29 12:10:46,C5438,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Mumbai,Debit Card
-STX009398,2025-03-29 12:17:22,C1417,P007,Water Bottle,Kitchen,3,19.99,59.97,Paris,Credit Card
-STX009399,2025-03-29 12:32:52,C3442,P015,Headphones,Electronics,1,59.99,59.99,Dubai,Mobile Pay
-STX009400,2025-03-29 12:35:42,C8612,P001,Wireless Mouse,Electronics,1,24.99,24.99,Brussels,Mobile Pay
-STX009401,2025-03-29 12:37:18,C8704,P004,Notebook,Office Supplies,2,6.75,13.5,Dubai,Mobile Pay
-STX009402,2025-03-29 12:37:19,C3222,P012,Running Shoes,Apparel,1,79.99,79.99,Stockholm,Mobile Pay
-STX009403,2025-03-29 12:37:22,C5867,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,London,Credit Card
-STX009404,2025-03-29 12:39:36,C4557,P001,Wireless Mouse,Electronics,4,24.99,99.96,Seoul,Debit Card
-STX009405,2025-03-29 12:39:54,C3543,P008,Desk Lamp,Home,2,34.5,69.0,Amsterdam,Debit Card
-STX009406,2025-03-29 12:43:24,C4217,P013,Yoga Mat,Fitness,2,29.99,59.98,New York,Cash
-STX009407,2025-03-29 12:51:02,C8085,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Hamburg,Credit Card
-STX009408,2025-03-29 12:53:50,C2812,P012,Running Shoes,Apparel,4,79.99,319.96,Barcelona,Mobile Pay
-STX009409,2025-03-29 12:54:10,C3553,P013,Yoga Mat,Fitness,4,29.99,119.96,New York,Mobile Pay
-STX009410,2025-03-29 12:54:40,C2212,P008,Desk Lamp,Home,1,34.5,34.5,Amsterdam,Debit Card
-STX009411,2025-03-29 12:55:27,C4216,P007,Water Bottle,Kitchen,1,19.99,19.99,Athens,Debit Card
-STX009412,2025-03-29 12:56:11,C3056,P008,Desk Lamp,Home,4,34.5,138.0,New York,Debit Card
-STX009413,2025-03-29 12:59:34,C7104,P015,Headphones,Electronics,1,59.99,59.99,Berlin,Debit Card
-STX009414,2025-03-29 13:00:04,C7659,P013,Yoga Mat,Fitness,4,29.99,119.96,Prague,Debit Card
-STX009415,2025-03-29 13:06:44,C9422,P013,Yoga Mat,Fitness,2,29.99,59.98,Shanghai,Mobile Pay
-STX009416,2025-03-29 13:20:17,C7101,P006,Coffee Mug,Kitchen,1,14.99,14.99,Berlin,Credit Card
-STX009417,2025-03-29 13:24:51,C1754,P006,Coffee Mug,Kitchen,1,14.99,14.99,Berlin,Debit Card
-STX009418,2025-03-29 13:34:12,C7503,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Paris,Debit Card
-STX009419,2025-03-29 13:48:38,C7625,P004,Notebook,Office Supplies,1,6.75,6.75,Buenos Aires,Mobile Pay
-STX009420,2025-03-29 13:56:02,C6415,P013,Yoga Mat,Fitness,2,29.99,59.98,Buenos Aires,Debit Card
-STX009421,2025-03-29 13:57:39,C4724,P010,Backpack,Accessories,3,49.99,149.97,Lyon,Debit Card
-STX009422,2025-03-29 14:25:19,C6082,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Toronto,Mobile Pay
-STX009423,2025-03-29 14:25:21,C3033,P007,Water Bottle,Kitchen,3,19.99,59.97,Shanghai,Debit Card
-STX009424,2025-03-29 14:27:58,C5510,P006,Coffee Mug,Kitchen,1,14.99,14.99,Paris,Mobile Pay
-STX009425,2025-03-29 14:28:22,C8179,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Cape Town,Credit Card
-STX009426,2025-03-29 14:30:00,C3834,P002,USB-C Cable,Electronics,1,12.5,12.5,Berlin,Debit Card
-STX009427,2025-03-29 14:30:49,C5184,P004,Notebook,Office Supplies,1,6.75,6.75,Munich,Debit Card
-STX009428,2025-03-29 14:37:51,C4652,P004,Notebook,Office Supplies,3,6.75,20.25,Chicago,Mobile Pay
-STX009429,2025-03-29 14:41:01,C4483,P014,Protein Bar,Food,1,2.49,2.49,Zurich,Debit Card
-STX009430,2025-03-29 15:04:38,C8199,P010,Backpack,Accessories,3,49.99,149.97,Berlin,Credit Card
-STX009431,2025-03-29 15:12:01,C8486,P001,Wireless Mouse,Electronics,1,24.99,24.99,Berlin,Mobile Pay
-STX009432,2025-03-29 15:22:02,C4344,P009,Phone Charger,Electronics,3,16.99,50.97,Munich,Cash
-STX009433,2025-03-29 15:22:50,C5201,P011,T-Shirt,Apparel,2,18.0,36.0,Seoul,Credit Card
-STX009434,2025-03-29 15:28:49,C1031,P012,Running Shoes,Apparel,3,79.99,239.97,Helsinki,Debit Card
-STX009435,2025-03-29 15:30:11,C1304,P002,USB-C Cable,Electronics,1,12.5,12.5,Madrid,Credit Card
-STX009436,2025-03-29 15:38:29,C6168,P012,Running Shoes,Apparel,1,79.99,79.99,Mumbai,Mobile Pay
-STX009437,2025-03-29 15:44:37,C2972,P006,Coffee Mug,Kitchen,1,14.99,14.99,Zurich,Mobile Pay
-STX009438,2025-03-29 15:47:22,C4270,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Mexico City,Cash
-STX009439,2025-03-29 15:49:10,C1311,P011,T-Shirt,Apparel,2,18.0,36.0,Tokyo,Mobile Pay
-STX009440,2025-03-29 15:50:35,C7167,P014,Protein Bar,Food,3,2.49,7.47,Rome,Debit Card
-STX009441,2025-03-29 15:58:00,C4481,P013,Yoga Mat,Fitness,5,29.99,149.95,Barcelona,Debit Card
-STX009442,2025-03-29 16:04:51,C1569,P004,Notebook,Office Supplies,1,6.75,6.75,Dubai,Debit Card
-STX009443,2025-03-29 16:08:10,C1623,P015,Headphones,Electronics,1,59.99,59.99,Prague,Mobile Pay
-STX009444,2025-03-29 16:11:29,C2876,P009,Phone Charger,Electronics,3,16.99,50.97,Shanghai,Debit Card
-STX009445,2025-03-29 16:11:46,C3445,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Toronto,Debit Card
-STX009446,2025-03-29 16:26:41,C8198,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Amsterdam,Debit Card
-STX009447,2025-03-29 16:31:03,C7817,P012,Running Shoes,Apparel,1,79.99,79.99,Chicago,Debit Card
-STX009448,2025-03-29 16:33:53,C3129,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Stockholm,Debit Card
-STX009449,2025-03-29 16:36:32,C4139,P002,USB-C Cable,Electronics,1,12.5,12.5,Vienna,Mobile Pay
-STX009450,2025-03-29 16:38:08,C1163,P011,T-Shirt,Apparel,1,18.0,18.0,Dublin,Debit Card
-STX009451,2025-03-29 16:43:11,C5382,P006,Coffee Mug,Kitchen,2,14.99,29.98,Brussels,Debit Card
-STX009452,2025-03-29 16:44:40,C3182,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Berlin,Credit Card
-STX009453,2025-03-29 16:51:03,C2081,P006,Coffee Mug,Kitchen,1,14.99,14.99,Singapore,Credit Card
-STX009454,2025-03-29 16:53:54,C9936,P007,Water Bottle,Kitchen,1,19.99,19.99,Berlin,Debit Card
-STX009455,2025-03-29 16:57:26,C9169,P002,USB-C Cable,Electronics,3,12.5,37.5,Cape Town,Credit Card
-STX009456,2025-03-29 17:05:39,C8086,P011,T-Shirt,Apparel,2,18.0,36.0,Los Angeles,Debit Card
-STX009457,2025-03-29 17:07:44,C5135,P001,Wireless Mouse,Electronics,2,24.99,49.98,New York,Credit Card
-STX009458,2025-03-29 17:14:39,C4278,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Zurich,Debit Card
-STX009459,2025-03-29 17:20:16,C9366,P006,Coffee Mug,Kitchen,2,14.99,29.98,Sao Paulo,Mobile Pay
-STX009460,2025-03-29 17:27:19,C7688,P011,T-Shirt,Apparel,1,18.0,18.0,Dubai,Debit Card
-STX009461,2025-03-29 17:27:30,C1804,P002,USB-C Cable,Electronics,1,12.5,12.5,Toronto,Mobile Pay
-STX009462,2025-03-29 17:29:01,C1744,P011,T-Shirt,Apparel,2,18.0,36.0,Berlin,Mobile Pay
-STX009463,2025-03-29 17:29:06,C4602,P007,Water Bottle,Kitchen,2,19.99,39.98,Seoul,Cash
-STX009464,2025-03-29 17:29:42,C2640,P014,Protein Bar,Food,1,2.49,2.49,Mexico City,Credit Card
-STX009465,2025-03-29 17:37:20,C1042,P011,T-Shirt,Apparel,2,18.0,36.0,Sydney,Debit Card
-STX009466,2025-03-29 17:38:04,C9402,P004,Notebook,Office Supplies,3,6.75,20.25,Seoul,Credit Card
-STX009467,2025-03-29 17:38:05,C2993,P010,Backpack,Accessories,2,49.99,99.98,Los Angeles,Mobile Pay
-STX009468,2025-03-29 17:40:37,C5644,P013,Yoga Mat,Fitness,1,29.99,29.99,Warsaw,Credit Card
-STX009469,2025-03-29 17:45:35,C5509,P012,Running Shoes,Apparel,1,79.99,79.99,New York,Debit Card
-STX009470,2025-03-29 17:49:02,C7650,P015,Headphones,Electronics,1,59.99,59.99,Athens,Debit Card
-STX009471,2025-03-29 17:52:10,C5318,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Berlin,Debit Card
-STX009472,2025-03-29 17:52:49,C5317,P010,Backpack,Accessories,1,49.99,49.99,Madrid,Debit Card
-STX009473,2025-03-29 17:53:32,C2642,P001,Wireless Mouse,Electronics,3,24.99,74.97,Tokyo,Mobile Pay
-STX009474,2025-03-29 17:55:41,C3006,P011,T-Shirt,Apparel,1,18.0,18.0,Istanbul,Mobile Pay
-STX009475,2025-03-29 17:56:26,C7028,P015,Headphones,Electronics,2,59.99,119.98,Sao Paulo,Credit Card
-STX009476,2025-03-29 17:59:31,C6844,P007,Water Bottle,Kitchen,1,19.99,19.99,Los Angeles,Mobile Pay
-STX009477,2025-03-29 18:00:04,C5774,P014,Protein Bar,Food,1,2.49,2.49,Zurich,Debit Card
-STX009478,2025-03-29 18:05:09,C4255,P007,Water Bottle,Kitchen,2,19.99,39.98,Mumbai,Cash
-STX009479,2025-03-29 18:07:30,C3345,P002,USB-C Cable,Electronics,2,12.5,25.0,Warsaw,Mobile Pay
-STX009480,2025-03-29 18:11:05,C6482,P004,Notebook,Office Supplies,4,6.75,27.0,Milan,Debit Card
-STX009481,2025-03-29 18:12:08,C7130,P015,Headphones,Electronics,3,59.99,179.97,Chicago,Debit Card
-STX009482,2025-03-29 18:17:34,C2288,P008,Desk Lamp,Home,4,34.5,138.0,Rome,Credit Card
-STX009483,2025-03-29 18:21:47,C2306,P008,Desk Lamp,Home,2,34.5,69.0,Milan,Debit Card
-STX009484,2025-03-29 18:23:28,C9694,P014,Protein Bar,Food,2,2.49,4.98,Paris,Credit Card
-STX009485,2025-03-29 18:23:37,C3997,P007,Water Bottle,Kitchen,2,19.99,39.98,Oslo,Mobile Pay
-STX009486,2025-03-29 18:25:59,C6786,P012,Running Shoes,Apparel,2,79.99,159.98,Prague,Cash
-STX009487,2025-03-29 18:28:15,C5070,P011,T-Shirt,Apparel,2,18.0,36.0,Chicago,Cash
-STX009488,2025-03-29 18:30:41,C5325,P001,Wireless Mouse,Electronics,4,24.99,99.96,Seoul,Debit Card
-STX009489,2025-03-29 18:33:23,C2586,P015,Headphones,Electronics,2,59.99,119.98,New York,Mobile Pay
-STX009490,2025-03-29 18:39:41,C3670,P012,Running Shoes,Apparel,1,79.99,79.99,Zurich,Debit Card
-STX009491,2025-03-29 18:42:27,C9127,P006,Coffee Mug,Kitchen,1,14.99,14.99,Munich,Mobile Pay
-STX009492,2025-03-29 18:44:24,C3099,P012,Running Shoes,Apparel,2,79.99,159.98,Shanghai,Debit Card
-STX009493,2025-03-29 18:50:15,C7336,P011,T-Shirt,Apparel,2,18.0,36.0,Zurich,Mobile Pay
-STX009494,2025-03-29 18:55:44,C4014,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Sao Paulo,Credit Card
-STX009495,2025-03-29 19:00:49,C8214,P008,Desk Lamp,Home,2,34.5,69.0,Oslo,Debit Card
-STX009496,2025-03-29 19:01:54,C8019,P014,Protein Bar,Food,2,2.49,4.98,Buenos Aires,Debit Card
-STX009497,2025-03-29 19:05:59,C8952,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Brussels,Credit Card
-STX009498,2025-03-29 19:09:50,C7338,P015,Headphones,Electronics,1,59.99,59.99,Amsterdam,Debit Card
-STX009499,2025-03-29 19:12:03,C9374,P008,Desk Lamp,Home,1,34.5,34.5,Berlin,Debit Card
-STX009500,2025-03-29 19:14:05,C4257,P010,Backpack,Accessories,2,49.99,99.98,Chicago,Debit Card
-STX009501,2025-03-29 19:39:00,C6538,P006,Coffee Mug,Kitchen,3,14.99,44.97,London,Debit Card
-STX009502,2025-03-29 19:41:35,C2271,P002,USB-C Cable,Electronics,1,12.5,12.5,Singapore,Credit Card
-STX009503,2025-03-29 19:51:53,C9959,P015,Headphones,Electronics,1,59.99,59.99,Athens,Debit Card
-STX009504,2025-03-29 19:51:59,C9782,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,New York,Debit Card
-STX009505,2025-03-29 19:54:34,C9026,P013,Yoga Mat,Fitness,3,29.99,89.97,Rome,Mobile Pay
-STX009506,2025-03-29 19:57:19,C6051,P011,T-Shirt,Apparel,3,18.0,54.0,Seoul,Credit Card
-STX009507,2025-03-29 19:58:50,C3252,P013,Yoga Mat,Fitness,5,29.99,149.95,Seoul,Cash
-STX009508,2025-03-29 20:02:53,C2474,P010,Backpack,Accessories,1,49.99,49.99,Madrid,Debit Card
-STX009509,2025-03-29 20:06:58,C4310,P001,Wireless Mouse,Electronics,1,24.99,24.99,Shanghai,Debit Card
-STX009510,2025-03-29 20:07:49,C4936,P014,Protein Bar,Food,5,2.49,12.45,Lagos,Mobile Pay
-STX009511,2025-03-29 20:07:52,C3893,P015,Headphones,Electronics,1,59.99,59.99,New York,Credit Card
-STX009512,2025-03-29 20:13:00,C7564,P009,Phone Charger,Electronics,3,16.99,50.97,Helsinki,Debit Card
-STX009513,2025-03-29 20:16:44,C5298,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Dubai,Debit Card
-STX009514,2025-03-29 20:20:46,C4682,P014,Protein Bar,Food,1,2.49,2.49,Budapest,Debit Card
-STX009515,2025-03-29 20:44:24,C5675,P013,Yoga Mat,Fitness,1,29.99,29.99,Madrid,Mobile Pay
-STX009516,2025-03-29 20:54:01,C5335,P008,Desk Lamp,Home,5,34.5,172.5,Warsaw,Mobile Pay
-STX009517,2025-03-29 21:08:59,C9094,P006,Coffee Mug,Kitchen,1,14.99,14.99,Los Angeles,Cash
-STX009518,2025-03-29 21:25:16,C3704,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Seoul,Debit Card
-STX009519,2025-03-29 21:34:57,C5889,P006,Coffee Mug,Kitchen,3,14.99,44.97,Dubai,Credit Card
-STX009520,2025-03-29 21:35:45,C3764,P012,Running Shoes,Apparel,2,79.99,159.98,Istanbul,Mobile Pay
-STX009521,2025-03-29 21:36:29,C6472,P007,Water Bottle,Kitchen,1,19.99,19.99,Vienna,Debit Card
-STX009522,2025-03-29 21:36:31,C1607,P004,Notebook,Office Supplies,1,6.75,6.75,Copenhagen,Debit Card
-STX009523,2025-03-29 21:58:14,C8885,P010,Backpack,Accessories,2,49.99,99.98,Zurich,Debit Card
-STX009524,2025-03-30 08:06:57,C4100,P009,Phone Charger,Electronics,1,16.99,16.99,Hamburg,Debit Card
-STX009525,2025-03-30 08:11:10,C4507,P002,USB-C Cable,Electronics,1,12.5,12.5,Seoul,Credit Card
-STX009526,2025-03-30 08:15:56,C5818,P015,Headphones,Electronics,1,59.99,59.99,Paris,Credit Card
-STX009527,2025-03-30 08:17:43,C2687,P010,Backpack,Accessories,1,49.99,49.99,Amsterdam,Credit Card
-STX009528,2025-03-30 08:18:09,C2111,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Seoul,Cash
-STX009529,2025-03-30 08:40:02,C9310,P010,Backpack,Accessories,2,49.99,99.98,New York,Mobile Pay
-STX009530,2025-03-30 08:48:35,C8285,P008,Desk Lamp,Home,1,34.5,34.5,Singapore,Debit Card
-STX009531,2025-03-30 08:54:01,C8810,P008,Desk Lamp,Home,1,34.5,34.5,Paris,Debit Card
-STX009532,2025-03-30 09:02:33,C7088,P012,Running Shoes,Apparel,1,79.99,79.99,Tokyo,Credit Card
-STX009533,2025-03-30 09:08:24,C9378,P014,Protein Bar,Food,2,2.49,4.98,Stockholm,Debit Card
-STX009534,2025-03-30 09:11:17,C5648,P007,Water Bottle,Kitchen,2,19.99,39.98,Zurich,Debit Card
-STX009535,2025-03-30 09:14:27,C6819,P004,Notebook,Office Supplies,2,6.75,13.5,Lagos,Debit Card
-STX009536,2025-03-30 09:28:24,C1526,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Prague,Mobile Pay
-STX009537,2025-03-30 09:30:52,C8770,P013,Yoga Mat,Fitness,3,29.99,89.97,Berlin,Debit Card
-STX009538,2025-03-30 09:32:11,C3043,P008,Desk Lamp,Home,2,34.5,69.0,Sydney,Credit Card
-STX009539,2025-03-30 09:41:51,C5350,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Barcelona,Mobile Pay
-STX009540,2025-03-30 09:45:26,C5747,P001,Wireless Mouse,Electronics,4,24.99,99.96,London,Debit Card
-STX009541,2025-03-30 09:51:31,C7105,P001,Wireless Mouse,Electronics,4,24.99,99.96,Amsterdam,Debit Card
-STX009542,2025-03-30 09:51:44,C8745,P011,T-Shirt,Apparel,5,18.0,90.0,Chicago,Debit Card
-STX009543,2025-03-30 09:53:52,C7924,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,London,Mobile Pay
-STX009544,2025-03-30 09:55:49,C9092,P007,Water Bottle,Kitchen,2,19.99,39.98,New York,Mobile Pay
-STX009545,2025-03-30 10:00:36,C5465,P002,USB-C Cable,Electronics,5,12.5,62.5,Munich,Cash
-STX009546,2025-03-30 10:02:32,C2191,P004,Notebook,Office Supplies,1,6.75,6.75,Tokyo,Mobile Pay
-STX009547,2025-03-30 10:05:33,C7873,P001,Wireless Mouse,Electronics,2,24.99,49.98,Hamburg,Mobile Pay
-STX009548,2025-03-30 10:14:01,C1581,P004,Notebook,Office Supplies,1,6.75,6.75,Vienna,Debit Card
-STX009549,2025-03-30 10:15:59,C5268,P011,T-Shirt,Apparel,2,18.0,36.0,Paris,Mobile Pay
-STX009550,2025-03-30 10:34:06,C9122,P007,Water Bottle,Kitchen,2,19.99,39.98,Brussels,Mobile Pay
-STX009551,2025-03-30 10:35:04,C8857,P006,Coffee Mug,Kitchen,1,14.99,14.99,Helsinki,Debit Card
-STX009552,2025-03-30 10:37:37,C5411,P006,Coffee Mug,Kitchen,1,14.99,14.99,Chicago,Mobile Pay
-STX009553,2025-03-30 10:45:18,C7371,P013,Yoga Mat,Fitness,1,29.99,29.99,Warsaw,Credit Card
-STX009554,2025-03-30 11:04:49,C8104,P010,Backpack,Accessories,1,49.99,49.99,Los Angeles,Credit Card
-STX009555,2025-03-30 11:08:47,C1640,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Zurich,Cash
-STX009556,2025-03-30 11:11:40,C4999,P010,Backpack,Accessories,1,49.99,49.99,New York,Debit Card
-STX009557,2025-03-30 11:15:13,C4109,P009,Phone Charger,Electronics,3,16.99,50.97,Sydney,Debit Card
-STX009558,2025-03-30 11:19:15,C8501,P011,T-Shirt,Apparel,1,18.0,18.0,Mumbai,Debit Card
-STX009559,2025-03-30 11:21:57,C7416,P011,T-Shirt,Apparel,2,18.0,36.0,Warsaw,Mobile Pay
-STX009560,2025-03-30 11:22:51,C3087,P011,T-Shirt,Apparel,2,18.0,36.0,Madrid,Debit Card
-STX009561,2025-03-30 11:22:57,C6870,P014,Protein Bar,Food,1,2.49,2.49,Madrid,Debit Card
-STX009562,2025-03-30 11:32:32,C6835,P007,Water Bottle,Kitchen,2,19.99,39.98,Milan,Debit Card
-STX009563,2025-03-30 11:44:41,C4588,P012,Running Shoes,Apparel,2,79.99,159.98,Oslo,Debit Card
-STX009564,2025-03-30 11:49:12,C2802,P006,Coffee Mug,Kitchen,5,14.99,74.95,New York,Mobile Pay
-STX009565,2025-03-30 11:51:57,C4723,P001,Wireless Mouse,Electronics,1,24.99,24.99,Berlin,Debit Card
-STX009566,2025-03-30 11:56:44,C9846,P010,Backpack,Accessories,4,49.99,199.96,London,Debit Card
-STX009567,2025-03-30 12:04:52,C2920,P012,Running Shoes,Apparel,2,79.99,159.98,Paris,Mobile Pay
-STX009568,2025-03-30 12:07:09,C8227,P015,Headphones,Electronics,1,59.99,59.99,Paris,Mobile Pay
-STX009569,2025-03-30 12:07:25,C8141,P008,Desk Lamp,Home,1,34.5,34.5,Barcelona,Credit Card
-STX009570,2025-03-30 12:10:32,C6588,P012,Running Shoes,Apparel,1,79.99,79.99,Istanbul,Debit Card
-STX009571,2025-03-30 12:19:04,C6371,P010,Backpack,Accessories,2,49.99,99.98,Seoul,Debit Card
-STX009572,2025-03-30 12:23:41,C7405,P015,Headphones,Electronics,1,59.99,59.99,Lyon,Cash
-STX009573,2025-03-30 12:24:13,C3772,P014,Protein Bar,Food,1,2.49,2.49,Rome,Debit Card
-STX009574,2025-03-30 12:26:46,C9997,P014,Protein Bar,Food,4,2.49,9.96,Lyon,Credit Card
-STX009575,2025-03-30 12:28:35,C4022,P011,T-Shirt,Apparel,1,18.0,18.0,Paris,Credit Card
-STX009576,2025-03-30 12:31:59,C9806,P004,Notebook,Office Supplies,3,6.75,20.25,Chicago,Debit Card
-STX009577,2025-03-30 12:35:46,C5513,P002,USB-C Cable,Electronics,2,12.5,25.0,London,Debit Card
-STX009578,2025-03-30 12:42:20,C2500,P002,USB-C Cable,Electronics,1,12.5,12.5,Mexico City,Credit Card
-STX009579,2025-03-30 12:46:35,C2585,P010,Backpack,Accessories,4,49.99,199.96,Los Angeles,Debit Card
-STX009580,2025-03-30 12:52:23,C6304,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Brussels,Mobile Pay
-STX009581,2025-03-30 12:53:14,C8191,P006,Coffee Mug,Kitchen,1,14.99,14.99,Milan,Cash
-STX009582,2025-03-30 12:53:23,C5443,P008,Desk Lamp,Home,2,34.5,69.0,New York,Credit Card
-STX009583,2025-03-30 12:59:57,C5319,P013,Yoga Mat,Fitness,3,29.99,89.97,Helsinki,Mobile Pay
-STX009584,2025-03-30 13:05:39,C6477,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Tokyo,Debit Card
-STX009585,2025-03-30 13:13:12,C5767,P002,USB-C Cable,Electronics,2,12.5,25.0,Singapore,Debit Card
-STX009586,2025-03-30 13:20:14,C2658,P010,Backpack,Accessories,4,49.99,199.96,Stockholm,Debit Card
-STX009587,2025-03-30 13:31:54,C7281,P013,Yoga Mat,Fitness,1,29.99,29.99,Munich,Mobile Pay
-STX009588,2025-03-30 13:41:48,C3823,P008,Desk Lamp,Home,2,34.5,69.0,Dubai,Debit Card
-STX009589,2025-03-30 13:48:20,C9508,P002,USB-C Cable,Electronics,1,12.5,12.5,Zurich,Mobile Pay
-STX009590,2025-03-30 13:56:05,C7140,P008,Desk Lamp,Home,1,34.5,34.5,Dublin,Cash
-STX009591,2025-03-30 14:00:21,C2315,P006,Coffee Mug,Kitchen,1,14.99,14.99,Sydney,Mobile Pay
-STX009592,2025-03-30 14:09:04,C2263,P010,Backpack,Accessories,3,49.99,149.97,Chicago,Debit Card
-STX009593,2025-03-30 14:13:02,C2035,P010,Backpack,Accessories,1,49.99,49.99,Barcelona,Cash
-STX009594,2025-03-30 14:13:21,C9909,P006,Coffee Mug,Kitchen,3,14.99,44.97,Vienna,Credit Card
-STX009595,2025-03-30 14:14:28,C1260,P001,Wireless Mouse,Electronics,1,24.99,24.99,Amsterdam,Mobile Pay
-STX009596,2025-03-30 14:20:40,C3858,P006,Coffee Mug,Kitchen,2,14.99,29.98,Oslo,Mobile Pay
-STX009597,2025-03-30 14:31:08,C4385,P011,T-Shirt,Apparel,2,18.0,36.0,Mexico City,Credit Card
-STX009598,2025-03-30 14:44:28,C8675,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Hamburg,Credit Card
-STX009599,2025-03-30 14:48:25,C4320,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Madrid,Credit Card
-STX009600,2025-03-30 14:50:51,C4478,P002,USB-C Cable,Electronics,1,12.5,12.5,Athens,Debit Card
-STX009601,2025-03-30 14:53:29,C5678,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Prague,Debit Card
-STX009602,2025-03-30 14:59:01,C9420,P009,Phone Charger,Electronics,1,16.99,16.99,Lagos,Debit Card
-STX009603,2025-03-30 15:02:29,C1332,P011,T-Shirt,Apparel,1,18.0,18.0,Amsterdam,Mobile Pay
-STX009604,2025-03-30 15:16:20,C4773,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Tokyo,Cash
-STX009605,2025-03-30 15:19:08,C2555,P004,Notebook,Office Supplies,2,6.75,13.5,Oslo,Credit Card
-STX009606,2025-03-30 15:20:48,C7646,P012,Running Shoes,Apparel,4,79.99,319.96,Lisbon,Debit Card
-STX009607,2025-03-30 15:27:14,C7080,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Stockholm,Debit Card
-STX009608,2025-03-30 15:34:32,C5714,P001,Wireless Mouse,Electronics,3,24.99,74.97,Athens,Cash
-STX009609,2025-03-30 15:34:41,C6160,P002,USB-C Cable,Electronics,3,12.5,37.5,Sydney,Mobile Pay
-STX009610,2025-03-30 15:39:13,C1081,P014,Protein Bar,Food,1,2.49,2.49,Stockholm,Mobile Pay
-STX009611,2025-03-30 15:56:21,C5541,P014,Protein Bar,Food,1,2.49,2.49,Prague,Credit Card
-STX009612,2025-03-30 16:00:17,C8020,P012,Running Shoes,Apparel,1,79.99,79.99,Munich,Debit Card
-STX009613,2025-03-30 16:10:48,C7343,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Singapore,Mobile Pay
-STX009614,2025-03-30 16:18:25,C1048,P006,Coffee Mug,Kitchen,2,14.99,29.98,Los Angeles,Cash
-STX009615,2025-03-30 16:26:10,C5230,P012,Running Shoes,Apparel,1,79.99,79.99,London,Debit Card
-STX009616,2025-03-30 16:29:00,C9333,P002,USB-C Cable,Electronics,1,12.5,12.5,Chicago,Debit Card
-STX009617,2025-03-30 16:34:35,C2177,P010,Backpack,Accessories,1,49.99,49.99,Sao Paulo,Mobile Pay
-STX009618,2025-03-30 16:36:17,C1644,P011,T-Shirt,Apparel,1,18.0,18.0,Chicago,Mobile Pay
-STX009619,2025-03-30 16:41:06,C1354,P006,Coffee Mug,Kitchen,1,14.99,14.99,Helsinki,Debit Card
-STX009620,2025-03-30 16:48:45,C4322,P004,Notebook,Office Supplies,3,6.75,20.25,Munich,Debit Card
-STX009621,2025-03-30 16:57:06,C7631,P011,T-Shirt,Apparel,3,18.0,54.0,Sydney,Debit Card
-STX009622,2025-03-30 17:01:38,C5929,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Brussels,Credit Card
-STX009623,2025-03-30 17:05:19,C8104,P002,USB-C Cable,Electronics,1,12.5,12.5,Barcelona,Debit Card
-STX009624,2025-03-30 17:12:27,C7306,P012,Running Shoes,Apparel,2,79.99,159.98,Tokyo,Debit Card
-STX009625,2025-03-30 17:14:51,C5716,P011,T-Shirt,Apparel,1,18.0,18.0,Lagos,Debit Card
-STX009626,2025-03-30 17:20:27,C4111,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Paris,Debit Card
-STX009627,2025-03-30 17:29:14,C8668,P010,Backpack,Accessories,1,49.99,49.99,Sao Paulo,Mobile Pay
-STX009628,2025-03-30 17:30:07,C1805,P009,Phone Charger,Electronics,2,16.99,33.98,Dublin,Credit Card
-STX009629,2025-03-30 17:32:45,C1137,P004,Notebook,Office Supplies,4,6.75,27.0,Munich,Mobile Pay
-STX009630,2025-03-30 17:34:42,C8588,P015,Headphones,Electronics,1,59.99,59.99,Istanbul,Debit Card
-STX009631,2025-03-30 17:36:48,C1535,P004,Notebook,Office Supplies,1,6.75,6.75,Hamburg,Debit Card
-STX009632,2025-03-30 17:40:21,C3988,P002,USB-C Cable,Electronics,1,12.5,12.5,Shanghai,Debit Card
-STX009633,2025-03-30 17:44:51,C4165,P013,Yoga Mat,Fitness,1,29.99,29.99,Tokyo,Cash
-STX009634,2025-03-30 17:58:43,C1518,P011,T-Shirt,Apparel,1,18.0,18.0,Chicago,Cash
-STX009635,2025-03-30 17:59:36,C9677,P003,Mechanical Keyboard,Electronics,4,89.99,359.96,Sao Paulo,Cash
-STX009636,2025-03-30 18:00:24,C6746,P015,Headphones,Electronics,3,59.99,179.97,Budapest,Credit Card
-STX009637,2025-03-30 18:00:53,C2229,P015,Headphones,Electronics,1,59.99,59.99,Istanbul,Mobile Pay
-STX009638,2025-03-30 18:02:50,C4848,P001,Wireless Mouse,Electronics,1,24.99,24.99,Chicago,Mobile Pay
-STX009639,2025-03-30 18:05:30,C3008,P014,Protein Bar,Food,1,2.49,2.49,Lisbon,Mobile Pay
-STX009640,2025-03-30 18:05:33,C4321,P014,Protein Bar,Food,1,2.49,2.49,Mexico City,Mobile Pay
-STX009641,2025-03-30 18:09:02,C7091,P012,Running Shoes,Apparel,2,79.99,159.98,Shanghai,Debit Card
-STX009642,2025-03-30 18:14:47,C5971,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,London,Mobile Pay
-STX009643,2025-03-30 18:16:49,C7475,P012,Running Shoes,Apparel,5,79.99,399.95,Dublin,Debit Card
-STX009644,2025-03-30 18:21:34,C6337,P009,Phone Charger,Electronics,2,16.99,33.98,Barcelona,Mobile Pay
-STX009645,2025-03-30 18:22:57,C9607,P011,T-Shirt,Apparel,3,18.0,54.0,Los Angeles,Debit Card
-STX009646,2025-03-30 18:23:33,C5392,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Sydney,Debit Card
-STX009647,2025-03-30 18:26:51,C2423,P006,Coffee Mug,Kitchen,5,14.99,74.95,Cape Town,Debit Card
-STX009648,2025-03-30 18:28:32,C2689,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Toronto,Debit Card
-STX009649,2025-03-30 18:28:51,C5108,P008,Desk Lamp,Home,1,34.5,34.5,Rome,Debit Card
-STX009650,2025-03-30 18:32:15,C8775,P001,Wireless Mouse,Electronics,2,24.99,49.98,Madrid,Debit Card
-STX009651,2025-03-30 18:32:33,C6436,P012,Running Shoes,Apparel,5,79.99,399.95,Sydney,Mobile Pay
-STX009652,2025-03-30 18:33:08,C8082,P012,Running Shoes,Apparel,1,79.99,79.99,Chicago,Credit Card
-STX009653,2025-03-30 18:42:58,C9297,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Los Angeles,Mobile Pay
-STX009654,2025-03-30 18:43:58,C2066,P014,Protein Bar,Food,1,2.49,2.49,Lyon,Mobile Pay
-STX009655,2025-03-30 18:45:26,C7396,P002,USB-C Cable,Electronics,2,12.5,25.0,Toronto,Mobile Pay
-STX009656,2025-03-30 18:46:07,C8309,P009,Phone Charger,Electronics,2,16.99,33.98,Madrid,Debit Card
-STX009657,2025-03-30 18:49:48,C5715,P007,Water Bottle,Kitchen,2,19.99,39.98,Shanghai,Mobile Pay
-STX009658,2025-03-30 18:49:58,C7414,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Sydney,Debit Card
-STX009659,2025-03-30 18:50:32,C9948,P004,Notebook,Office Supplies,3,6.75,20.25,Prague,Debit Card
-STX009660,2025-03-30 18:55:54,C8749,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Madrid,Mobile Pay
-STX009661,2025-03-30 18:55:59,C2181,P004,Notebook,Office Supplies,1,6.75,6.75,New York,Mobile Pay
-STX009662,2025-03-30 18:57:07,C1796,P001,Wireless Mouse,Electronics,3,24.99,74.97,Berlin,Mobile Pay
-STX009663,2025-03-30 19:03:20,C6537,P015,Headphones,Electronics,1,59.99,59.99,Prague,Debit Card
-STX009664,2025-03-30 19:03:32,C2152,P004,Notebook,Office Supplies,1,6.75,6.75,Paris,Mobile Pay
-STX009665,2025-03-30 19:08:05,C2053,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Lyon,Credit Card
-STX009666,2025-03-30 19:08:49,C6529,P006,Coffee Mug,Kitchen,1,14.99,14.99,New York,Debit Card
-STX009667,2025-03-30 19:11:28,C5327,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Sydney,Mobile Pay
-STX009668,2025-03-30 19:20:48,C6558,P015,Headphones,Electronics,2,59.99,119.98,Sydney,Mobile Pay
-STX009669,2025-03-30 19:24:16,C5897,P012,Running Shoes,Apparel,1,79.99,79.99,Toronto,Debit Card
-STX009670,2025-03-30 19:24:34,C4393,P001,Wireless Mouse,Electronics,1,24.99,24.99,Seoul,Debit Card
-STX009671,2025-03-30 19:30:28,C5047,P012,Running Shoes,Apparel,1,79.99,79.99,Paris,Debit Card
-STX009672,2025-03-30 19:31:42,C8137,P009,Phone Charger,Electronics,5,16.99,84.95,Lisbon,Mobile Pay
-STX009673,2025-03-30 19:42:57,C9381,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Istanbul,Debit Card
-STX009674,2025-03-30 19:46:08,C8976,P012,Running Shoes,Apparel,1,79.99,79.99,Mexico City,Mobile Pay
-STX009675,2025-03-30 19:47:43,C9741,P001,Wireless Mouse,Electronics,2,24.99,49.98,Sydney,Cash
-STX009676,2025-03-30 19:50:00,C3883,P001,Wireless Mouse,Electronics,4,24.99,99.96,Athens,Mobile Pay
-STX009677,2025-03-30 19:51:45,C8206,P009,Phone Charger,Electronics,1,16.99,16.99,Sao Paulo,Debit Card
-STX009678,2025-03-30 19:53:08,C4429,P004,Notebook,Office Supplies,5,6.75,33.75,Helsinki,Credit Card
-STX009679,2025-03-30 20:00:28,C3305,P009,Phone Charger,Electronics,4,16.99,67.96,Amsterdam,Debit Card
-STX009680,2025-03-30 20:01:44,C9771,P007,Water Bottle,Kitchen,1,19.99,19.99,Tokyo,Credit Card
-STX009681,2025-03-30 20:16:16,C2015,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Sao Paulo,Debit Card
-STX009682,2025-03-30 20:16:58,C1325,P011,T-Shirt,Apparel,1,18.0,18.0,Prague,Debit Card
-STX009683,2025-03-30 20:17:01,C4043,P012,Running Shoes,Apparel,1,79.99,79.99,Toronto,Mobile Pay
-STX009684,2025-03-30 20:25:40,C9804,P009,Phone Charger,Electronics,3,16.99,50.97,Buenos Aires,Credit Card
-STX009685,2025-03-30 20:33:21,C8522,P010,Backpack,Accessories,2,49.99,99.98,Hamburg,Debit Card
-STX009686,2025-03-30 20:34:05,C2705,P008,Desk Lamp,Home,3,34.5,103.5,Budapest,Mobile Pay
-STX009687,2025-03-30 20:40:49,C3970,P011,T-Shirt,Apparel,4,18.0,72.0,Oslo,Debit Card
-STX009688,2025-03-30 20:44:50,C8148,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Lagos,Debit Card
-STX009689,2025-03-30 20:44:55,C3069,P009,Phone Charger,Electronics,4,16.99,67.96,Stockholm,Cash
-STX009690,2025-03-30 20:46:06,C5475,P007,Water Bottle,Kitchen,1,19.99,19.99,Paris,Debit Card
-STX009691,2025-03-30 20:54:45,C6512,P001,Wireless Mouse,Electronics,1,24.99,24.99,Oslo,Mobile Pay
-STX009692,2025-03-30 20:55:56,C5168,P004,Notebook,Office Supplies,4,6.75,27.0,Sao Paulo,Credit Card
-STX009693,2025-03-30 21:11:51,C9653,P014,Protein Bar,Food,2,2.49,4.98,Stockholm,Debit Card
-STX009694,2025-03-30 21:13:42,C1800,P010,Backpack,Accessories,1,49.99,49.99,Lisbon,Mobile Pay
-STX009695,2025-03-30 21:32:34,C9537,P014,Protein Bar,Food,1,2.49,2.49,Chicago,Mobile Pay
-STX009696,2025-03-30 21:48:08,C8649,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Zurich,Debit Card
-STX009697,2025-03-30 21:49:22,C7820,P004,Notebook,Office Supplies,1,6.75,6.75,Amsterdam,Credit Card
-STX009698,2025-03-30 21:51:27,C1344,P010,Backpack,Accessories,1,49.99,49.99,Madrid,Mobile Pay
-STX009699,2025-03-30 21:56:03,C7292,P001,Wireless Mouse,Electronics,2,24.99,49.98,Tokyo,Credit Card
-STX009700,2025-03-30 21:57:26,C2372,P015,Headphones,Electronics,5,59.99,299.95,Rome,Debit Card
+STX008838,2025-03-24 08:07:54,USR_1005,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,London,Cash
+STX008839,2025-03-24 08:10:21,USR_1013,P015,Headphones,Electronics,1,59.99,59.99,Barcelona,Debit Card
+STX008840,2025-03-24 08:13:50,USR_1020,P009,Phone Charger,Electronics,1,16.99,16.99,Seoul,Debit Card
+STX008841,2025-03-24 08:31:49,USR_1026,P009,Phone Charger,Electronics,2,16.99,33.98,New York,Credit Card
+STX008842,2025-03-24 08:47:22,USR_1016,P006,Coffee Mug,Kitchen,3,14.99,44.97,Barcelona,Debit Card
+STX008843,2025-03-24 08:53:50,USR_1039,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Sydney,Mobile Pay
+STX008844,2025-03-24 09:03:52,USR_1021,P013,Yoga Mat,Fitness,1,29.99,29.99,Barcelona,Debit Card
+STX008845,2025-03-24 09:13:08,USR_1010,P011,T-Shirt,Apparel,2,18.0,36.0,Berlin,Mobile Pay
+STX008846,2025-03-24 09:29:00,USR_1006,P012,Running Shoes,Apparel,3,79.99,239.97,Lisbon,Debit Card
+STX008847,2025-03-24 09:30:04,USR_1014,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Rome,Mobile Pay
+STX008848,2025-03-24 09:35:11,USR_1036,P008,Desk Lamp,Home,4,34.5,138.0,Mumbai,Debit Card
+STX008849,2025-03-24 09:39:55,USR_1007,P002,USB-C Cable,Electronics,1,12.5,12.5,London,Cash
+STX008850,2025-03-24 09:40:04,USR_1025,P008,Desk Lamp,Home,2,34.5,69.0,Helsinki,Debit Card
+STX008851,2025-03-24 09:59:16,USR_1032,P009,Phone Charger,Electronics,3,16.99,50.97,Munich,Debit Card
+STX008852,2025-03-24 10:04:04,USR_1020,P011,T-Shirt,Apparel,2,18.0,36.0,Madrid,Mobile Pay
+STX008853,2025-03-24 10:04:25,USR_1002,P010,Backpack,Accessories,2,49.99,99.98,Sao Paulo,Debit Card
+STX008854,2025-03-24 10:13:23,USR_1021,P012,Running Shoes,Apparel,1,79.99,79.99,Dubai,Debit Card
+STX008855,2025-03-24 10:17:04,USR_1003,P010,Backpack,Accessories,2,49.99,99.98,Paris,Debit Card
+STX008856,2025-03-24 10:39:46,USR_1016,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Dubai,Credit Card
+STX008857,2025-03-24 10:57:31,USR_1007,P015,Headphones,Electronics,1,59.99,59.99,Copenhagen,Mobile Pay
+STX008858,2025-03-24 11:06:25,USR_1033,P004,Notebook,Office Supplies,1,6.75,6.75,Munich,Credit Card
+STX008859,2025-03-24 11:16:27,USR_1015,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Tokyo,Debit Card
+STX008860,2025-03-24 11:27:53,USR_1014,P002,USB-C Cable,Electronics,4,12.5,50.0,Chicago,Debit Card
+STX008861,2025-03-24 11:43:56,USR_1043,P010,Backpack,Accessories,4,49.99,199.96,Mumbai,Mobile Pay
+STX008862,2025-03-24 11:46:49,USR_1005,P001,Wireless Mouse,Electronics,2,24.99,49.98,Lisbon,Debit Card
+STX008863,2025-03-24 11:49:32,USR_1025,P001,Wireless Mouse,Electronics,2,24.99,49.98,Rome,Debit Card
+STX008864,2025-03-24 12:01:56,USR_1022,P013,Yoga Mat,Fitness,2,29.99,59.98,Munich,Debit Card
+STX008865,2025-03-24 12:08:37,USR_1007,P010,Backpack,Accessories,2,49.99,99.98,Sydney,Debit Card
+STX008866,2025-03-24 12:09:11,USR_1010,P006,Coffee Mug,Kitchen,1,14.99,14.99,Berlin,Mobile Pay
+STX008867,2025-03-24 12:13:46,USR_1038,P007,Water Bottle,Kitchen,1,19.99,19.99,Warsaw,Debit Card
+STX008868,2025-03-24 12:15:43,USR_1033,P001,Wireless Mouse,Electronics,4,24.99,99.96,Madrid,Cash
+STX008869,2025-03-24 12:19:14,USR_1032,P011,T-Shirt,Apparel,1,18.0,18.0,Shanghai,Debit Card
+STX008870,2025-03-24 12:20:26,USR_1040,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Milan,Debit Card
+STX008871,2025-03-24 12:23:42,USR_1038,P010,Backpack,Accessories,2,49.99,99.98,Warsaw,Debit Card
+STX008872,2025-03-24 12:35:19,USR_1017,P009,Phone Charger,Electronics,1,16.99,16.99,London,Debit Card
+STX008873,2025-03-24 12:38:30,USR_1034,P001,Wireless Mouse,Electronics,1,24.99,24.99,London,Cash
+STX008874,2025-03-24 12:41:09,USR_1008,P013,Yoga Mat,Fitness,1,29.99,29.99,Paris,Mobile Pay
+STX008875,2025-03-24 12:41:59,USR_1011,P001,Wireless Mouse,Electronics,5,24.99,124.95,Madrid,Debit Card
+STX008876,2025-03-24 12:45:57,USR_1009,P013,Yoga Mat,Fitness,5,29.99,149.95,Milan,Mobile Pay
+STX008877,2025-03-24 12:49:56,USR_1032,P002,USB-C Cable,Electronics,4,12.5,50.0,Vienna,Mobile Pay
+STX008878,2025-03-24 12:50:48,USR_1049,P010,Backpack,Accessories,1,49.99,49.99,Milan,Debit Card
+STX008879,2025-03-24 12:53:00,USR_1026,P014,Protein Bar,Food,1,2.49,2.49,Tokyo,Mobile Pay
+STX008880,2025-03-24 12:57:21,USR_1046,P006,Coffee Mug,Kitchen,2,14.99,29.98,Lyon,Debit Card
+STX008881,2025-03-24 12:58:55,USR_1000,P007,Water Bottle,Kitchen,2,19.99,39.98,Dublin,Debit Card
+STX008882,2025-03-24 13:00:03,USR_1008,P012,Running Shoes,Apparel,4,79.99,319.96,Barcelona,Debit Card
+STX008883,2025-03-24 13:02:20,USR_1011,P005,Ballpoint Pen Pack,Office Supplies,5,8.49,42.45,Chicago,Credit Card
+STX008884,2025-03-24 13:03:39,USR_1043,P011,T-Shirt,Apparel,3,18.0,54.0,Stockholm,Debit Card
+STX008885,2025-03-24 13:08:11,USR_1032,P004,Notebook,Office Supplies,2,6.75,13.5,Sydney,Debit Card
+STX008886,2025-03-24 13:16:25,USR_1035,P004,Notebook,Office Supplies,3,6.75,20.25,Hamburg,Debit Card
+STX008887,2025-03-24 13:35:33,USR_1041,P014,Protein Bar,Food,1,2.49,2.49,Chicago,Debit Card
+STX008888,2025-03-24 13:35:59,USR_1010,P013,Yoga Mat,Fitness,2,29.99,59.98,Budapest,Cash
+STX008889,2025-03-24 13:36:07,USR_1038,P012,Running Shoes,Apparel,1,79.99,79.99,Paris,Cash
+STX008890,2025-03-24 13:37:09,USR_1046,P009,Phone Charger,Electronics,1,16.99,16.99,Seoul,Cash
+STX008891,2025-03-24 14:03:35,USR_1036,P001,Wireless Mouse,Electronics,5,24.99,124.95,Budapest,Debit Card
+STX008892,2025-03-24 14:16:43,USR_1012,P002,USB-C Cable,Electronics,1,12.5,12.5,Copenhagen,Debit Card
+STX008893,2025-03-24 14:19:23,USR_1044,P012,Running Shoes,Apparel,1,79.99,79.99,Lagos,Debit Card
+STX008894,2025-03-24 14:29:03,USR_1027,P007,Water Bottle,Kitchen,1,19.99,19.99,Oslo,Credit Card
+STX008895,2025-03-24 14:34:16,USR_1020,P007,Water Bottle,Kitchen,2,19.99,39.98,Prague,Credit Card
+STX008896,2025-03-24 14:38:58,USR_1028,P015,Headphones,Electronics,4,59.99,239.96,Oslo,Mobile Pay
+STX008897,2025-03-24 15:00:43,USR_1032,P008,Desk Lamp,Home,5,34.5,172.5,Singapore,Mobile Pay
+STX008898,2025-03-24 15:08:17,USR_1004,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Mumbai,Credit Card
+STX008899,2025-03-24 15:22:42,USR_1022,P014,Protein Bar,Food,1,2.49,2.49,Seoul,Debit Card
+STX008900,2025-03-24 15:34:42,USR_1010,P013,Yoga Mat,Fitness,2,29.99,59.98,Istanbul,Debit Card
+STX008901,2025-03-24 15:43:17,USR_1040,P004,Notebook,Office Supplies,2,6.75,13.5,Lyon,Debit Card
+STX008902,2025-03-24 15:46:12,USR_1026,P013,Yoga Mat,Fitness,1,29.99,29.99,Toronto,Debit Card
+STX008903,2025-03-24 16:00:54,USR_1041,P015,Headphones,Electronics,2,59.99,119.98,Paris,Mobile Pay
+STX008904,2025-03-24 16:01:13,USR_1040,P015,Headphones,Electronics,1,59.99,59.99,Paris,Mobile Pay
+STX008905,2025-03-24 16:17:44,USR_1045,P012,Running Shoes,Apparel,1,79.99,79.99,Warsaw,Credit Card
+STX008906,2025-03-24 16:19:21,USR_1005,P007,Water Bottle,Kitchen,3,19.99,59.97,Mexico City,Debit Card
+STX008907,2025-03-24 16:21:43,USR_1015,P014,Protein Bar,Food,2,2.49,4.98,Amsterdam,Debit Card
+STX008908,2025-03-24 16:29:20,USR_1005,P010,Backpack,Accessories,1,49.99,49.99,Warsaw,Mobile Pay
+STX008909,2025-03-24 16:30:49,USR_1041,P013,Yoga Mat,Fitness,2,29.99,59.98,New York,Debit Card
+STX008910,2025-03-24 16:34:19,USR_1033,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Warsaw,Cash
+STX008911,2025-03-24 16:43:29,USR_1003,P006,Coffee Mug,Kitchen,1,14.99,14.99,Sydney,Credit Card
+STX008912,2025-03-24 16:48:46,USR_1017,P004,Notebook,Office Supplies,3,6.75,20.25,Warsaw,Mobile Pay
+STX008913,2025-03-24 16:51:23,USR_1000,P007,Water Bottle,Kitchen,3,19.99,59.97,Warsaw,Mobile Pay
+STX008914,2025-03-24 16:56:04,USR_1031,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Zurich,Mobile Pay
+STX008915,2025-03-24 17:03:11,USR_1041,P001,Wireless Mouse,Electronics,4,24.99,99.96,Los Angeles,Debit Card
+STX008916,2025-03-24 17:06:11,USR_1006,P002,USB-C Cable,Electronics,4,12.5,50.0,Athens,Debit Card
+STX008917,2025-03-24 17:13:41,USR_1002,P010,Backpack,Accessories,2,49.99,99.98,Paris,Debit Card
+STX008918,2025-03-24 17:21:31,USR_1016,P014,Protein Bar,Food,2,2.49,4.98,Lagos,Cash
+STX008919,2025-03-24 17:49:56,USR_1046,P002,USB-C Cable,Electronics,1,12.5,12.5,Barcelona,Credit Card
+STX008920,2025-03-24 17:52:50,USR_1042,P010,Backpack,Accessories,4,49.99,199.96,Brussels,Credit Card
+STX008921,2025-03-24 17:54:50,USR_1004,P008,Desk Lamp,Home,1,34.5,34.5,Prague,Credit Card
+STX008922,2025-03-24 17:58:05,USR_1038,P011,T-Shirt,Apparel,2,18.0,36.0,Los Angeles,Mobile Pay
+STX008923,2025-03-24 18:03:29,USR_1010,P014,Protein Bar,Food,1,2.49,2.49,Madrid,Mobile Pay
+STX008924,2025-03-24 18:07:38,USR_1037,P007,Water Bottle,Kitchen,3,19.99,59.97,Lyon,Debit Card
+STX008925,2025-03-24 18:13:43,USR_1028,P009,Phone Charger,Electronics,1,16.99,16.99,Berlin,Debit Card
+STX008926,2025-03-24 18:20:19,USR_1013,P006,Coffee Mug,Kitchen,1,14.99,14.99,Lyon,Mobile Pay
+STX008927,2025-03-24 18:28:18,USR_1003,P009,Phone Charger,Electronics,1,16.99,16.99,Toronto,Debit Card
+STX008928,2025-03-24 18:28:53,USR_1006,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Berlin,Debit Card
+STX008929,2025-03-24 18:31:52,USR_1029,P015,Headphones,Electronics,4,59.99,239.96,Brussels,Credit Card
+STX008930,2025-03-24 18:32:07,USR_1022,P001,Wireless Mouse,Electronics,1,24.99,24.99,Paris,Debit Card
+STX008931,2025-03-24 18:44:08,USR_1042,P008,Desk Lamp,Home,2,34.5,69.0,Munich,Debit Card
+STX008932,2025-03-24 18:47:24,USR_1037,P015,Headphones,Electronics,1,59.99,59.99,Buenos Aires,Credit Card
+STX008933,2025-03-24 18:51:30,USR_1027,P004,Notebook,Office Supplies,2,6.75,13.5,Los Angeles,Debit Card
+STX008934,2025-03-24 18:55:33,USR_1012,P008,Desk Lamp,Home,1,34.5,34.5,Mexico City,Debit Card
+STX008935,2025-03-24 18:55:52,USR_1022,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Paris,Debit Card
+STX008936,2025-03-24 18:56:24,USR_1032,P009,Phone Charger,Electronics,2,16.99,33.98,New York,Debit Card
+STX008937,2025-03-24 18:57:26,USR_1034,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Seoul,Credit Card
+STX008938,2025-03-24 18:57:40,USR_1001,P011,T-Shirt,Apparel,2,18.0,36.0,Shanghai,Credit Card
+STX008939,2025-03-24 19:01:32,USR_1026,P012,Running Shoes,Apparel,4,79.99,319.96,Sydney,Debit Card
+STX008940,2025-03-24 19:01:45,USR_1003,P008,Desk Lamp,Home,1,34.5,34.5,Singapore,Mobile Pay
+STX008941,2025-03-24 19:02:37,USR_1011,P009,Phone Charger,Electronics,5,16.99,84.95,Stockholm,Cash
+STX008942,2025-03-24 19:05:25,USR_1024,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Vienna,Debit Card
+STX008943,2025-03-24 19:08:39,USR_1047,P002,USB-C Cable,Electronics,2,12.5,25.0,New York,Debit Card
+STX008944,2025-03-24 19:17:58,USR_1026,P006,Coffee Mug,Kitchen,1,14.99,14.99,Sao Paulo,Mobile Pay
+STX008945,2025-03-24 19:21:24,USR_1022,P002,USB-C Cable,Electronics,2,12.5,25.0,Istanbul,Mobile Pay
+STX008946,2025-03-24 19:31:14,USR_1020,P011,T-Shirt,Apparel,1,18.0,18.0,Toronto,Debit Card
+STX008947,2025-03-24 19:32:21,USR_1025,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Tokyo,Cash
+STX008948,2025-03-24 19:36:27,USR_1006,P002,USB-C Cable,Electronics,5,12.5,62.5,Istanbul,Debit Card
+STX008949,2025-03-24 19:49:45,USR_1049,P011,T-Shirt,Apparel,1,18.0,18.0,Budapest,Mobile Pay
+STX008950,2025-03-24 19:51:19,USR_1029,P001,Wireless Mouse,Electronics,3,24.99,74.97,Amsterdam,Mobile Pay
+STX008951,2025-03-24 19:54:25,USR_1044,P011,T-Shirt,Apparel,1,18.0,18.0,Milan,Debit Card
+STX008952,2025-03-24 19:58:16,USR_1045,P008,Desk Lamp,Home,2,34.5,69.0,Madrid,Debit Card
+STX008953,2025-03-24 19:59:45,USR_1048,P007,Water Bottle,Kitchen,1,19.99,19.99,Hamburg,Debit Card
+STX008954,2025-03-24 19:59:48,USR_1044,P004,Notebook,Office Supplies,2,6.75,13.5,Vienna,Cash
+STX008955,2025-03-24 20:03:11,USR_1047,P015,Headphones,Electronics,1,59.99,59.99,Paris,Debit Card
+STX008956,2025-03-24 20:18:40,USR_1002,P009,Phone Charger,Electronics,3,16.99,50.97,Vienna,Debit Card
+STX008957,2025-03-24 20:19:34,USR_1040,P001,Wireless Mouse,Electronics,1,24.99,24.99,Sydney,Credit Card
+STX008958,2025-03-24 20:19:35,USR_1006,P011,T-Shirt,Apparel,3,18.0,54.0,Rome,Debit Card
+STX008959,2025-03-24 20:29:48,USR_1004,P007,Water Bottle,Kitchen,1,19.99,19.99,Munich,Debit Card
+STX008960,2025-03-24 20:46:20,USR_1024,P012,Running Shoes,Apparel,1,79.99,79.99,Mexico City,Mobile Pay
+STX008961,2025-03-24 20:53:46,USR_1013,P010,Backpack,Accessories,3,49.99,149.97,Mumbai,Credit Card
+STX008962,2025-03-24 21:08:28,USR_1025,P002,USB-C Cable,Electronics,1,12.5,12.5,Tokyo,Cash
+STX008963,2025-03-24 21:08:40,USR_1017,P008,Desk Lamp,Home,2,34.5,69.0,Zurich,Cash
+STX008964,2025-03-24 21:09:16,USR_1049,P006,Coffee Mug,Kitchen,3,14.99,44.97,Oslo,Debit Card
+STX008965,2025-03-24 21:33:12,USR_1044,P015,Headphones,Electronics,3,59.99,179.97,Berlin,Debit Card
+STX008966,2025-03-24 21:43:07,USR_1035,P011,T-Shirt,Apparel,3,18.0,54.0,Madrid,Debit Card
+STX008967,2025-03-24 21:53:20,USR_1022,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Vienna,Debit Card
+STX008968,2025-03-24 21:53:38,USR_1022,P002,USB-C Cable,Electronics,1,12.5,12.5,Rome,Cash
+STX008969,2025-03-25 08:01:02,USR_1030,P015,Headphones,Electronics,1,59.99,59.99,Shanghai,Mobile Pay
+STX008970,2025-03-25 08:04:07,USR_1028,P008,Desk Lamp,Home,3,34.5,103.5,Prague,Credit Card
+STX008971,2025-03-25 08:04:09,USR_1004,P011,T-Shirt,Apparel,2,18.0,36.0,Chicago,Cash
+STX008972,2025-03-25 08:12:06,USR_1031,P008,Desk Lamp,Home,2,34.5,69.0,Barcelona,Debit Card
+STX008973,2025-03-25 08:12:48,USR_1023,P009,Phone Charger,Electronics,4,16.99,67.96,Amsterdam,Debit Card
+STX008974,2025-03-25 08:28:20,USR_1005,P009,Phone Charger,Electronics,1,16.99,16.99,Hamburg,Mobile Pay
+STX008975,2025-03-25 08:50:49,USR_1017,P006,Coffee Mug,Kitchen,3,14.99,44.97,Helsinki,Mobile Pay
+STX008976,2025-03-25 08:58:00,USR_1035,P011,T-Shirt,Apparel,2,18.0,36.0,Rome,Debit Card
+STX008977,2025-03-25 09:01:13,USR_1010,P015,Headphones,Electronics,1,59.99,59.99,Buenos Aires,Credit Card
+STX008978,2025-03-25 09:06:21,USR_1016,P009,Phone Charger,Electronics,1,16.99,16.99,Chicago,Mobile Pay
+STX008979,2025-03-25 09:22:34,USR_1016,P015,Headphones,Electronics,2,59.99,119.98,Hamburg,Debit Card
+STX008980,2025-03-25 09:25:42,USR_1000,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Shanghai,Mobile Pay
+STX008981,2025-03-25 09:29:13,USR_1029,P001,Wireless Mouse,Electronics,2,24.99,49.98,Sao Paulo,Debit Card
+STX008982,2025-03-25 09:33:13,USR_1028,P014,Protein Bar,Food,3,2.49,7.47,Shanghai,Debit Card
+STX008983,2025-03-25 09:39:24,USR_1034,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Milan,Cash
+STX008984,2025-03-25 09:39:25,USR_1021,P012,Running Shoes,Apparel,1,79.99,79.99,Paris,Mobile Pay
+STX008985,2025-03-25 10:02:11,USR_1024,P006,Coffee Mug,Kitchen,1,14.99,14.99,Barcelona,Credit Card
+STX008986,2025-03-25 10:02:36,USR_1001,P008,Desk Lamp,Home,4,34.5,138.0,London,Mobile Pay
+STX008987,2025-03-25 10:11:32,USR_1004,P010,Backpack,Accessories,1,49.99,49.99,Barcelona,Debit Card
+STX008988,2025-03-25 10:16:59,USR_1043,P013,Yoga Mat,Fitness,2,29.99,59.98,New York,Mobile Pay
+STX008989,2025-03-25 10:25:09,USR_1031,P013,Yoga Mat,Fitness,1,29.99,29.99,Toronto,Credit Card
+STX008990,2025-03-25 10:28:10,USR_1027,P006,Coffee Mug,Kitchen,2,14.99,29.98,Sydney,Debit Card
+STX008991,2025-03-25 10:30:40,USR_1028,P004,Notebook,Office Supplies,3,6.75,20.25,Istanbul,Credit Card
+STX008992,2025-03-25 10:37:34,USR_1031,P008,Desk Lamp,Home,2,34.5,69.0,Toronto,Debit Card
+STX008993,2025-03-25 11:23:12,USR_1023,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Rome,Credit Card
+STX008994,2025-03-25 11:24:10,USR_1018,P012,Running Shoes,Apparel,1,79.99,79.99,Madrid,Debit Card
+STX008995,2025-03-25 11:28:29,USR_1048,P015,Headphones,Electronics,2,59.99,119.98,Dubai,Debit Card
+STX008996,2025-03-25 11:31:24,USR_1017,P010,Backpack,Accessories,5,49.99,249.95,Athens,Debit Card
+STX008997,2025-03-25 11:38:12,USR_1012,P013,Yoga Mat,Fitness,3,29.99,89.97,Vienna,Debit Card
+STX008998,2025-03-25 11:52:42,USR_1003,P004,Notebook,Office Supplies,2,6.75,13.5,Tokyo,Mobile Pay
+STX008999,2025-03-25 11:53:33,USR_1010,P009,Phone Charger,Electronics,1,16.99,16.99,Sao Paulo,Debit Card
+STX009000,2025-03-25 12:03:02,USR_1016,P014,Protein Bar,Food,1,2.49,2.49,Milan,Debit Card
+STX009001,2025-03-25 12:10:16,USR_1042,P013,Yoga Mat,Fitness,2,29.99,59.98,Madrid,Mobile Pay
+STX009002,2025-03-25 12:10:30,USR_1016,P004,Notebook,Office Supplies,1,6.75,6.75,Los Angeles,Credit Card
+STX009003,2025-03-25 12:10:41,USR_1046,P014,Protein Bar,Food,1,2.49,2.49,Oslo,Debit Card
+STX009004,2025-03-25 12:15:04,USR_1007,P008,Desk Lamp,Home,3,34.5,103.5,Mexico City,Debit Card
+STX009005,2025-03-25 12:15:39,USR_1024,P008,Desk Lamp,Home,5,34.5,172.5,Copenhagen,Mobile Pay
+STX009006,2025-03-25 12:18:48,USR_1036,P004,Notebook,Office Supplies,1,6.75,6.75,Shanghai,Debit Card
+STX009007,2025-03-25 12:20:03,USR_1046,P004,Notebook,Office Supplies,4,6.75,27.0,Budapest,Mobile Pay
+STX009008,2025-03-25 12:25:48,USR_1030,P001,Wireless Mouse,Electronics,1,24.99,24.99,Los Angeles,Debit Card
+STX009009,2025-03-25 12:30:04,USR_1037,P010,Backpack,Accessories,5,49.99,249.95,Stockholm,Credit Card
+STX009010,2025-03-25 12:30:10,USR_1023,P011,T-Shirt,Apparel,1,18.0,18.0,Amsterdam,Debit Card
+STX009011,2025-03-25 12:32:51,USR_1040,P009,Phone Charger,Electronics,1,16.99,16.99,Barcelona,Debit Card
+STX009012,2025-03-25 12:36:05,USR_1048,P013,Yoga Mat,Fitness,1,29.99,29.99,Dublin,Debit Card
+STX009013,2025-03-25 12:55:56,USR_1021,P010,Backpack,Accessories,1,49.99,49.99,Oslo,Cash
+STX009014,2025-03-25 12:56:58,USR_1032,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Amsterdam,Debit Card
+STX009015,2025-03-25 12:58:11,USR_1021,P012,Running Shoes,Apparel,1,79.99,79.99,Los Angeles,Debit Card
+STX009016,2025-03-25 13:14:07,USR_1020,P002,USB-C Cable,Electronics,4,12.5,50.0,Shanghai,Debit Card
+STX009017,2025-03-25 13:20:51,USR_1045,P003,Mechanical Keyboard,Electronics,4,89.99,359.96,Tokyo,Debit Card
+STX009018,2025-03-25 13:32:33,USR_1012,P012,Running Shoes,Apparel,3,79.99,239.97,Sao Paulo,Debit Card
+STX009019,2025-03-25 13:39:40,USR_1012,P013,Yoga Mat,Fitness,2,29.99,59.98,Paris,Debit Card
+STX009020,2025-03-25 13:39:45,USR_1029,P003,Mechanical Keyboard,Electronics,4,89.99,359.96,Toronto,Debit Card
+STX009021,2025-03-25 13:44:16,USR_1003,P013,Yoga Mat,Fitness,4,29.99,119.96,Sydney,Debit Card
+STX009022,2025-03-25 13:55:10,USR_1015,P007,Water Bottle,Kitchen,2,19.99,39.98,Dublin,Credit Card
+STX009023,2025-03-25 13:56:30,USR_1022,P001,Wireless Mouse,Electronics,2,24.99,49.98,Paris,Mobile Pay
+STX009024,2025-03-25 13:56:57,USR_1021,P006,Coffee Mug,Kitchen,1,14.99,14.99,Lyon,Debit Card
+STX009025,2025-03-25 13:58:01,USR_1034,P014,Protein Bar,Food,4,2.49,9.96,Dublin,Mobile Pay
+STX009026,2025-03-25 14:22:57,USR_1004,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Paris,Mobile Pay
+STX009027,2025-03-25 14:28:22,USR_1006,P001,Wireless Mouse,Electronics,3,24.99,74.97,Vienna,Credit Card
+STX009028,2025-03-25 14:34:04,USR_1024,P015,Headphones,Electronics,1,59.99,59.99,New York,Mobile Pay
+STX009029,2025-03-25 14:53:20,USR_1045,P013,Yoga Mat,Fitness,1,29.99,29.99,Hamburg,Debit Card
+STX009030,2025-03-25 15:14:21,USR_1042,P008,Desk Lamp,Home,1,34.5,34.5,Mexico City,Mobile Pay
+STX009031,2025-03-25 15:17:52,USR_1017,P009,Phone Charger,Electronics,2,16.99,33.98,New York,Debit Card
+STX009032,2025-03-25 15:27:53,USR_1029,P007,Water Bottle,Kitchen,1,19.99,19.99,Helsinki,Debit Card
+STX009033,2025-03-25 15:28:43,USR_1037,P015,Headphones,Electronics,2,59.99,119.98,Lagos,Debit Card
+STX009034,2025-03-25 15:37:15,USR_1041,P004,Notebook,Office Supplies,2,6.75,13.5,Madrid,Debit Card
+STX009035,2025-03-25 15:59:45,USR_1026,P007,Water Bottle,Kitchen,2,19.99,39.98,London,Cash
+STX009036,2025-03-25 16:50:43,USR_1003,P012,Running Shoes,Apparel,4,79.99,319.96,Prague,Mobile Pay
+STX009037,2025-03-25 16:57:30,USR_1043,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Stockholm,Credit Card
+STX009038,2025-03-25 16:59:48,USR_1010,P006,Coffee Mug,Kitchen,1,14.99,14.99,Warsaw,Debit Card
+STX009039,2025-03-25 17:00:29,USR_1035,P010,Backpack,Accessories,1,49.99,49.99,Buenos Aires,Debit Card
+STX009040,2025-03-25 17:03:33,USR_1034,P013,Yoga Mat,Fitness,1,29.99,29.99,Mexico City,Mobile Pay
+STX009041,2025-03-25 17:04:39,USR_1009,P009,Phone Charger,Electronics,1,16.99,16.99,London,Debit Card
+STX009042,2025-03-25 17:10:07,USR_1043,P008,Desk Lamp,Home,2,34.5,69.0,Warsaw,Debit Card
+STX009043,2025-03-25 17:15:48,USR_1038,P007,Water Bottle,Kitchen,3,19.99,59.97,London,Mobile Pay
+STX009044,2025-03-25 17:15:50,USR_1032,P010,Backpack,Accessories,2,49.99,99.98,Prague,Mobile Pay
+STX009045,2025-03-25 17:19:16,USR_1001,P007,Water Bottle,Kitchen,1,19.99,19.99,Toronto,Debit Card
+STX009046,2025-03-25 17:21:56,USR_1029,P013,Yoga Mat,Fitness,5,29.99,149.95,Milan,Debit Card
+STX009047,2025-03-25 17:24:21,USR_1001,P010,Backpack,Accessories,1,49.99,49.99,Chicago,Credit Card
+STX009048,2025-03-25 17:29:53,USR_1014,P002,USB-C Cable,Electronics,2,12.5,25.0,Milan,Credit Card
+STX009049,2025-03-25 17:32:52,USR_1020,P008,Desk Lamp,Home,1,34.5,34.5,Rome,Mobile Pay
+STX009050,2025-03-25 17:34:08,USR_1021,P001,Wireless Mouse,Electronics,1,24.99,24.99,Amsterdam,Credit Card
+STX009051,2025-03-25 17:46:18,USR_1049,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Brussels,Mobile Pay
+STX009052,2025-03-25 17:47:21,USR_1035,P001,Wireless Mouse,Electronics,2,24.99,49.98,Sao Paulo,Cash
+STX009053,2025-03-25 17:50:37,USR_1028,P008,Desk Lamp,Home,1,34.5,34.5,Madrid,Mobile Pay
+STX009054,2025-03-25 17:55:11,USR_1035,P001,Wireless Mouse,Electronics,3,24.99,74.97,Stockholm,Mobile Pay
+STX009055,2025-03-25 17:55:26,USR_1018,P004,Notebook,Office Supplies,1,6.75,6.75,Buenos Aires,Debit Card
+STX009056,2025-03-25 17:59:20,USR_1040,P011,T-Shirt,Apparel,3,18.0,54.0,London,Cash
+STX009057,2025-03-25 18:07:13,USR_1030,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Copenhagen,Mobile Pay
+STX009058,2025-03-25 18:09:17,USR_1034,P008,Desk Lamp,Home,2,34.5,69.0,London,Mobile Pay
+STX009059,2025-03-25 18:10:24,USR_1025,P015,Headphones,Electronics,2,59.99,119.98,Mumbai,Mobile Pay
+STX009060,2025-03-25 18:11:06,USR_1031,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Brussels,Cash
+STX009061,2025-03-25 18:13:56,USR_1023,P012,Running Shoes,Apparel,2,79.99,159.98,Munich,Credit Card
+STX009062,2025-03-25 18:23:09,USR_1030,P012,Running Shoes,Apparel,3,79.99,239.97,Stockholm,Debit Card
+STX009063,2025-03-25 18:23:17,USR_1036,P001,Wireless Mouse,Electronics,1,24.99,24.99,Sao Paulo,Debit Card
+STX009064,2025-03-25 18:24:55,USR_1014,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Athens,Credit Card
+STX009065,2025-03-25 18:27:20,USR_1013,P015,Headphones,Electronics,3,59.99,179.97,Amsterdam,Mobile Pay
+STX009066,2025-03-25 18:29:45,USR_1019,P002,USB-C Cable,Electronics,1,12.5,12.5,Singapore,Debit Card
+STX009067,2025-03-25 18:30:02,USR_1029,P013,Yoga Mat,Fitness,1,29.99,29.99,Chicago,Mobile Pay
+STX009068,2025-03-25 18:31:36,USR_1039,P002,USB-C Cable,Electronics,2,12.5,25.0,Shanghai,Debit Card
+STX009069,2025-03-25 18:34:18,USR_1048,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Toronto,Cash
+STX009070,2025-03-25 18:42:26,USR_1027,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Dubai,Cash
+STX009071,2025-03-25 18:44:24,USR_1033,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Toronto,Mobile Pay
+STX009072,2025-03-25 18:58:46,USR_1021,P012,Running Shoes,Apparel,4,79.99,319.96,Los Angeles,Mobile Pay
+STX009073,2025-03-25 19:12:02,USR_1013,P011,T-Shirt,Apparel,1,18.0,18.0,Dublin,Mobile Pay
+STX009074,2025-03-25 19:14:08,USR_1044,P010,Backpack,Accessories,3,49.99,149.97,Barcelona,Mobile Pay
+STX009075,2025-03-25 19:24:05,USR_1035,P014,Protein Bar,Food,1,2.49,2.49,Berlin,Mobile Pay
+STX009076,2025-03-25 19:24:48,USR_1006,P012,Running Shoes,Apparel,1,79.99,79.99,Cape Town,Debit Card
+STX009077,2025-03-25 19:29:55,USR_1018,P006,Coffee Mug,Kitchen,2,14.99,29.98,Oslo,Credit Card
+STX009078,2025-03-25 19:31:15,USR_1027,P004,Notebook,Office Supplies,1,6.75,6.75,Buenos Aires,Credit Card
+STX009079,2025-03-25 19:33:02,USR_1039,P003,Mechanical Keyboard,Electronics,4,89.99,359.96,New York,Mobile Pay
+STX009080,2025-03-25 19:33:57,USR_1047,P012,Running Shoes,Apparel,1,79.99,79.99,Mexico City,Debit Card
+STX009081,2025-03-25 19:34:59,USR_1032,P010,Backpack,Accessories,2,49.99,99.98,Shanghai,Credit Card
+STX009082,2025-03-25 19:35:00,USR_1032,P007,Water Bottle,Kitchen,3,19.99,59.97,Mexico City,Credit Card
+STX009083,2025-03-25 19:45:15,USR_1028,P006,Coffee Mug,Kitchen,1,14.99,14.99,Madrid,Debit Card
+STX009084,2025-03-25 19:45:23,USR_1019,P015,Headphones,Electronics,1,59.99,59.99,Paris,Debit Card
+STX009085,2025-03-25 19:45:38,USR_1011,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Brussels,Mobile Pay
+STX009086,2025-03-25 19:47:14,USR_1006,P014,Protein Bar,Food,4,2.49,9.96,Madrid,Mobile Pay
+STX009087,2025-03-25 19:49:37,USR_1002,P004,Notebook,Office Supplies,2,6.75,13.5,Barcelona,Mobile Pay
+STX009088,2025-03-25 19:51:07,USR_1049,P002,USB-C Cable,Electronics,4,12.5,50.0,Prague,Credit Card
+STX009089,2025-03-25 19:51:16,USR_1049,P011,T-Shirt,Apparel,2,18.0,36.0,Amsterdam,Debit Card
+STX009090,2025-03-25 19:59:52,USR_1004,P014,Protein Bar,Food,2,2.49,4.98,Stockholm,Debit Card
+STX009091,2025-03-25 20:07:09,USR_1047,P008,Desk Lamp,Home,4,34.5,138.0,Toronto,Debit Card
+STX009092,2025-03-25 20:22:37,USR_1033,P008,Desk Lamp,Home,3,34.5,103.5,Copenhagen,Mobile Pay
+STX009093,2025-03-25 20:25:02,USR_1010,P011,T-Shirt,Apparel,1,18.0,18.0,Seoul,Debit Card
+STX009094,2025-03-25 20:31:06,USR_1027,P009,Phone Charger,Electronics,5,16.99,84.95,Toronto,Credit Card
+STX009095,2025-03-25 20:31:08,USR_1021,P009,Phone Charger,Electronics,2,16.99,33.98,Lisbon,Debit Card
+STX009096,2025-03-25 20:35:28,USR_1018,P009,Phone Charger,Electronics,5,16.99,84.95,Los Angeles,Mobile Pay
+STX009097,2025-03-25 20:36:02,USR_1045,P012,Running Shoes,Apparel,2,79.99,159.98,Dublin,Debit Card
+STX009098,2025-03-25 20:40:25,USR_1012,P013,Yoga Mat,Fitness,1,29.99,29.99,Zurich,Debit Card
+STX009099,2025-03-25 20:44:17,USR_1026,P008,Desk Lamp,Home,1,34.5,34.5,London,Debit Card
+STX009100,2025-03-25 20:55:18,USR_1018,P013,Yoga Mat,Fitness,5,29.99,149.95,Milan,Cash
+STX009101,2025-03-25 21:03:52,USR_1023,P010,Backpack,Accessories,2,49.99,99.98,Berlin,Mobile Pay
+STX009102,2025-03-25 21:06:49,USR_1039,P011,T-Shirt,Apparel,3,18.0,54.0,Athens,Credit Card
+STX009103,2025-03-25 21:10:32,USR_1048,P010,Backpack,Accessories,5,49.99,249.95,Chicago,Debit Card
+STX009104,2025-03-25 21:14:18,USR_1035,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Dubai,Debit Card
+STX009105,2025-03-25 21:19:04,USR_1040,P012,Running Shoes,Apparel,2,79.99,159.98,Amsterdam,Debit Card
+STX009106,2025-03-25 21:20:16,USR_1025,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Milan,Debit Card
+STX009107,2025-03-25 21:24:28,USR_1036,P007,Water Bottle,Kitchen,4,19.99,79.96,Tokyo,Debit Card
+STX009108,2025-03-25 21:25:13,USR_1036,P004,Notebook,Office Supplies,4,6.75,27.0,Berlin,Debit Card
+STX009109,2025-03-25 21:43:52,USR_1016,P015,Headphones,Electronics,5,59.99,299.95,Prague,Debit Card
+STX009110,2025-03-25 21:51:16,USR_1033,P007,Water Bottle,Kitchen,4,19.99,79.96,Berlin,Cash
+STX009111,2025-03-26 08:04:16,USR_1026,P015,Headphones,Electronics,5,59.99,299.95,Amsterdam,Mobile Pay
+STX009112,2025-03-26 08:15:33,USR_1003,P006,Coffee Mug,Kitchen,4,14.99,59.96,Tokyo,Credit Card
+STX009113,2025-03-26 08:21:33,USR_1031,P004,Notebook,Office Supplies,4,6.75,27.0,Singapore,Mobile Pay
+STX009114,2025-03-26 08:29:22,USR_1014,P012,Running Shoes,Apparel,1,79.99,79.99,Warsaw,Debit Card
+STX009115,2025-03-26 08:44:08,USR_1042,P012,Running Shoes,Apparel,1,79.99,79.99,Milan,Mobile Pay
+STX009116,2025-03-26 08:54:48,USR_1035,P002,USB-C Cable,Electronics,2,12.5,25.0,Barcelona,Credit Card
+STX009117,2025-03-26 09:02:46,USR_1019,P011,T-Shirt,Apparel,1,18.0,18.0,London,Debit Card
+STX009118,2025-03-26 09:08:06,USR_1020,P006,Coffee Mug,Kitchen,3,14.99,44.97,Chicago,Credit Card
+STX009119,2025-03-26 09:19:33,USR_1012,P008,Desk Lamp,Home,1,34.5,34.5,Mexico City,Cash
+STX009120,2025-03-26 09:20:26,USR_1045,P014,Protein Bar,Food,1,2.49,2.49,Amsterdam,Debit Card
+STX009121,2025-03-26 09:25:28,USR_1031,P012,Running Shoes,Apparel,3,79.99,239.97,Vienna,Debit Card
+STX009122,2025-03-26 09:38:05,USR_1006,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Warsaw,Debit Card
+STX009123,2025-03-26 09:39:57,USR_1022,P002,USB-C Cable,Electronics,1,12.5,12.5,Barcelona,Mobile Pay
+STX009124,2025-03-26 09:52:57,USR_1007,P010,Backpack,Accessories,1,49.99,49.99,Toronto,Debit Card
+STX009125,2025-03-26 10:18:56,USR_1021,P012,Running Shoes,Apparel,1,79.99,79.99,Mumbai,Debit Card
+STX009126,2025-03-26 10:34:20,USR_1044,P012,Running Shoes,Apparel,1,79.99,79.99,Barcelona,Debit Card
+STX009127,2025-03-26 10:49:06,USR_1025,P001,Wireless Mouse,Electronics,1,24.99,24.99,Los Angeles,Mobile Pay
+STX009128,2025-03-26 11:02:31,USR_1019,P013,Yoga Mat,Fitness,1,29.99,29.99,Seoul,Cash
+STX009129,2025-03-26 11:04:59,USR_1043,P011,T-Shirt,Apparel,5,18.0,90.0,Sydney,Debit Card
+STX009130,2025-03-26 11:25:26,USR_1025,P009,Phone Charger,Electronics,2,16.99,33.98,Milan,Debit Card
+STX009131,2025-03-26 11:35:06,USR_1014,P006,Coffee Mug,Kitchen,2,14.99,29.98,Lagos,Debit Card
+STX009132,2025-03-26 11:51:56,USR_1000,P003,Mechanical Keyboard,Electronics,5,89.99,449.95,London,Credit Card
+STX009133,2025-03-26 12:07:11,USR_1015,P006,Coffee Mug,Kitchen,2,14.99,29.98,Seoul,Debit Card
+STX009134,2025-03-26 12:11:50,USR_1005,P012,Running Shoes,Apparel,1,79.99,79.99,Shanghai,Cash
+STX009135,2025-03-26 12:16:03,USR_1018,P010,Backpack,Accessories,1,49.99,49.99,New York,Mobile Pay
+STX009136,2025-03-26 12:19:33,USR_1026,P010,Backpack,Accessories,3,49.99,149.97,Budapest,Mobile Pay
+STX009137,2025-03-26 12:21:03,USR_1027,P013,Yoga Mat,Fitness,3,29.99,89.97,Singapore,Debit Card
+STX009138,2025-03-26 12:28:59,USR_1028,P006,Coffee Mug,Kitchen,1,14.99,14.99,Amsterdam,Credit Card
+STX009139,2025-03-26 12:34:13,USR_1005,P010,Backpack,Accessories,1,49.99,49.99,Lisbon,Mobile Pay
+STX009140,2025-03-26 12:40:37,USR_1017,P014,Protein Bar,Food,2,2.49,4.98,Barcelona,Mobile Pay
+STX009141,2025-03-26 12:41:55,USR_1016,P006,Coffee Mug,Kitchen,3,14.99,44.97,Barcelona,Credit Card
+STX009142,2025-03-26 12:47:49,USR_1004,P015,Headphones,Electronics,2,59.99,119.98,New York,Debit Card
+STX009143,2025-03-26 12:49:05,USR_1047,P015,Headphones,Electronics,1,59.99,59.99,Paris,Cash
+STX009144,2025-03-26 12:49:59,USR_1004,P002,USB-C Cable,Electronics,1,12.5,12.5,London,Debit Card
+STX009145,2025-03-26 12:56:26,USR_1032,P014,Protein Bar,Food,1,2.49,2.49,Rome,Debit Card
+STX009146,2025-03-26 12:59:27,USR_1030,P006,Coffee Mug,Kitchen,1,14.99,14.99,Toronto,Cash
+STX009147,2025-03-26 13:09:51,USR_1023,P006,Coffee Mug,Kitchen,1,14.99,14.99,Berlin,Credit Card
+STX009148,2025-03-26 13:10:10,USR_1021,P014,Protein Bar,Food,5,2.49,12.45,Shanghai,Debit Card
+STX009149,2025-03-26 13:13:02,USR_1023,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Tokyo,Mobile Pay
+STX009150,2025-03-26 13:14:33,USR_1016,P011,T-Shirt,Apparel,2,18.0,36.0,Dublin,Debit Card
+STX009151,2025-03-26 13:22:01,USR_1043,P008,Desk Lamp,Home,2,34.5,69.0,Prague,Debit Card
+STX009152,2025-03-26 13:24:09,USR_1048,P007,Water Bottle,Kitchen,2,19.99,39.98,Milan,Debit Card
+STX009153,2025-03-26 13:35:19,USR_1023,P014,Protein Bar,Food,2,2.49,4.98,Dubai,Debit Card
+STX009154,2025-03-26 13:35:40,USR_1036,P013,Yoga Mat,Fitness,2,29.99,59.98,Chicago,Cash
+STX009155,2025-03-26 13:54:03,USR_1038,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Seoul,Debit Card
+STX009156,2025-03-26 14:22:41,USR_1001,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Sydney,Debit Card
+STX009157,2025-03-26 14:29:15,USR_1021,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Rome,Debit Card
+STX009158,2025-03-26 14:42:20,USR_1029,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Singapore,Mobile Pay
+STX009159,2025-03-26 14:52:16,USR_1002,P009,Phone Charger,Electronics,1,16.99,16.99,Chicago,Credit Card
+STX009160,2025-03-26 15:08:54,USR_1011,P014,Protein Bar,Food,1,2.49,2.49,Tokyo,Debit Card
+STX009161,2025-03-26 15:08:59,USR_1003,P004,Notebook,Office Supplies,2,6.75,13.5,Barcelona,Cash
+STX009162,2025-03-26 15:10:21,USR_1028,P011,T-Shirt,Apparel,2,18.0,36.0,Singapore,Credit Card
+STX009163,2025-03-26 15:21:34,USR_1019,P011,T-Shirt,Apparel,5,18.0,90.0,Paris,Debit Card
+STX009164,2025-03-26 15:38:35,USR_1028,P013,Yoga Mat,Fitness,1,29.99,29.99,Paris,Debit Card
+STX009165,2025-03-26 16:12:53,USR_1046,P004,Notebook,Office Supplies,2,6.75,13.5,Dublin,Debit Card
+STX009166,2025-03-26 16:13:35,USR_1014,P009,Phone Charger,Electronics,1,16.99,16.99,Madrid,Credit Card
+STX009167,2025-03-26 16:16:23,USR_1043,P006,Coffee Mug,Kitchen,3,14.99,44.97,Chicago,Mobile Pay
+STX009168,2025-03-26 16:16:57,USR_1017,P010,Backpack,Accessories,1,49.99,49.99,Warsaw,Debit Card
+STX009169,2025-03-26 16:18:51,USR_1020,P014,Protein Bar,Food,1,2.49,2.49,Sao Paulo,Debit Card
+STX009170,2025-03-26 16:19:09,USR_1037,P012,Running Shoes,Apparel,1,79.99,79.99,Barcelona,Mobile Pay
+STX009171,2025-03-26 16:38:50,USR_1029,P007,Water Bottle,Kitchen,2,19.99,39.98,Stockholm,Credit Card
+STX009172,2025-03-26 16:40:55,USR_1008,P011,T-Shirt,Apparel,3,18.0,54.0,Sydney,Mobile Pay
+STX009173,2025-03-26 17:13:13,USR_1046,P015,Headphones,Electronics,1,59.99,59.99,Oslo,Cash
+STX009174,2025-03-26 17:17:15,USR_1021,P007,Water Bottle,Kitchen,2,19.99,39.98,Tokyo,Credit Card
+STX009175,2025-03-26 17:25:05,USR_1006,P008,Desk Lamp,Home,1,34.5,34.5,Sydney,Credit Card
+STX009176,2025-03-26 17:26:10,USR_1036,P009,Phone Charger,Electronics,1,16.99,16.99,Rome,Debit Card
+STX009177,2025-03-26 17:32:09,USR_1029,P006,Coffee Mug,Kitchen,5,14.99,74.95,Mumbai,Credit Card
+STX009178,2025-03-26 17:33:42,USR_1019,P009,Phone Charger,Electronics,1,16.99,16.99,Madrid,Credit Card
+STX009179,2025-03-26 17:35:33,USR_1038,P015,Headphones,Electronics,1,59.99,59.99,London,Mobile Pay
+STX009180,2025-03-26 17:51:17,USR_1018,P001,Wireless Mouse,Electronics,5,24.99,124.95,Seoul,Mobile Pay
+STX009181,2025-03-26 18:01:54,USR_1018,P002,USB-C Cable,Electronics,1,12.5,12.5,Sydney,Debit Card
+STX009182,2025-03-26 18:13:49,USR_1004,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Tokyo,Mobile Pay
+STX009183,2025-03-26 18:16:48,USR_1030,P012,Running Shoes,Apparel,1,79.99,79.99,Berlin,Mobile Pay
+STX009184,2025-03-26 18:20:19,USR_1011,P009,Phone Charger,Electronics,1,16.99,16.99,Warsaw,Credit Card
+STX009185,2025-03-26 18:23:41,USR_1017,P015,Headphones,Electronics,1,59.99,59.99,Istanbul,Credit Card
+STX009186,2025-03-26 18:24:26,USR_1036,P004,Notebook,Office Supplies,2,6.75,13.5,Brussels,Debit Card
+STX009187,2025-03-26 18:31:13,USR_1038,P002,USB-C Cable,Electronics,1,12.5,12.5,Sao Paulo,Mobile Pay
+STX009188,2025-03-26 18:31:31,USR_1012,P012,Running Shoes,Apparel,1,79.99,79.99,Dublin,Credit Card
+STX009189,2025-03-26 18:34:29,USR_1026,P014,Protein Bar,Food,2,2.49,4.98,Berlin,Debit Card
+STX009190,2025-03-26 18:48:36,USR_1002,P004,Notebook,Office Supplies,2,6.75,13.5,Oslo,Debit Card
+STX009191,2025-03-26 18:54:21,USR_1006,P011,T-Shirt,Apparel,2,18.0,36.0,Prague,Mobile Pay
+STX009192,2025-03-26 18:54:58,USR_1039,P006,Coffee Mug,Kitchen,1,14.99,14.99,New York,Debit Card
+STX009193,2025-03-26 18:55:31,USR_1008,P001,Wireless Mouse,Electronics,1,24.99,24.99,Prague,Mobile Pay
+STX009194,2025-03-26 19:00:59,USR_1036,P006,Coffee Mug,Kitchen,1,14.99,14.99,New York,Debit Card
+STX009195,2025-03-26 19:15:57,USR_1047,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Toronto,Debit Card
+STX009196,2025-03-26 19:22:09,USR_1005,P009,Phone Charger,Electronics,1,16.99,16.99,London,Debit Card
+STX009197,2025-03-26 19:24:33,USR_1022,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Oslo,Credit Card
+STX009198,2025-03-26 19:24:43,USR_1000,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Berlin,Mobile Pay
+STX009199,2025-03-26 19:34:44,USR_1020,P002,USB-C Cable,Electronics,2,12.5,25.0,Shanghai,Debit Card
+STX009200,2025-03-26 19:41:27,USR_1013,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Paris,Credit Card
+STX009201,2025-03-26 19:48:34,USR_1016,P013,Yoga Mat,Fitness,1,29.99,29.99,Sao Paulo,Credit Card
+STX009202,2025-03-26 19:50:15,USR_1008,P012,Running Shoes,Apparel,1,79.99,79.99,Warsaw,Mobile Pay
+STX009203,2025-03-26 19:53:08,USR_1037,P002,USB-C Cable,Electronics,2,12.5,25.0,Stockholm,Debit Card
+STX009204,2025-03-26 19:55:01,USR_1041,P012,Running Shoes,Apparel,1,79.99,79.99,Paris,Mobile Pay
+STX009205,2025-03-26 19:56:15,USR_1010,P008,Desk Lamp,Home,1,34.5,34.5,Munich,Debit Card
+STX009206,2025-03-26 19:56:23,USR_1040,P015,Headphones,Electronics,1,59.99,59.99,Madrid,Debit Card
+STX009207,2025-03-26 20:24:46,USR_1039,P007,Water Bottle,Kitchen,4,19.99,79.96,Dubai,Mobile Pay
+STX009208,2025-03-26 20:24:52,USR_1009,P012,Running Shoes,Apparel,1,79.99,79.99,Barcelona,Mobile Pay
+STX009209,2025-03-26 20:25:50,USR_1048,P009,Phone Charger,Electronics,1,16.99,16.99,New York,Credit Card
+STX009210,2025-03-26 20:34:42,USR_1030,P011,T-Shirt,Apparel,3,18.0,54.0,London,Mobile Pay
+STX009211,2025-03-26 20:41:31,USR_1009,P014,Protein Bar,Food,1,2.49,2.49,Mexico City,Credit Card
+STX009212,2025-03-26 20:59:20,USR_1033,P004,Notebook,Office Supplies,2,6.75,13.5,Sydney,Debit Card
+STX009213,2025-03-26 20:59:30,USR_1025,P012,Running Shoes,Apparel,1,79.99,79.99,Lisbon,Cash
+STX009214,2025-03-26 21:36:31,USR_1014,P006,Coffee Mug,Kitchen,2,14.99,29.98,Los Angeles,Cash
+STX009215,2025-03-26 21:41:00,USR_1049,P013,Yoga Mat,Fitness,2,29.99,59.98,Oslo,Debit Card
+STX009216,2025-03-27 08:13:57,USR_1002,P001,Wireless Mouse,Electronics,1,24.99,24.99,Chicago,Credit Card
+STX009217,2025-03-27 08:18:41,USR_1015,P010,Backpack,Accessories,3,49.99,149.97,Sao Paulo,Mobile Pay
+STX009218,2025-03-27 09:01:19,USR_1041,P010,Backpack,Accessories,5,49.99,249.95,Singapore,Debit Card
+STX009219,2025-03-27 09:04:58,USR_1002,P011,T-Shirt,Apparel,2,18.0,36.0,Istanbul,Mobile Pay
+STX009220,2025-03-27 09:13:30,USR_1047,P011,T-Shirt,Apparel,4,18.0,72.0,Oslo,Debit Card
+STX009221,2025-03-27 09:32:04,USR_1000,P002,USB-C Cable,Electronics,2,12.5,25.0,Helsinki,Credit Card
+STX009222,2025-03-27 09:46:29,USR_1037,P002,USB-C Cable,Electronics,2,12.5,25.0,Mumbai,Debit Card
+STX009223,2025-03-27 09:48:18,USR_1030,P015,Headphones,Electronics,1,59.99,59.99,Rome,Debit Card
+STX009224,2025-03-27 09:54:10,USR_1008,P006,Coffee Mug,Kitchen,3,14.99,44.97,London,Mobile Pay
+STX009225,2025-03-27 10:03:38,USR_1004,P011,T-Shirt,Apparel,2,18.0,36.0,Munich,Debit Card
+STX009226,2025-03-27 10:11:05,USR_1009,P012,Running Shoes,Apparel,4,79.99,319.96,Milan,Mobile Pay
+STX009227,2025-03-27 10:14:38,USR_1009,P010,Backpack,Accessories,2,49.99,99.98,Athens,Debit Card
+STX009228,2025-03-27 10:34:05,USR_1006,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Hamburg,Debit Card
+STX009229,2025-03-27 10:34:45,USR_1026,P007,Water Bottle,Kitchen,4,19.99,79.96,Brussels,Mobile Pay
+STX009230,2025-03-27 10:35:27,USR_1020,P008,Desk Lamp,Home,1,34.5,34.5,Athens,Mobile Pay
+STX009231,2025-03-27 10:55:39,USR_1036,P011,T-Shirt,Apparel,1,18.0,18.0,Lyon,Debit Card
+STX009232,2025-03-27 10:58:00,USR_1030,P010,Backpack,Accessories,3,49.99,149.97,Madrid,Debit Card
+STX009233,2025-03-27 11:16:27,USR_1007,P015,Headphones,Electronics,4,59.99,239.96,Los Angeles,Debit Card
+STX009234,2025-03-27 11:23:23,USR_1014,P007,Water Bottle,Kitchen,1,19.99,19.99,Chicago,Debit Card
+STX009235,2025-03-27 11:47:01,USR_1035,P007,Water Bottle,Kitchen,2,19.99,39.98,Sao Paulo,Debit Card
+STX009236,2025-03-27 11:54:07,USR_1030,P006,Coffee Mug,Kitchen,2,14.99,29.98,Brussels,Credit Card
+STX009237,2025-03-27 11:56:55,USR_1009,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Athens,Credit Card
+STX009238,2025-03-27 12:13:03,USR_1024,P006,Coffee Mug,Kitchen,4,14.99,59.96,Warsaw,Debit Card
+STX009239,2025-03-27 12:28:38,USR_1023,P011,T-Shirt,Apparel,2,18.0,36.0,Paris,Debit Card
+STX009240,2025-03-27 12:33:43,USR_1021,P002,USB-C Cable,Electronics,5,12.5,62.5,Shanghai,Mobile Pay
+STX009241,2025-03-27 12:36:26,USR_1008,P011,T-Shirt,Apparel,2,18.0,36.0,Sao Paulo,Debit Card
+STX009242,2025-03-27 12:39:03,USR_1033,P013,Yoga Mat,Fitness,1,29.99,29.99,Sydney,Debit Card
+STX009243,2025-03-27 12:39:09,USR_1001,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Paris,Debit Card
+STX009244,2025-03-27 12:50:42,USR_1008,P004,Notebook,Office Supplies,4,6.75,27.0,Mumbai,Debit Card
+STX009245,2025-03-27 12:53:19,USR_1022,P012,Running Shoes,Apparel,2,79.99,159.98,Chicago,Mobile Pay
+STX009246,2025-03-27 12:54:19,USR_1009,P011,T-Shirt,Apparel,2,18.0,36.0,Warsaw,Credit Card
+STX009247,2025-03-27 12:54:53,USR_1020,P008,Desk Lamp,Home,1,34.5,34.5,Mumbai,Credit Card
+STX009248,2025-03-27 12:55:47,USR_1033,P007,Water Bottle,Kitchen,1,19.99,19.99,Singapore,Debit Card
+STX009249,2025-03-27 12:57:28,USR_1019,P002,USB-C Cable,Electronics,1,12.5,12.5,London,Credit Card
+STX009250,2025-03-27 12:59:15,USR_1019,P013,Yoga Mat,Fitness,2,29.99,59.98,Mumbai,Debit Card
+STX009251,2025-03-27 13:06:03,USR_1024,P010,Backpack,Accessories,2,49.99,99.98,Tokyo,Credit Card
+STX009252,2025-03-27 13:15:13,USR_1004,P013,Yoga Mat,Fitness,1,29.99,29.99,Barcelona,Mobile Pay
+STX009253,2025-03-27 13:20:34,USR_1008,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Rome,Debit Card
+STX009254,2025-03-27 13:20:35,USR_1041,P002,USB-C Cable,Electronics,1,12.5,12.5,Paris,Debit Card
+STX009255,2025-03-27 13:25:12,USR_1045,P012,Running Shoes,Apparel,1,79.99,79.99,Helsinki,Debit Card
+STX009256,2025-03-27 13:28:47,USR_1033,P014,Protein Bar,Food,1,2.49,2.49,London,Debit Card
+STX009257,2025-03-27 13:31:46,USR_1002,P008,Desk Lamp,Home,2,34.5,69.0,Dubai,Debit Card
+STX009258,2025-03-27 13:32:37,USR_1009,P012,Running Shoes,Apparel,2,79.99,159.98,Munich,Debit Card
+STX009259,2025-03-27 13:41:29,USR_1001,P010,Backpack,Accessories,2,49.99,99.98,Helsinki,Debit Card
+STX009260,2025-03-27 13:44:25,USR_1004,P012,Running Shoes,Apparel,3,79.99,239.97,Vienna,Debit Card
+STX009261,2025-03-27 13:48:31,USR_1002,P007,Water Bottle,Kitchen,1,19.99,19.99,Mexico City,Debit Card
+STX009262,2025-03-27 14:04:47,USR_1039,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Dublin,Mobile Pay
+STX009263,2025-03-27 14:05:15,USR_1035,P013,Yoga Mat,Fitness,1,29.99,29.99,London,Debit Card
+STX009264,2025-03-27 14:35:12,USR_1015,P012,Running Shoes,Apparel,2,79.99,159.98,Dubai,Mobile Pay
+STX009265,2025-03-27 14:50:34,USR_1044,P007,Water Bottle,Kitchen,2,19.99,39.98,Sao Paulo,Debit Card
+STX009266,2025-03-27 14:54:33,USR_1034,P007,Water Bottle,Kitchen,1,19.99,19.99,Oslo,Credit Card
+STX009267,2025-03-27 15:06:24,USR_1006,P007,Water Bottle,Kitchen,3,19.99,59.97,Vienna,Credit Card
+STX009268,2025-03-27 15:16:09,USR_1021,P004,Notebook,Office Supplies,1,6.75,6.75,Milan,Debit Card
+STX009269,2025-03-27 15:26:36,USR_1001,P001,Wireless Mouse,Electronics,3,24.99,74.97,Munich,Debit Card
+STX009270,2025-03-27 15:39:04,USR_1036,P011,T-Shirt,Apparel,1,18.0,18.0,Chicago,Debit Card
+STX009271,2025-03-27 15:59:43,USR_1049,P008,Desk Lamp,Home,3,34.5,103.5,Berlin,Mobile Pay
+STX009272,2025-03-27 16:04:03,USR_1046,P001,Wireless Mouse,Electronics,4,24.99,99.96,London,Debit Card
+STX009273,2025-03-27 16:05:51,USR_1031,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Lisbon,Mobile Pay
+STX009274,2025-03-27 16:17:07,USR_1000,P002,USB-C Cable,Electronics,2,12.5,25.0,Lisbon,Mobile Pay
+STX009275,2025-03-27 16:20:24,USR_1020,P014,Protein Bar,Food,1,2.49,2.49,Copenhagen,Debit Card
+STX009276,2025-03-27 16:20:56,USR_1030,P008,Desk Lamp,Home,1,34.5,34.5,Mumbai,Debit Card
+STX009277,2025-03-27 16:32:31,USR_1002,P012,Running Shoes,Apparel,1,79.99,79.99,Sao Paulo,Debit Card
+STX009278,2025-03-27 16:37:58,USR_1007,P014,Protein Bar,Food,1,2.49,2.49,Mexico City,Cash
+STX009279,2025-03-27 16:41:38,USR_1014,P014,Protein Bar,Food,2,2.49,4.98,Sydney,Debit Card
+STX009280,2025-03-27 16:42:05,USR_1047,P007,Water Bottle,Kitchen,1,19.99,19.99,Seoul,Credit Card
+STX009281,2025-03-27 16:42:57,USR_1009,P001,Wireless Mouse,Electronics,1,24.99,24.99,Tokyo,Mobile Pay
+STX009282,2025-03-27 16:45:56,USR_1044,P002,USB-C Cable,Electronics,2,12.5,25.0,New York,Cash
+STX009283,2025-03-27 16:48:11,USR_1006,P014,Protein Bar,Food,1,2.49,2.49,Paris,Mobile Pay
+STX009284,2025-03-27 16:57:04,USR_1035,P014,Protein Bar,Food,2,2.49,4.98,Oslo,Mobile Pay
+STX009285,2025-03-27 17:03:59,USR_1046,P011,T-Shirt,Apparel,2,18.0,36.0,Sydney,Debit Card
+STX009286,2025-03-27 17:08:25,USR_1017,P008,Desk Lamp,Home,1,34.5,34.5,Mexico City,Debit Card
+STX009287,2025-03-27 17:34:06,USR_1032,P002,USB-C Cable,Electronics,4,12.5,50.0,Berlin,Debit Card
+STX009288,2025-03-27 17:42:05,USR_1030,P009,Phone Charger,Electronics,1,16.99,16.99,Buenos Aires,Debit Card
+STX009289,2025-03-27 17:45:43,USR_1033,P010,Backpack,Accessories,2,49.99,99.98,Istanbul,Debit Card
+STX009290,2025-03-27 17:49:28,USR_1044,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Lyon,Debit Card
+STX009291,2025-03-27 17:51:13,USR_1039,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Rome,Debit Card
+STX009292,2025-03-27 18:04:38,USR_1018,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Mumbai,Credit Card
+STX009293,2025-03-27 18:07:17,USR_1024,P010,Backpack,Accessories,1,49.99,49.99,Lyon,Debit Card
+STX009294,2025-03-27 18:08:38,USR_1009,P004,Notebook,Office Supplies,1,6.75,6.75,Warsaw,Mobile Pay
+STX009295,2025-03-27 18:10:53,USR_1039,P008,Desk Lamp,Home,1,34.5,34.5,Lisbon,Mobile Pay
+STX009296,2025-03-27 18:17:09,USR_1047,P001,Wireless Mouse,Electronics,3,24.99,74.97,Chicago,Debit Card
+STX009297,2025-03-27 18:20:04,USR_1034,P013,Yoga Mat,Fitness,2,29.99,59.98,Barcelona,Credit Card
+STX009298,2025-03-27 18:31:51,USR_1037,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Shanghai,Mobile Pay
+STX009299,2025-03-27 18:32:21,USR_1035,P002,USB-C Cable,Electronics,1,12.5,12.5,Dubai,Credit Card
+STX009300,2025-03-27 18:40:18,USR_1046,P012,Running Shoes,Apparel,1,79.99,79.99,Milan,Debit Card
+STX009301,2025-03-27 18:44:42,USR_1032,P013,Yoga Mat,Fitness,2,29.99,59.98,Zurich,Debit Card
+STX009302,2025-03-27 18:47:19,USR_1039,P014,Protein Bar,Food,5,2.49,12.45,Milan,Debit Card
+STX009303,2025-03-27 18:47:52,USR_1023,P010,Backpack,Accessories,1,49.99,49.99,Chicago,Credit Card
+STX009304,2025-03-27 18:50:07,USR_1044,P001,Wireless Mouse,Electronics,1,24.99,24.99,Madrid,Debit Card
+STX009305,2025-03-27 19:02:09,USR_1013,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,New York,Mobile Pay
+STX009306,2025-03-27 19:17:52,USR_1001,P012,Running Shoes,Apparel,2,79.99,159.98,Warsaw,Debit Card
+STX009307,2025-03-27 19:19:47,USR_1028,P012,Running Shoes,Apparel,3,79.99,239.97,Budapest,Debit Card
+STX009308,2025-03-27 19:23:50,USR_1045,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Athens,Debit Card
+STX009309,2025-03-27 19:33:27,USR_1033,P015,Headphones,Electronics,3,59.99,179.97,Dubai,Debit Card
+STX009310,2025-03-27 19:33:38,USR_1021,P008,Desk Lamp,Home,5,34.5,172.5,Milan,Debit Card
+STX009311,2025-03-27 19:35:34,USR_1028,P015,Headphones,Electronics,2,59.99,119.98,Prague,Debit Card
+STX009312,2025-03-27 19:38:01,USR_1013,P006,Coffee Mug,Kitchen,3,14.99,44.97,Prague,Cash
+STX009313,2025-03-27 19:43:03,USR_1045,P002,USB-C Cable,Electronics,2,12.5,25.0,Berlin,Debit Card
+STX009314,2025-03-27 19:43:17,USR_1014,P012,Running Shoes,Apparel,1,79.99,79.99,Dubai,Mobile Pay
+STX009315,2025-03-27 19:45:47,USR_1022,P012,Running Shoes,Apparel,1,79.99,79.99,New York,Debit Card
+STX009316,2025-03-27 19:51:15,USR_1019,P013,Yoga Mat,Fitness,1,29.99,29.99,Shanghai,Mobile Pay
+STX009317,2025-03-27 19:52:28,USR_1004,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Tokyo,Cash
+STX009318,2025-03-27 19:55:59,USR_1020,P014,Protein Bar,Food,2,2.49,4.98,Rome,Mobile Pay
+STX009319,2025-03-27 19:56:41,USR_1018,P011,T-Shirt,Apparel,1,18.0,18.0,Istanbul,Debit Card
+STX009320,2025-03-27 19:57:11,USR_1025,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Tokyo,Debit Card
+STX009321,2025-03-27 20:07:23,USR_1042,P009,Phone Charger,Electronics,3,16.99,50.97,Lisbon,Credit Card
+STX009322,2025-03-27 20:17:51,USR_1034,P004,Notebook,Office Supplies,3,6.75,20.25,Lisbon,Mobile Pay
+STX009323,2025-03-27 20:24:47,USR_1022,P014,Protein Bar,Food,1,2.49,2.49,Prague,Mobile Pay
+STX009324,2025-03-27 20:32:01,USR_1002,P015,Headphones,Electronics,1,59.99,59.99,Vienna,Credit Card
+STX009325,2025-03-27 20:54:55,USR_1033,P008,Desk Lamp,Home,4,34.5,138.0,Rome,Mobile Pay
+STX009326,2025-03-27 20:55:57,USR_1040,P009,Phone Charger,Electronics,1,16.99,16.99,Warsaw,Debit Card
+STX009327,2025-03-27 21:09:25,USR_1048,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,New York,Cash
+STX009328,2025-03-27 21:39:26,USR_1005,P013,Yoga Mat,Fitness,1,29.99,29.99,Toronto,Credit Card
+STX009329,2025-03-27 21:43:13,USR_1014,P002,USB-C Cable,Electronics,1,12.5,12.5,Tokyo,Debit Card
+STX009330,2025-03-27 21:45:19,USR_1048,P001,Wireless Mouse,Electronics,1,24.99,24.99,Dublin,Cash
+STX009331,2025-03-27 21:52:11,USR_1001,P010,Backpack,Accessories,2,49.99,99.98,Vienna,Mobile Pay
+STX009332,2025-03-28 08:09:38,USR_1001,P002,USB-C Cable,Electronics,5,12.5,62.5,Milan,Debit Card
+STX009333,2025-03-28 08:10:23,USR_1016,P002,USB-C Cable,Electronics,1,12.5,12.5,Istanbul,Cash
+STX009334,2025-03-28 08:14:38,USR_1005,P001,Wireless Mouse,Electronics,2,24.99,49.98,Paris,Cash
+STX009335,2025-03-28 08:18:14,USR_1016,P012,Running Shoes,Apparel,2,79.99,159.98,Los Angeles,Mobile Pay
+STX009336,2025-03-28 08:26:38,USR_1036,P008,Desk Lamp,Home,1,34.5,34.5,Sao Paulo,Mobile Pay
+STX009337,2025-03-28 08:31:14,USR_1009,P009,Phone Charger,Electronics,2,16.99,33.98,Dubai,Debit Card
+STX009338,2025-03-28 08:32:48,USR_1011,P011,T-Shirt,Apparel,1,18.0,18.0,Tokyo,Mobile Pay
+STX009339,2025-03-28 08:50:16,USR_1022,P012,Running Shoes,Apparel,2,79.99,159.98,Singapore,Debit Card
+STX009340,2025-03-28 08:52:16,USR_1049,P011,T-Shirt,Apparel,1,18.0,18.0,Madrid,Debit Card
+STX009341,2025-03-28 08:59:05,USR_1028,P012,Running Shoes,Apparel,4,79.99,319.96,Lyon,Mobile Pay
+STX009342,2025-03-28 09:02:08,USR_1020,P005,Ballpoint Pen Pack,Office Supplies,5,8.49,42.45,Lyon,Mobile Pay
+STX009343,2025-03-28 09:02:29,USR_1037,P013,Yoga Mat,Fitness,1,29.99,29.99,Budapest,Debit Card
+STX009344,2025-03-28 09:03:11,USR_1010,P007,Water Bottle,Kitchen,1,19.99,19.99,London,Cash
+STX009345,2025-03-28 09:06:04,USR_1029,P004,Notebook,Office Supplies,3,6.75,20.25,Vienna,Debit Card
+STX009346,2025-03-28 09:10:58,USR_1032,P009,Phone Charger,Electronics,1,16.99,16.99,New York,Debit Card
+STX009347,2025-03-28 09:19:39,USR_1016,P013,Yoga Mat,Fitness,1,29.99,29.99,Milan,Debit Card
+STX009348,2025-03-28 09:34:28,USR_1036,P014,Protein Bar,Food,1,2.49,2.49,Mumbai,Debit Card
+STX009349,2025-03-28 09:43:43,USR_1043,P009,Phone Charger,Electronics,5,16.99,84.95,Mumbai,Mobile Pay
+STX009350,2025-03-28 09:56:24,USR_1045,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Athens,Mobile Pay
+STX009351,2025-03-28 10:26:24,USR_1028,P004,Notebook,Office Supplies,1,6.75,6.75,Rome,Debit Card
+STX009352,2025-03-28 10:29:25,USR_1049,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Amsterdam,Mobile Pay
+STX009353,2025-03-28 10:46:12,USR_1009,P014,Protein Bar,Food,4,2.49,9.96,Brussels,Debit Card
+STX009354,2025-03-28 10:46:18,USR_1026,P007,Water Bottle,Kitchen,1,19.99,19.99,Berlin,Debit Card
+STX009355,2025-03-28 11:18:25,USR_1015,P008,Desk Lamp,Home,1,34.5,34.5,Paris,Debit Card
+STX009356,2025-03-28 11:32:22,USR_1041,P002,USB-C Cable,Electronics,1,12.5,12.5,Brussels,Mobile Pay
+STX009357,2025-03-28 11:57:16,USR_1007,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Shanghai,Cash
+STX009358,2025-03-28 12:00:22,USR_1023,P011,T-Shirt,Apparel,3,18.0,54.0,Shanghai,Credit Card
+STX009359,2025-03-28 12:00:51,USR_1041,P013,Yoga Mat,Fitness,2,29.99,59.98,Oslo,Debit Card
+STX009360,2025-03-28 12:09:48,USR_1042,P015,Headphones,Electronics,1,59.99,59.99,Los Angeles,Debit Card
+STX009361,2025-03-28 12:14:50,USR_1030,P002,USB-C Cable,Electronics,2,12.5,25.0,Paris,Debit Card
+STX009362,2025-03-28 12:21:44,USR_1020,P006,Coffee Mug,Kitchen,1,14.99,14.99,Berlin,Credit Card
+STX009363,2025-03-28 12:23:01,USR_1031,P011,T-Shirt,Apparel,3,18.0,54.0,Copenhagen,Debit Card
+STX009364,2025-03-28 12:26:09,USR_1032,P001,Wireless Mouse,Electronics,3,24.99,74.97,Sydney,Mobile Pay
+STX009365,2025-03-28 12:30:14,USR_1031,P009,Phone Charger,Electronics,2,16.99,33.98,Los Angeles,Debit Card
+STX009366,2025-03-28 12:33:40,USR_1034,P015,Headphones,Electronics,1,59.99,59.99,Helsinki,Credit Card
+STX009367,2025-03-28 12:43:19,USR_1018,P001,Wireless Mouse,Electronics,1,24.99,24.99,Shanghai,Credit Card
+STX009368,2025-03-28 12:51:27,USR_1019,P001,Wireless Mouse,Electronics,2,24.99,49.98,Barcelona,Cash
+STX009369,2025-03-28 12:59:26,USR_1047,P009,Phone Charger,Electronics,2,16.99,33.98,Oslo,Debit Card
+STX009370,2025-03-28 13:09:15,USR_1004,P015,Headphones,Electronics,4,59.99,239.96,Paris,Credit Card
+STX009371,2025-03-28 13:34:51,USR_1033,P014,Protein Bar,Food,1,2.49,2.49,Rome,Mobile Pay
+STX009372,2025-03-28 13:48:53,USR_1043,P013,Yoga Mat,Fitness,1,29.99,29.99,New York,Debit Card
+STX009373,2025-03-28 13:50:46,USR_1015,P006,Coffee Mug,Kitchen,1,14.99,14.99,Oslo,Debit Card
+STX009374,2025-03-28 13:55:10,USR_1012,P008,Desk Lamp,Home,1,34.5,34.5,Budapest,Debit Card
+STX009375,2025-03-28 14:15:43,USR_1031,P008,Desk Lamp,Home,1,34.5,34.5,Dubai,Debit Card
+STX009376,2025-03-28 14:22:05,USR_1040,P014,Protein Bar,Food,1,2.49,2.49,Helsinki,Cash
+STX009377,2025-03-28 14:26:18,USR_1049,P004,Notebook,Office Supplies,1,6.75,6.75,Rome,Debit Card
+STX009378,2025-03-28 14:39:24,USR_1024,P008,Desk Lamp,Home,3,34.5,103.5,Milan,Credit Card
+STX009379,2025-03-28 14:57:14,USR_1028,P013,Yoga Mat,Fitness,1,29.99,29.99,Sao Paulo,Credit Card
+STX009380,2025-03-28 15:06:05,USR_1012,P014,Protein Bar,Food,1,2.49,2.49,Lyon,Credit Card
+STX009381,2025-03-28 15:11:53,USR_1036,P006,Coffee Mug,Kitchen,1,14.99,14.99,Stockholm,Debit Card
+STX009382,2025-03-28 15:15:36,USR_1026,P007,Water Bottle,Kitchen,1,19.99,19.99,Chicago,Debit Card
+STX009383,2025-03-28 15:23:35,USR_1003,P006,Coffee Mug,Kitchen,2,14.99,29.98,Barcelona,Debit Card
+STX009384,2025-03-28 15:29:48,USR_1042,P008,Desk Lamp,Home,2,34.5,69.0,Tokyo,Mobile Pay
+STX009385,2025-03-28 15:42:17,USR_1031,P015,Headphones,Electronics,2,59.99,119.98,Istanbul,Mobile Pay
+STX009386,2025-03-28 15:57:05,USR_1016,P001,Wireless Mouse,Electronics,3,24.99,74.97,Chicago,Debit Card
+STX009387,2025-03-28 15:57:30,USR_1007,P008,Desk Lamp,Home,2,34.5,69.0,Lisbon,Debit Card
+STX009388,2025-03-28 16:01:10,USR_1024,P008,Desk Lamp,Home,5,34.5,172.5,Warsaw,Mobile Pay
+STX009389,2025-03-28 16:10:28,USR_1013,P006,Coffee Mug,Kitchen,1,14.99,14.99,Shanghai,Mobile Pay
+STX009390,2025-03-28 16:16:31,USR_1030,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Sao Paulo,Debit Card
+STX009391,2025-03-28 16:31:29,USR_1041,P015,Headphones,Electronics,2,59.99,119.98,New York,Debit Card
+STX009392,2025-03-28 16:44:12,USR_1000,P012,Running Shoes,Apparel,4,79.99,319.96,Hamburg,Debit Card
+STX009393,2025-03-28 17:04:46,USR_1044,P009,Phone Charger,Electronics,2,16.99,33.98,Lisbon,Mobile Pay
+STX009394,2025-03-28 17:11:09,USR_1001,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,New York,Debit Card
+STX009395,2025-03-28 17:13:19,USR_1016,P004,Notebook,Office Supplies,4,6.75,27.0,Sydney,Cash
+STX009396,2025-03-28 17:19:29,USR_1009,P001,Wireless Mouse,Electronics,2,24.99,49.98,London,Mobile Pay
+STX009397,2025-03-28 17:21:18,USR_1009,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Athens,Credit Card
+STX009398,2025-03-28 17:22:48,USR_1048,P014,Protein Bar,Food,3,2.49,7.47,Toronto,Debit Card
+STX009399,2025-03-28 17:23:36,USR_1029,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Athens,Credit Card
+STX009400,2025-03-28 17:26:45,USR_1004,P015,Headphones,Electronics,2,59.99,119.98,Zurich,Debit Card
+STX009401,2025-03-28 17:33:13,USR_1001,P011,T-Shirt,Apparel,3,18.0,54.0,Amsterdam,Mobile Pay
+STX009402,2025-03-28 17:41:31,USR_1045,P009,Phone Charger,Electronics,2,16.99,33.98,Budapest,Debit Card
+STX009403,2025-03-28 17:41:45,USR_1025,P003,Mechanical Keyboard,Electronics,5,89.99,449.95,Barcelona,Cash
+STX009404,2025-03-28 17:47:43,USR_1005,P012,Running Shoes,Apparel,1,79.99,79.99,Amsterdam,Cash
+STX009405,2025-03-28 17:54:43,USR_1040,P002,USB-C Cable,Electronics,4,12.5,50.0,Los Angeles,Debit Card
+STX009406,2025-03-28 17:55:24,USR_1010,P004,Notebook,Office Supplies,2,6.75,13.5,Tokyo,Credit Card
+STX009407,2025-03-28 17:55:26,USR_1014,P013,Yoga Mat,Fitness,1,29.99,29.99,Los Angeles,Debit Card
+STX009408,2025-03-28 17:57:22,USR_1001,P015,Headphones,Electronics,1,59.99,59.99,Tokyo,Debit Card
+STX009409,2025-03-28 18:00:01,USR_1028,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Warsaw,Debit Card
+STX009410,2025-03-28 18:08:53,USR_1026,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Stockholm,Debit Card
+STX009411,2025-03-28 18:11:54,USR_1025,P009,Phone Charger,Electronics,1,16.99,16.99,Warsaw,Mobile Pay
+STX009412,2025-03-28 18:13:48,USR_1040,P014,Protein Bar,Food,2,2.49,4.98,Mexico City,Mobile Pay
+STX009413,2025-03-28 18:14:41,USR_1027,P010,Backpack,Accessories,1,49.99,49.99,Sao Paulo,Mobile Pay
+STX009414,2025-03-28 18:17:30,USR_1038,P015,Headphones,Electronics,4,59.99,239.96,Sydney,Credit Card
+STX009415,2025-03-28 18:19:49,USR_1008,P015,Headphones,Electronics,1,59.99,59.99,Rome,Debit Card
+STX009416,2025-03-28 18:20:05,USR_1030,P002,USB-C Cable,Electronics,5,12.5,62.5,Mexico City,Credit Card
+STX009417,2025-03-28 18:23:08,USR_1034,P010,Backpack,Accessories,3,49.99,149.97,Los Angeles,Debit Card
+STX009418,2025-03-28 18:33:21,USR_1000,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,London,Debit Card
+STX009419,2025-03-28 18:39:50,USR_1047,P008,Desk Lamp,Home,2,34.5,69.0,Shanghai,Mobile Pay
+STX009420,2025-03-28 18:44:20,USR_1009,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,New York,Credit Card
+STX009421,2025-03-28 18:46:43,USR_1041,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Sydney,Debit Card
+STX009422,2025-03-28 18:49:59,USR_1041,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Berlin,Credit Card
+STX009423,2025-03-28 18:58:13,USR_1016,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Lisbon,Debit Card
+STX009424,2025-03-28 19:06:42,USR_1006,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Milan,Credit Card
+STX009425,2025-03-28 19:09:03,USR_1046,P006,Coffee Mug,Kitchen,2,14.99,29.98,Chicago,Debit Card
+STX009426,2025-03-28 19:14:20,USR_1009,P004,Notebook,Office Supplies,1,6.75,6.75,Berlin,Debit Card
+STX009427,2025-03-28 19:17:23,USR_1026,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Warsaw,Mobile Pay
+STX009428,2025-03-28 19:18:30,USR_1016,P006,Coffee Mug,Kitchen,2,14.99,29.98,Toronto,Mobile Pay
+STX009429,2025-03-28 19:35:57,USR_1048,P002,USB-C Cable,Electronics,2,12.5,25.0,Berlin,Credit Card
+STX009430,2025-03-28 19:38:06,USR_1044,P010,Backpack,Accessories,3,49.99,149.97,Copenhagen,Mobile Pay
+STX009431,2025-03-28 19:39:50,USR_1002,P011,T-Shirt,Apparel,3,18.0,54.0,Prague,Cash
+STX009432,2025-03-28 19:41:05,USR_1037,P002,USB-C Cable,Electronics,1,12.5,12.5,Mumbai,Cash
+STX009433,2025-03-28 19:41:49,USR_1028,P002,USB-C Cable,Electronics,2,12.5,25.0,Istanbul,Mobile Pay
+STX009434,2025-03-28 19:42:07,USR_1035,P006,Coffee Mug,Kitchen,1,14.99,14.99,Paris,Mobile Pay
+STX009435,2025-03-28 19:46:48,USR_1031,P004,Notebook,Office Supplies,2,6.75,13.5,Rome,Mobile Pay
+STX009436,2025-03-28 20:16:01,USR_1039,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,New York,Debit Card
+STX009437,2025-03-28 20:30:28,USR_1014,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Prague,Cash
+STX009438,2025-03-28 20:32:23,USR_1033,P004,Notebook,Office Supplies,3,6.75,20.25,New York,Debit Card
+STX009439,2025-03-28 20:46:46,USR_1034,P008,Desk Lamp,Home,1,34.5,34.5,Toronto,Debit Card
+STX009440,2025-03-28 21:02:31,USR_1014,P012,Running Shoes,Apparel,1,79.99,79.99,Singapore,Debit Card
+STX009441,2025-03-28 21:05:34,USR_1014,P014,Protein Bar,Food,2,2.49,4.98,Warsaw,Cash
+STX009442,2025-03-28 21:14:26,USR_1019,P006,Coffee Mug,Kitchen,1,14.99,14.99,Shanghai,Credit Card
+STX009443,2025-03-28 21:17:07,USR_1045,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Rome,Mobile Pay
+STX009444,2025-03-28 21:24:06,USR_1011,P006,Coffee Mug,Kitchen,1,14.99,14.99,Sydney,Debit Card
+STX009445,2025-03-28 21:30:47,USR_1017,P001,Wireless Mouse,Electronics,1,24.99,24.99,London,Cash
+STX009446,2025-03-28 21:37:56,USR_1004,P004,Notebook,Office Supplies,2,6.75,13.5,Oslo,Mobile Pay
+STX009447,2025-03-28 21:41:00,USR_1008,P001,Wireless Mouse,Electronics,4,24.99,99.96,Mumbai,Mobile Pay
+STX009448,2025-03-28 21:45:32,USR_1019,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Paris,Debit Card
+STX009449,2025-03-28 21:58:32,USR_1009,P002,USB-C Cable,Electronics,1,12.5,12.5,Toronto,Mobile Pay
+STX009450,2025-03-28 21:59:01,USR_1012,P008,Desk Lamp,Home,2,34.5,69.0,New York,Debit Card
+STX009451,2025-03-29 08:06:10,USR_1004,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Copenhagen,Credit Card
+STX009452,2025-03-29 08:08:50,USR_1040,P002,USB-C Cable,Electronics,1,12.5,12.5,Milan,Debit Card
+STX009453,2025-03-29 08:13:58,USR_1018,P009,Phone Charger,Electronics,2,16.99,33.98,Sydney,Debit Card
+STX009454,2025-03-29 08:19:23,USR_1034,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Tokyo,Credit Card
+STX009455,2025-03-29 08:19:48,USR_1005,P009,Phone Charger,Electronics,3,16.99,50.97,Zurich,Mobile Pay
+STX009456,2025-03-29 08:24:54,USR_1010,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Amsterdam,Debit Card
+STX009457,2025-03-29 08:25:02,USR_1009,P013,Yoga Mat,Fitness,1,29.99,29.99,Tokyo,Mobile Pay
+STX009458,2025-03-29 08:25:23,USR_1049,P007,Water Bottle,Kitchen,1,19.99,19.99,Milan,Mobile Pay
+STX009459,2025-03-29 08:31:46,USR_1011,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Tokyo,Mobile Pay
+STX009460,2025-03-29 08:32:51,USR_1033,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Sao Paulo,Debit Card
+STX009461,2025-03-29 08:44:33,USR_1030,P015,Headphones,Electronics,2,59.99,119.98,Sydney,Debit Card
+STX009462,2025-03-29 08:45:44,USR_1023,P002,USB-C Cable,Electronics,1,12.5,12.5,London,Mobile Pay
+STX009463,2025-03-29 08:56:47,USR_1009,P007,Water Bottle,Kitchen,5,19.99,99.95,Chicago,Debit Card
+STX009464,2025-03-29 08:58:54,USR_1042,P007,Water Bottle,Kitchen,1,19.99,19.99,Sydney,Credit Card
+STX009465,2025-03-29 09:02:49,USR_1021,P011,T-Shirt,Apparel,2,18.0,36.0,Dubai,Mobile Pay
+STX009466,2025-03-29 09:05:35,USR_1023,P001,Wireless Mouse,Electronics,1,24.99,24.99,New York,Credit Card
+STX009467,2025-03-29 09:10:52,USR_1034,P007,Water Bottle,Kitchen,5,19.99,99.95,New York,Debit Card
+STX009468,2025-03-29 09:17:52,USR_1020,P006,Coffee Mug,Kitchen,3,14.99,44.97,Tokyo,Debit Card
+STX009469,2025-03-29 09:49:22,USR_1004,P006,Coffee Mug,Kitchen,1,14.99,14.99,Lisbon,Debit Card
+STX009470,2025-03-29 09:51:32,USR_1020,P005,Ballpoint Pen Pack,Office Supplies,5,8.49,42.45,Prague,Mobile Pay
+STX009471,2025-03-29 09:59:26,USR_1038,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Shanghai,Credit Card
+STX009472,2025-03-29 10:06:49,USR_1021,P013,Yoga Mat,Fitness,1,29.99,29.99,Sydney,Credit Card
+STX009473,2025-03-29 10:09:48,USR_1021,P011,T-Shirt,Apparel,3,18.0,54.0,Helsinki,Debit Card
+STX009474,2025-03-29 10:15:14,USR_1008,P010,Backpack,Accessories,1,49.99,49.99,Vienna,Debit Card
+STX009475,2025-03-29 10:16:39,USR_1032,P009,Phone Charger,Electronics,4,16.99,67.96,New York,Credit Card
+STX009476,2025-03-29 10:25:54,USR_1007,P013,Yoga Mat,Fitness,1,29.99,29.99,Prague,Credit Card
+STX009477,2025-03-29 10:43:59,USR_1030,P002,USB-C Cable,Electronics,2,12.5,25.0,Warsaw,Debit Card
+STX009478,2025-03-29 10:46:00,USR_1018,P006,Coffee Mug,Kitchen,1,14.99,14.99,Dubai,Mobile Pay
+STX009479,2025-03-29 10:48:08,USR_1002,P010,Backpack,Accessories,2,49.99,99.98,London,Mobile Pay
+STX009480,2025-03-29 10:50:07,USR_1045,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Dublin,Debit Card
+STX009481,2025-03-29 10:53:13,USR_1039,P013,Yoga Mat,Fitness,2,29.99,59.98,Mexico City,Mobile Pay
+STX009482,2025-03-29 10:56:00,USR_1031,P007,Water Bottle,Kitchen,3,19.99,59.97,Berlin,Mobile Pay
+STX009483,2025-03-29 10:56:50,USR_1024,P011,T-Shirt,Apparel,1,18.0,18.0,Amsterdam,Debit Card
+STX009484,2025-03-29 11:05:48,USR_1035,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Copenhagen,Credit Card
+STX009485,2025-03-29 11:08:42,USR_1007,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Paris,Credit Card
+STX009486,2025-03-29 11:10:17,USR_1045,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,New York,Mobile Pay
+STX009487,2025-03-29 11:12:21,USR_1014,P009,Phone Charger,Electronics,1,16.99,16.99,Cape Town,Debit Card
+STX009488,2025-03-29 11:19:17,USR_1008,P008,Desk Lamp,Home,1,34.5,34.5,Los Angeles,Debit Card
+STX009489,2025-03-29 11:26:32,USR_1022,P010,Backpack,Accessories,1,49.99,49.99,Barcelona,Mobile Pay
+STX009490,2025-03-29 11:26:42,USR_1026,P010,Backpack,Accessories,2,49.99,99.98,Warsaw,Cash
+STX009491,2025-03-29 11:43:36,USR_1022,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Seoul,Mobile Pay
+STX009492,2025-03-29 11:46:37,USR_1029,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Lyon,Debit Card
+STX009493,2025-03-29 11:52:45,USR_1030,P015,Headphones,Electronics,1,59.99,59.99,Helsinki,Credit Card
+STX009494,2025-03-29 12:06:30,USR_1018,P013,Yoga Mat,Fitness,3,29.99,89.97,Singapore,Cash
+STX009495,2025-03-29 12:07:06,USR_1026,P014,Protein Bar,Food,1,2.49,2.49,Athens,Credit Card
+STX009496,2025-03-29 12:09:04,USR_1048,P009,Phone Charger,Electronics,1,16.99,16.99,Milan,Mobile Pay
+STX009497,2025-03-29 12:10:11,USR_1016,P010,Backpack,Accessories,2,49.99,99.98,New York,Debit Card
+STX009498,2025-03-29 12:16:09,USR_1003,P008,Desk Lamp,Home,3,34.5,103.5,Mumbai,Credit Card
+STX009499,2025-03-29 12:22:51,USR_1021,P012,Running Shoes,Apparel,4,79.99,319.96,Toronto,Debit Card
+STX009500,2025-03-29 12:30:44,USR_1014,P013,Yoga Mat,Fitness,2,29.99,59.98,Mumbai,Debit Card
+STX009501,2025-03-29 12:32:01,USR_1046,P002,USB-C Cable,Electronics,1,12.5,12.5,Dublin,Credit Card
+STX009502,2025-03-29 12:33:27,USR_1034,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Singapore,Credit Card
+STX009503,2025-03-29 12:35:21,USR_1012,P007,Water Bottle,Kitchen,1,19.99,19.99,Paris,Debit Card
+STX009504,2025-03-29 12:38:09,USR_1040,P002,USB-C Cable,Electronics,1,12.5,12.5,Athens,Mobile Pay
+STX009505,2025-03-29 12:38:55,USR_1005,P015,Headphones,Electronics,1,59.99,59.99,New York,Debit Card
+STX009506,2025-03-29 12:41:16,USR_1013,P001,Wireless Mouse,Electronics,2,24.99,49.98,New York,Cash
+STX009507,2025-03-29 12:43:39,USR_1024,P008,Desk Lamp,Home,4,34.5,138.0,Shanghai,Debit Card
+STX009508,2025-03-29 12:44:08,USR_1008,P014,Protein Bar,Food,1,2.49,2.49,Paris,Mobile Pay
+STX009509,2025-03-29 12:54:13,USR_1035,P002,USB-C Cable,Electronics,1,12.5,12.5,Los Angeles,Credit Card
+STX009510,2025-03-29 12:55:08,USR_1047,P010,Backpack,Accessories,1,49.99,49.99,Lagos,Debit Card
+STX009511,2025-03-29 12:56:07,USR_1006,P015,Headphones,Electronics,1,59.99,59.99,London,Mobile Pay
+STX009512,2025-03-29 12:58:28,USR_1016,P001,Wireless Mouse,Electronics,1,24.99,24.99,Dubai,Debit Card
+STX009513,2025-03-29 13:09:20,USR_1033,P007,Water Bottle,Kitchen,1,19.99,19.99,Sydney,Mobile Pay
+STX009514,2025-03-29 13:39:26,USR_1036,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Copenhagen,Cash
+STX009515,2025-03-29 13:49:17,USR_1021,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Berlin,Mobile Pay
+STX009516,2025-03-29 13:57:41,USR_1048,P007,Water Bottle,Kitchen,5,19.99,99.95,Vienna,Credit Card
+STX009517,2025-03-29 14:01:10,USR_1037,P015,Headphones,Electronics,1,59.99,59.99,Rome,Debit Card
+STX009518,2025-03-29 14:01:28,USR_1018,P012,Running Shoes,Apparel,2,79.99,159.98,Dubai,Debit Card
+STX009519,2025-03-29 14:08:44,USR_1022,P006,Coffee Mug,Kitchen,1,14.99,14.99,Budapest,Mobile Pay
+STX009520,2025-03-29 14:10:15,USR_1037,P007,Water Bottle,Kitchen,1,19.99,19.99,Sydney,Mobile Pay
+STX009521,2025-03-29 14:10:44,USR_1020,P014,Protein Bar,Food,4,2.49,9.96,Paris,Cash
+STX009522,2025-03-29 14:13:11,USR_1011,P012,Running Shoes,Apparel,3,79.99,239.97,Munich,Debit Card
+STX009523,2025-03-29 14:14:24,USR_1024,P006,Coffee Mug,Kitchen,1,14.99,14.99,Buenos Aires,Debit Card
+STX009524,2025-03-29 14:27:23,USR_1036,P008,Desk Lamp,Home,1,34.5,34.5,Tokyo,Mobile Pay
+STX009525,2025-03-29 14:34:19,USR_1006,P010,Backpack,Accessories,1,49.99,49.99,Mexico City,Debit Card
+STX009526,2025-03-29 14:38:36,USR_1016,P015,Headphones,Electronics,1,59.99,59.99,Dublin,Debit Card
+STX009527,2025-03-29 14:40:11,USR_1043,P001,Wireless Mouse,Electronics,1,24.99,24.99,Tokyo,Debit Card
+STX009528,2025-03-29 14:54:33,USR_1034,P012,Running Shoes,Apparel,1,79.99,79.99,Rome,Cash
+STX009529,2025-03-29 15:01:45,USR_1047,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Hamburg,Debit Card
+STX009530,2025-03-29 15:03:26,USR_1003,P014,Protein Bar,Food,3,2.49,7.47,Madrid,Debit Card
+STX009531,2025-03-29 15:06:52,USR_1019,P007,Water Bottle,Kitchen,4,19.99,79.96,Munich,Mobile Pay
+STX009532,2025-03-29 15:21:40,USR_1032,P001,Wireless Mouse,Electronics,2,24.99,49.98,Paris,Cash
+STX009533,2025-03-29 15:44:28,USR_1019,P013,Yoga Mat,Fitness,2,29.99,59.98,London,Mobile Pay
+STX009534,2025-03-29 15:52:34,USR_1024,P008,Desk Lamp,Home,3,34.5,103.5,Paris,Debit Card
+STX009535,2025-03-29 15:55:56,USR_1037,P004,Notebook,Office Supplies,1,6.75,6.75,Mexico City,Debit Card
+STX009536,2025-03-29 16:03:19,USR_1009,P007,Water Bottle,Kitchen,1,19.99,19.99,Amsterdam,Debit Card
+STX009537,2025-03-29 16:15:01,USR_1046,P001,Wireless Mouse,Electronics,1,24.99,24.99,London,Debit Card
+STX009538,2025-03-29 16:15:37,USR_1035,P007,Water Bottle,Kitchen,2,19.99,39.98,Oslo,Mobile Pay
+STX009539,2025-03-29 16:28:41,USR_1018,P015,Headphones,Electronics,1,59.99,59.99,Hamburg,Credit Card
+STX009540,2025-03-29 16:29:44,USR_1018,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Milan,Debit Card
+STX009541,2025-03-29 16:39:40,USR_1034,P009,Phone Charger,Electronics,5,16.99,84.95,Singapore,Debit Card
+STX009542,2025-03-29 16:41:58,USR_1032,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Buenos Aires,Debit Card
+STX009543,2025-03-29 16:42:53,USR_1032,P008,Desk Lamp,Home,1,34.5,34.5,Paris,Debit Card
+STX009544,2025-03-29 16:46:45,USR_1029,P007,Water Bottle,Kitchen,2,19.99,39.98,Seoul,Debit Card
+STX009545,2025-03-29 16:53:14,USR_1044,P009,Phone Charger,Electronics,1,16.99,16.99,Helsinki,Cash
+STX009546,2025-03-29 16:55:14,USR_1023,P015,Headphones,Electronics,1,59.99,59.99,Chicago,Debit Card
+STX009547,2025-03-29 16:59:13,USR_1019,P010,Backpack,Accessories,2,49.99,99.98,Vienna,Debit Card
+STX009548,2025-03-29 17:02:00,USR_1027,P008,Desk Lamp,Home,2,34.5,69.0,Los Angeles,Cash
+STX009549,2025-03-29 17:04:59,USR_1011,P012,Running Shoes,Apparel,1,79.99,79.99,London,Debit Card
+STX009550,2025-03-29 17:07:05,USR_1031,P008,Desk Lamp,Home,3,34.5,103.5,Vienna,Debit Card
+STX009551,2025-03-29 17:24:27,USR_1024,P011,T-Shirt,Apparel,5,18.0,90.0,Paris,Mobile Pay
+STX009552,2025-03-29 17:38:19,USR_1003,P013,Yoga Mat,Fitness,4,29.99,119.96,Warsaw,Cash
+STX009553,2025-03-29 17:39:28,USR_1048,P008,Desk Lamp,Home,2,34.5,69.0,Berlin,Debit Card
+STX009554,2025-03-29 17:46:01,USR_1044,P009,Phone Charger,Electronics,1,16.99,16.99,Milan,Mobile Pay
+STX009555,2025-03-29 17:46:43,USR_1039,P013,Yoga Mat,Fitness,1,29.99,29.99,Mumbai,Cash
+STX009556,2025-03-29 17:50:44,USR_1002,P001,Wireless Mouse,Electronics,1,24.99,24.99,Rome,Mobile Pay
+STX009557,2025-03-29 17:52:02,USR_1005,P002,USB-C Cable,Electronics,1,12.5,12.5,Madrid,Debit Card
+STX009558,2025-03-29 17:53:38,USR_1023,P004,Notebook,Office Supplies,2,6.75,13.5,Madrid,Debit Card
+STX009559,2025-03-29 18:00:28,USR_1012,P002,USB-C Cable,Electronics,2,12.5,25.0,Singapore,Debit Card
+STX009560,2025-03-29 18:04:29,USR_1012,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Singapore,Debit Card
+STX009561,2025-03-29 18:06:40,USR_1036,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Mumbai,Mobile Pay
+STX009562,2025-03-29 18:07:29,USR_1017,P005,Ballpoint Pen Pack,Office Supplies,5,8.49,42.45,London,Credit Card
+STX009563,2025-03-29 18:07:59,USR_1032,P002,USB-C Cable,Electronics,3,12.5,37.5,Oslo,Debit Card
+STX009564,2025-03-29 18:10:05,USR_1038,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Copenhagen,Mobile Pay
+STX009565,2025-03-29 18:13:38,USR_1005,P013,Yoga Mat,Fitness,1,29.99,29.99,Hamburg,Cash
+STX009566,2025-03-29 18:15:13,USR_1048,P013,Yoga Mat,Fitness,2,29.99,59.98,Istanbul,Debit Card
+STX009567,2025-03-29 18:18:25,USR_1039,P008,Desk Lamp,Home,1,34.5,34.5,Lagos,Mobile Pay
+STX009568,2025-03-29 18:20:24,USR_1009,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Zurich,Credit Card
+STX009569,2025-03-29 18:21:54,USR_1032,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Mexico City,Mobile Pay
+STX009570,2025-03-29 18:23:37,USR_1026,P008,Desk Lamp,Home,2,34.5,69.0,Brussels,Mobile Pay
+STX009571,2025-03-29 18:26:33,USR_1030,P001,Wireless Mouse,Electronics,1,24.99,24.99,Los Angeles,Debit Card
+STX009572,2025-03-29 18:29:35,USR_1047,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Tokyo,Credit Card
+STX009573,2025-03-29 18:30:06,USR_1009,P002,USB-C Cable,Electronics,1,12.5,12.5,Milan,Debit Card
+STX009574,2025-03-29 18:39:12,USR_1040,P007,Water Bottle,Kitchen,1,19.99,19.99,Shanghai,Mobile Pay
+STX009575,2025-03-29 18:39:22,USR_1042,P015,Headphones,Electronics,1,59.99,59.99,Budapest,Credit Card
+STX009576,2025-03-29 18:39:50,USR_1037,P004,Notebook,Office Supplies,1,6.75,6.75,Vienna,Credit Card
+STX009577,2025-03-29 18:44:04,USR_1001,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Toronto,Debit Card
+STX009578,2025-03-29 18:45:35,USR_1007,P012,Running Shoes,Apparel,3,79.99,239.97,Barcelona,Mobile Pay
+STX009579,2025-03-29 18:47:37,USR_1006,P002,USB-C Cable,Electronics,4,12.5,50.0,Rome,Debit Card
+STX009580,2025-03-29 18:48:26,USR_1000,P012,Running Shoes,Apparel,1,79.99,79.99,Munich,Mobile Pay
+STX009581,2025-03-29 18:49:56,USR_1023,P009,Phone Charger,Electronics,4,16.99,67.96,Sao Paulo,Debit Card
+STX009582,2025-03-29 18:49:58,USR_1006,P011,T-Shirt,Apparel,1,18.0,18.0,Madrid,Mobile Pay
+STX009583,2025-03-29 18:50:33,USR_1011,P008,Desk Lamp,Home,1,34.5,34.5,Vienna,Credit Card
+STX009584,2025-03-29 18:51:26,USR_1044,P002,USB-C Cable,Electronics,3,12.5,37.5,Barcelona,Debit Card
+STX009585,2025-03-29 18:52:50,USR_1011,P010,Backpack,Accessories,1,49.99,49.99,Copenhagen,Credit Card
+STX009586,2025-03-29 18:57:24,USR_1044,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,London,Credit Card
+STX009587,2025-03-29 18:58:00,USR_1038,P009,Phone Charger,Electronics,2,16.99,33.98,Istanbul,Debit Card
+STX009588,2025-03-29 19:09:31,USR_1013,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Amsterdam,Credit Card
+STX009589,2025-03-29 19:10:27,USR_1029,P009,Phone Charger,Electronics,2,16.99,33.98,Berlin,Credit Card
+STX009590,2025-03-29 19:10:39,USR_1019,P007,Water Bottle,Kitchen,5,19.99,99.95,Rome,Credit Card
+STX009591,2025-03-29 19:10:49,USR_1049,P010,Backpack,Accessories,5,49.99,249.95,Stockholm,Mobile Pay
+STX009592,2025-03-29 19:12:35,USR_1004,P006,Coffee Mug,Kitchen,5,14.99,74.95,Warsaw,Credit Card
+STX009593,2025-03-29 19:13:49,USR_1036,P013,Yoga Mat,Fitness,2,29.99,59.98,Stockholm,Mobile Pay
+STX009594,2025-03-29 19:14:00,USR_1039,P008,Desk Lamp,Home,2,34.5,69.0,Los Angeles,Credit Card
+STX009595,2025-03-29 19:24:24,USR_1046,P004,Notebook,Office Supplies,1,6.75,6.75,New York,Debit Card
+STX009596,2025-03-29 19:28:03,USR_1022,P007,Water Bottle,Kitchen,3,19.99,59.97,Madrid,Mobile Pay
+STX009597,2025-03-29 19:31:12,USR_1003,P013,Yoga Mat,Fitness,3,29.99,89.97,Athens,Mobile Pay
+STX009598,2025-03-29 19:32:19,USR_1044,P015,Headphones,Electronics,1,59.99,59.99,Paris,Mobile Pay
+STX009599,2025-03-29 19:32:27,USR_1012,P011,T-Shirt,Apparel,4,18.0,72.0,Lagos,Debit Card
+STX009600,2025-03-29 19:32:31,USR_1027,P011,T-Shirt,Apparel,1,18.0,18.0,Zurich,Debit Card
+STX009601,2025-03-29 19:33:04,USR_1039,P004,Notebook,Office Supplies,1,6.75,6.75,Milan,Debit Card
+STX009602,2025-03-29 19:34:37,USR_1021,P002,USB-C Cable,Electronics,1,12.5,12.5,Sydney,Debit Card
+STX009603,2025-03-29 19:34:49,USR_1014,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Paris,Credit Card
+STX009604,2025-03-29 19:37:40,USR_1006,P015,Headphones,Electronics,3,59.99,179.97,Tokyo,Debit Card
+STX009605,2025-03-29 19:39:25,USR_1020,P011,T-Shirt,Apparel,1,18.0,18.0,Toronto,Credit Card
+STX009606,2025-03-29 19:39:46,USR_1015,P006,Coffee Mug,Kitchen,2,14.99,29.98,Berlin,Debit Card
+STX009607,2025-03-29 19:41:08,USR_1033,P012,Running Shoes,Apparel,1,79.99,79.99,Paris,Credit Card
+STX009608,2025-03-29 19:43:02,USR_1044,P008,Desk Lamp,Home,1,34.5,34.5,Prague,Debit Card
+STX009609,2025-03-29 19:43:43,USR_1009,P006,Coffee Mug,Kitchen,3,14.99,44.97,Athens,Credit Card
+STX009610,2025-03-29 19:43:52,USR_1031,P012,Running Shoes,Apparel,1,79.99,79.99,Rome,Debit Card
+STX009611,2025-03-29 19:46:45,USR_1044,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Madrid,Mobile Pay
+STX009612,2025-03-29 19:49:30,USR_1000,P015,Headphones,Electronics,3,59.99,179.97,Berlin,Mobile Pay
+STX009613,2025-03-29 19:51:21,USR_1016,P010,Backpack,Accessories,3,49.99,149.97,Berlin,Debit Card
+STX009614,2025-03-29 19:51:24,USR_1005,P006,Coffee Mug,Kitchen,1,14.99,14.99,London,Debit Card
+STX009615,2025-03-29 19:58:50,USR_1011,P008,Desk Lamp,Home,1,34.5,34.5,Vienna,Debit Card
+STX009616,2025-03-29 19:59:11,USR_1011,P006,Coffee Mug,Kitchen,3,14.99,44.97,Amsterdam,Debit Card
+STX009617,2025-03-29 20:14:56,USR_1025,P007,Water Bottle,Kitchen,2,19.99,39.98,Seoul,Mobile Pay
+STX009618,2025-03-29 20:25:43,USR_1039,P015,Headphones,Electronics,1,59.99,59.99,Los Angeles,Credit Card
+STX009619,2025-03-29 20:36:39,USR_1001,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Barcelona,Debit Card
+STX009620,2025-03-29 20:40:32,USR_1015,P009,Phone Charger,Electronics,1,16.99,16.99,Madrid,Credit Card
+STX009621,2025-03-29 20:54:52,USR_1040,P009,Phone Charger,Electronics,4,16.99,67.96,Tokyo,Debit Card
+STX009622,2025-03-29 20:56:25,USR_1034,P006,Coffee Mug,Kitchen,1,14.99,14.99,Singapore,Credit Card
+STX009623,2025-03-29 21:04:44,USR_1017,P015,Headphones,Electronics,1,59.99,59.99,Hamburg,Cash
+STX009624,2025-03-29 21:07:51,USR_1031,P011,T-Shirt,Apparel,3,18.0,54.0,New York,Debit Card
+STX009625,2025-03-29 21:13:43,USR_1049,P002,USB-C Cable,Electronics,1,12.5,12.5,New York,Debit Card
+STX009626,2025-03-29 21:24:23,USR_1034,P001,Wireless Mouse,Electronics,4,24.99,99.96,Munich,Debit Card
+STX009627,2025-03-29 21:24:55,USR_1004,P014,Protein Bar,Food,3,2.49,7.47,Toronto,Debit Card
+STX009628,2025-03-29 21:26:07,USR_1028,P009,Phone Charger,Electronics,2,16.99,33.98,Sydney,Debit Card
+STX009629,2025-03-29 21:29:54,USR_1011,P012,Running Shoes,Apparel,1,79.99,79.99,Paris,Mobile Pay
+STX009630,2025-03-29 21:34:17,USR_1012,P007,Water Bottle,Kitchen,1,19.99,19.99,Seoul,Credit Card
+STX009631,2025-03-29 21:41:48,USR_1037,P015,Headphones,Electronics,1,59.99,59.99,Madrid,Mobile Pay
+STX009632,2025-03-29 21:44:12,USR_1024,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Seoul,Debit Card
+STX009633,2025-03-30 08:02:05,USR_1048,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Mexico City,Debit Card
+STX009634,2025-03-30 08:02:13,USR_1011,P007,Water Bottle,Kitchen,1,19.99,19.99,Shanghai,Debit Card
+STX009635,2025-03-30 08:24:44,USR_1027,P014,Protein Bar,Food,1,2.49,2.49,Paris,Mobile Pay
+STX009636,2025-03-30 08:33:34,USR_1000,P006,Coffee Mug,Kitchen,5,14.99,74.95,Singapore,Debit Card
+STX009637,2025-03-30 08:35:13,USR_1011,P001,Wireless Mouse,Electronics,2,24.99,49.98,London,Mobile Pay
+STX009638,2025-03-30 08:39:27,USR_1026,P011,T-Shirt,Apparel,2,18.0,36.0,Singapore,Debit Card
+STX009639,2025-03-30 09:07:58,USR_1008,P012,Running Shoes,Apparel,2,79.99,159.98,Los Angeles,Cash
+STX009640,2025-03-30 09:07:58,USR_1017,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Barcelona,Mobile Pay
+STX009641,2025-03-30 09:13:34,USR_1031,P009,Phone Charger,Electronics,1,16.99,16.99,Oslo,Mobile Pay
+STX009642,2025-03-30 09:18:15,USR_1035,P004,Notebook,Office Supplies,1,6.75,6.75,Dublin,Debit Card
+STX009643,2025-03-30 09:31:02,USR_1040,P011,T-Shirt,Apparel,1,18.0,18.0,Amsterdam,Debit Card
+STX009644,2025-03-30 09:31:42,USR_1046,P010,Backpack,Accessories,1,49.99,49.99,Lisbon,Mobile Pay
+STX009645,2025-03-30 09:36:55,USR_1043,P012,Running Shoes,Apparel,3,79.99,239.97,Munich,Debit Card
+STX009646,2025-03-30 09:44:26,USR_1037,P011,T-Shirt,Apparel,1,18.0,18.0,Prague,Mobile Pay
+STX009647,2025-03-30 10:00:33,USR_1033,P013,Yoga Mat,Fitness,1,29.99,29.99,New York,Cash
+STX009648,2025-03-30 10:21:38,USR_1040,P009,Phone Charger,Electronics,1,16.99,16.99,Tokyo,Mobile Pay
+STX009649,2025-03-30 10:27:20,USR_1002,P014,Protein Bar,Food,1,2.49,2.49,New York,Debit Card
+STX009650,2025-03-30 10:31:40,USR_1036,P004,Notebook,Office Supplies,1,6.75,6.75,Chicago,Debit Card
+STX009651,2025-03-30 10:37:06,USR_1015,P009,Phone Charger,Electronics,3,16.99,50.97,Sydney,Credit Card
+STX009652,2025-03-30 10:41:14,USR_1030,P012,Running Shoes,Apparel,1,79.99,79.99,Paris,Credit Card
+STX009653,2025-03-30 10:42:11,USR_1031,P004,Notebook,Office Supplies,4,6.75,27.0,Madrid,Debit Card
+STX009654,2025-03-30 10:51:55,USR_1044,P002,USB-C Cable,Electronics,1,12.5,12.5,Warsaw,Cash
+STX009655,2025-03-30 11:00:57,USR_1033,P014,Protein Bar,Food,1,2.49,2.49,Chicago,Debit Card
+STX009656,2025-03-30 11:07:01,USR_1017,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Warsaw,Mobile Pay
+STX009657,2025-03-30 11:15:12,USR_1014,P015,Headphones,Electronics,4,59.99,239.96,Paris,Credit Card
+STX009658,2025-03-30 11:40:13,USR_1024,P004,Notebook,Office Supplies,1,6.75,6.75,Sao Paulo,Mobile Pay
+STX009659,2025-03-30 11:41:42,USR_1034,P009,Phone Charger,Electronics,1,16.99,16.99,Dublin,Debit Card
+STX009660,2025-03-30 11:45:39,USR_1001,P002,USB-C Cable,Electronics,1,12.5,12.5,Dublin,Cash
+STX009661,2025-03-30 11:50:27,USR_1009,P001,Wireless Mouse,Electronics,3,24.99,74.97,Berlin,Mobile Pay
+STX009662,2025-03-30 11:54:58,USR_1017,P010,Backpack,Accessories,2,49.99,99.98,Paris,Debit Card
+STX009663,2025-03-30 11:59:19,USR_1019,P007,Water Bottle,Kitchen,3,19.99,59.97,Sao Paulo,Credit Card
+STX009664,2025-03-30 12:02:37,USR_1019,P008,Desk Lamp,Home,1,34.5,34.5,Rome,Debit Card
+STX009665,2025-03-30 12:15:18,USR_1041,P011,T-Shirt,Apparel,1,18.0,18.0,Barcelona,Debit Card
+STX009666,2025-03-30 12:15:57,USR_1013,P012,Running Shoes,Apparel,1,79.99,79.99,London,Debit Card
+STX009667,2025-03-30 12:17:30,USR_1033,P004,Notebook,Office Supplies,1,6.75,6.75,Paris,Debit Card
+STX009668,2025-03-30 12:19:55,USR_1005,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Chicago,Mobile Pay
+STX009669,2025-03-30 12:20:34,USR_1020,P006,Coffee Mug,Kitchen,4,14.99,59.96,Singapore,Credit Card
+STX009670,2025-03-30 12:23:15,USR_1049,P009,Phone Charger,Electronics,3,16.99,50.97,New York,Debit Card
+STX009671,2025-03-30 12:24:06,USR_1038,P015,Headphones,Electronics,4,59.99,239.96,Milan,Mobile Pay
+STX009672,2025-03-30 12:24:42,USR_1034,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Cape Town,Credit Card
+STX009673,2025-03-30 12:33:20,USR_1022,P007,Water Bottle,Kitchen,1,19.99,19.99,Hamburg,Debit Card
+STX009674,2025-03-30 12:34:36,USR_1004,P002,USB-C Cable,Electronics,3,12.5,37.5,Milan,Credit Card
+STX009675,2025-03-30 12:38:00,USR_1044,P014,Protein Bar,Food,2,2.49,4.98,Amsterdam,Credit Card
+STX009676,2025-03-30 12:43:34,USR_1045,P012,Running Shoes,Apparel,1,79.99,79.99,Vienna,Credit Card
+STX009677,2025-03-30 12:58:38,USR_1024,P015,Headphones,Electronics,2,59.99,119.98,Warsaw,Mobile Pay
+STX009678,2025-03-30 13:04:44,USR_1009,P011,T-Shirt,Apparel,5,18.0,90.0,Toronto,Debit Card
+STX009679,2025-03-30 13:25:37,USR_1014,P004,Notebook,Office Supplies,1,6.75,6.75,London,Cash
+STX009680,2025-03-30 13:26:11,USR_1014,P006,Coffee Mug,Kitchen,2,14.99,29.98,Barcelona,Mobile Pay
+STX009681,2025-03-30 13:27:36,USR_1015,P006,Coffee Mug,Kitchen,1,14.99,14.99,Munich,Debit Card
+STX009682,2025-03-30 13:48:59,USR_1029,P011,T-Shirt,Apparel,2,18.0,36.0,Mexico City,Debit Card
+STX009683,2025-03-30 13:54:46,USR_1036,P008,Desk Lamp,Home,1,34.5,34.5,London,Credit Card
+STX009684,2025-03-30 14:17:24,USR_1039,P004,Notebook,Office Supplies,5,6.75,33.75,Budapest,Mobile Pay
+STX009685,2025-03-30 14:32:56,USR_1018,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Milan,Credit Card
+STX009686,2025-03-30 14:40:07,USR_1036,P002,USB-C Cable,Electronics,1,12.5,12.5,Milan,Debit Card
+STX009687,2025-03-30 14:42:59,USR_1023,P014,Protein Bar,Food,4,2.49,9.96,Budapest,Mobile Pay
+STX009688,2025-03-30 14:46:00,USR_1017,P015,Headphones,Electronics,1,59.99,59.99,Stockholm,Credit Card
+STX009689,2025-03-30 14:55:20,USR_1022,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Sao Paulo,Credit Card
+STX009690,2025-03-30 14:59:36,USR_1031,P013,Yoga Mat,Fitness,1,29.99,29.99,Shanghai,Mobile Pay
+STX009691,2025-03-30 15:09:29,USR_1007,P009,Phone Charger,Electronics,2,16.99,33.98,Sao Paulo,Mobile Pay
+STX009692,2025-03-30 15:10:01,USR_1006,P007,Water Bottle,Kitchen,1,19.99,19.99,Madrid,Debit Card
+STX009693,2025-03-30 15:12:08,USR_1015,P012,Running Shoes,Apparel,2,79.99,159.98,Barcelona,Credit Card
+STX009694,2025-03-30 15:13:21,USR_1042,P004,Notebook,Office Supplies,1,6.75,6.75,New York,Credit Card
+STX009695,2025-03-30 15:17:10,USR_1042,P013,Yoga Mat,Fitness,2,29.99,59.98,Milan,Debit Card
+STX009696,2025-03-30 15:19:01,USR_1011,P014,Protein Bar,Food,2,2.49,4.98,Stockholm,Credit Card
+STX009697,2025-03-30 15:30:26,USR_1046,P001,Wireless Mouse,Electronics,3,24.99,74.97,Lisbon,Debit Card
+STX009698,2025-03-30 15:34:43,USR_1041,P011,T-Shirt,Apparel,2,18.0,36.0,Prague,Debit Card
+STX009699,2025-03-30 15:50:33,USR_1018,P001,Wireless Mouse,Electronics,1,24.99,24.99,Barcelona,Credit Card
+STX009700,2025-03-30 16:00:48,USR_1000,P013,Yoga Mat,Fitness,1,29.99,29.99,Berlin,Debit Card
+STX009701,2025-03-30 16:01:40,USR_1005,P003,Mechanical Keyboard,Electronics,2,89.99,179.98,Warsaw,Mobile Pay
+STX009702,2025-03-30 16:05:02,USR_1010,P001,Wireless Mouse,Electronics,1,24.99,24.99,Zurich,Debit Card
+STX009703,2025-03-30 16:06:19,USR_1024,P008,Desk Lamp,Home,2,34.5,69.0,Warsaw,Credit Card
+STX009704,2025-03-30 16:06:34,USR_1023,P002,USB-C Cable,Electronics,1,12.5,12.5,Los Angeles,Debit Card
+STX009705,2025-03-30 16:19:14,USR_1026,P013,Yoga Mat,Fitness,1,29.99,29.99,Dublin,Debit Card
+STX009706,2025-03-30 16:21:17,USR_1022,P010,Backpack,Accessories,1,49.99,49.99,London,Credit Card
+STX009707,2025-03-30 16:24:01,USR_1025,P009,Phone Charger,Electronics,1,16.99,16.99,Warsaw,Debit Card
+STX009708,2025-03-30 16:52:31,USR_1012,P001,Wireless Mouse,Electronics,1,24.99,24.99,Toronto,Debit Card
+STX009709,2025-03-30 16:59:22,USR_1023,P007,Water Bottle,Kitchen,1,19.99,19.99,Sao Paulo,Mobile Pay
+STX009710,2025-03-30 17:06:40,USR_1034,P006,Coffee Mug,Kitchen,1,14.99,14.99,Paris,Mobile Pay
+STX009711,2025-03-30 17:07:20,USR_1017,P006,Coffee Mug,Kitchen,2,14.99,29.98,Berlin,Debit Card
+STX009712,2025-03-30 17:07:26,USR_1039,P010,Backpack,Accessories,1,49.99,49.99,Dublin,Mobile Pay
+STX009713,2025-03-30 17:07:38,USR_1044,P005,Ballpoint Pen Pack,Office Supplies,4,8.49,33.96,Munich,Mobile Pay
+STX009714,2025-03-30 17:12:21,USR_1034,P013,Yoga Mat,Fitness,2,29.99,59.98,Chicago,Mobile Pay
+STX009715,2025-03-30 17:16:31,USR_1031,P003,Mechanical Keyboard,Electronics,3,89.99,269.97,Lagos,Credit Card
+STX009716,2025-03-30 17:17:42,USR_1017,P009,Phone Charger,Electronics,1,16.99,16.99,New York,Credit Card
+STX009717,2025-03-30 17:27:40,USR_1041,P001,Wireless Mouse,Electronics,2,24.99,49.98,Warsaw,Debit Card
+STX009718,2025-03-30 17:44:31,USR_1036,P004,Notebook,Office Supplies,3,6.75,20.25,Toronto,Debit Card
+STX009719,2025-03-30 17:45:35,USR_1041,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Lisbon,Credit Card
+STX009720,2025-03-30 17:47:58,USR_1004,P001,Wireless Mouse,Electronics,3,24.99,74.97,Lisbon,Debit Card
+STX009721,2025-03-30 17:51:53,USR_1015,P014,Protein Bar,Food,1,2.49,2.49,Istanbul,Cash
+STX009722,2025-03-30 17:54:19,USR_1004,P004,Notebook,Office Supplies,4,6.75,27.0,Milan,Mobile Pay
+STX009723,2025-03-30 18:19:47,USR_1023,P007,Water Bottle,Kitchen,4,19.99,79.96,Toronto,Debit Card
+STX009724,2025-03-30 18:24:55,USR_1003,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Munich,Credit Card
+STX009725,2025-03-30 18:26:52,USR_1042,P014,Protein Bar,Food,5,2.49,12.45,London,Debit Card
+STX009726,2025-03-30 18:32:42,USR_1032,P014,Protein Bar,Food,1,2.49,2.49,Vienna,Debit Card
+STX009727,2025-03-30 18:35:15,USR_1020,P010,Backpack,Accessories,2,49.99,99.98,Paris,Debit Card
+STX009728,2025-03-30 18:35:49,USR_1028,P002,USB-C Cable,Electronics,3,12.5,37.5,Dubai,Credit Card
+STX009729,2025-03-30 18:42:07,USR_1026,P011,T-Shirt,Apparel,1,18.0,18.0,Sao Paulo,Debit Card
+STX009730,2025-03-30 18:44:00,USR_1035,P007,Water Bottle,Kitchen,1,19.99,19.99,Buenos Aires,Cash
+STX009731,2025-03-30 18:51:55,USR_1017,P004,Notebook,Office Supplies,1,6.75,6.75,Prague,Debit Card
+STX009732,2025-03-30 18:53:13,USR_1030,P010,Backpack,Accessories,1,49.99,49.99,Rome,Debit Card
+STX009733,2025-03-30 18:53:58,USR_1029,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Berlin,Debit Card
+STX009734,2025-03-30 18:59:55,USR_1005,P014,Protein Bar,Food,2,2.49,4.98,Vienna,Credit Card
+STX009735,2025-03-30 19:04:13,USR_1047,P009,Phone Charger,Electronics,1,16.99,16.99,London,Debit Card
+STX009736,2025-03-30 19:05:24,USR_1044,P012,Running Shoes,Apparel,1,79.99,79.99,Oslo,Mobile Pay
+STX009737,2025-03-30 19:05:39,USR_1001,P002,USB-C Cable,Electronics,1,12.5,12.5,Warsaw,Cash
+STX009738,2025-03-30 19:09:13,USR_1002,P011,T-Shirt,Apparel,2,18.0,36.0,Mexico City,Mobile Pay
+STX009739,2025-03-30 19:09:36,USR_1034,P002,USB-C Cable,Electronics,1,12.5,12.5,Budapest,Debit Card
+STX009740,2025-03-30 19:11:23,USR_1046,P014,Protein Bar,Food,1,2.49,2.49,Budapest,Debit Card
+STX009741,2025-03-30 19:14:32,USR_1022,P001,Wireless Mouse,Electronics,3,24.99,74.97,Prague,Credit Card
+STX009742,2025-03-30 19:16:49,USR_1018,P009,Phone Charger,Electronics,2,16.99,33.98,Zurich,Debit Card
+STX009743,2025-03-30 19:19:50,USR_1049,P007,Water Bottle,Kitchen,1,19.99,19.99,New York,Mobile Pay
+STX009744,2025-03-30 19:25:32,USR_1033,P008,Desk Lamp,Home,2,34.5,69.0,Prague,Debit Card
+STX009745,2025-03-30 19:29:23,USR_1023,P015,Headphones,Electronics,1,59.99,59.99,Copenhagen,Debit Card
+STX009746,2025-03-30 19:32:58,USR_1037,P008,Desk Lamp,Home,1,34.5,34.5,Warsaw,Cash
+STX009747,2025-03-30 19:42:25,USR_1032,P014,Protein Bar,Food,1,2.49,2.49,Mumbai,Mobile Pay
+STX009748,2025-03-30 19:46:32,USR_1030,P011,T-Shirt,Apparel,1,18.0,18.0,Rome,Debit Card
+STX009749,2025-03-30 19:47:31,USR_1035,P001,Wireless Mouse,Electronics,4,24.99,99.96,New York,Mobile Pay
+STX009750,2025-03-30 19:51:52,USR_1030,P013,Yoga Mat,Fitness,1,29.99,29.99,Dublin,Debit Card
+STX009751,2025-03-30 19:52:43,USR_1047,P001,Wireless Mouse,Electronics,1,24.99,24.99,Stockholm,Credit Card
+STX009752,2025-03-30 19:55:40,USR_1036,P009,Phone Charger,Electronics,1,16.99,16.99,Zurich,Debit Card
+STX009753,2025-03-30 19:56:29,USR_1047,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,London,Mobile Pay
+STX009754,2025-03-30 19:58:31,USR_1015,P001,Wireless Mouse,Electronics,1,24.99,24.99,Warsaw,Debit Card
+STX009755,2025-03-30 20:16:01,USR_1013,P014,Protein Bar,Food,5,2.49,12.45,Sydney,Mobile Pay
+STX009756,2025-03-30 20:19:37,USR_1029,P013,Yoga Mat,Fitness,1,29.99,29.99,Shanghai,Debit Card
+STX009757,2025-03-30 20:38:10,USR_1014,P002,USB-C Cable,Electronics,2,12.5,25.0,Paris,Debit Card
+STX009758,2025-03-30 20:38:37,USR_1046,P001,Wireless Mouse,Electronics,1,24.99,24.99,Vienna,Credit Card
+STX009759,2025-03-30 20:38:51,USR_1025,P001,Wireless Mouse,Electronics,1,24.99,24.99,Prague,Debit Card
+STX009760,2025-03-30 21:07:47,USR_1028,P004,Notebook,Office Supplies,4,6.75,27.0,Tokyo,Mobile Pay
+STX009761,2025-03-30 21:32:18,USR_1035,P004,Notebook,Office Supplies,1,6.75,6.75,Buenos Aires,Debit Card
+STX009762,2025-03-30 21:46:12,USR_1046,P011,T-Shirt,Apparel,1,18.0,18.0,London,Debit Card
+STX009763,2025-03-30 21:48:56,USR_1004,P012,Running Shoes,Apparel,2,79.99,159.98,Mumbai,Debit Card

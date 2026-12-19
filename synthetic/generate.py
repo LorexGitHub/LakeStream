@@ -1,6 +1,7 @@
 """Generate SYNTHETIC transactions for the showcase (not from the original video).
 
 Same schema and product catalog as transactions/, with stores worldwide (prices read as EUR).
+customer_id is drawn from the user_ids in users_dirty.csv so transactions join to users.
 Seeded, so reruns produce identical files. Run: python synthetic/generate.py
 """
 import csv
@@ -12,6 +13,7 @@ random.seed(42)
 OUT = pathlib.Path(__file__).parent / "transactions"
 WEEKS = 12
 START = dt.date(2025, 1, 6)
+USERS = pathlib.Path(__file__).parent.parent / "users_dirty.csv"
 
 PRODUCTS = [
     ("P001", "Wireless Mouse", "Electronics", 24.99), ("P002", "USB-C Cable", "Electronics", 12.50),
@@ -61,6 +63,8 @@ def region_of(lon, lat):
 def main():
     OUT.mkdir(exist_ok=True)
     names, weights = list(CITIES), [c[2] for c in CITIES.values()]
+    with open(USERS, newline="") as f:
+        customers = sorted({r["user_id"].strip() for r in csv.DictReader(f)})
     n = 0
     for w in range(WEEKS):
         week = START + dt.timedelta(weeks=w)
@@ -72,7 +76,7 @@ def main():
                 pid, name, cat, price = random.choice(PRODUCTS)
                 qty = random.choices([1, 2, 3, 4, 5], [50, 25, 12, 8, 5])[0]
                 ts = dt.datetime.combine(day, dt.time(random.choice(HOURS), random.randrange(60), random.randrange(60)))
-                rows.append([ts, f"C{random.randint(1000, 9999)}", pid, name, cat, qty, price,
+                rows.append([ts, random.choice(customers), pid, name, cat, qty, price,
                              round(qty * price, 2), random.choices(names, weights)[0], random.choice(PAYMENTS)])
         rows.sort(key=lambda r: r[0])
         with open(OUT / f"synthetic_transactions_{week:%Y_%m_%d}.csv", "w", newline="") as f:
