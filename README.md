@@ -2,14 +2,13 @@
 
 # databricks-project
 
-A hands-on Databricks learning project with sample datasets for practicing data engineering and analysis.
+A hands-on Databricks data engineering project using sample transaction and user data.
 
 ## Inspiration
 
-This project is inspired by Alex The Analyst's [DatabricksSeries](https://github.com/AlexTheAnalyst/DatabricksSeries). The sample datasets come from that repository; all credit for them goes to the original author.
+This project is inspired by the [Data Engineering](https://github.com/AlexTheAnalyst/DatabricksSeries/tree/main/Data%20Engineering) section of Alex The Analyst's DatabricksSeries. The sample datasets come from there; all credit for them goes to the original author.
 
 ## Contents
 
-- `customers*`, `orders*`, `products*`: sample retail data in CSV and JSON formats
-- `Emissions_Data_2023.csv`: emissions dataset
-- `Data Engineering/`: weekly transaction files and a dirty users file for cleaning exercises
+- `transactions_2025_01_*.csv`: weekly transaction files
+- `users_dirty.csv`: user data for cleaning exercises
