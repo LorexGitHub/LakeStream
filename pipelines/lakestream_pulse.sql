@@ -1,12 +1,12 @@
 -- Store Atlas Pulse: streaming tables and materialized views (Databricks SQL)
--- Run each statement in a SQL warehouse; Databricks manages the refreshes.
+-- Deployed as a declarative pipeline by the Databricks Asset Bundle (databricks.yml).
 -- Source: synthetic data from synthetic/generate.py, uploaded to the volume below.
 -- Upload users_dirty.csv to pulse/users/ as well.
--- Writes pulse_* tables to workspace.default, apart from the video-data pipeline.
+-- Tables land in the pipeline's catalog and schema (see databricks.yml); names here stay unqualified.
 
 -- Bronze: Auto Loader picks up each new weekly CSV once. Every column stays a STRING on purpose,
 -- so typing happens in silver; unexpected columns and malformed values land in _rescued_data.
-CREATE OR REFRESH STREAMING TABLE workspace.default.pulse_transactions_bronze
+CREATE OR REFRESH STREAMING TABLE pulse_transactions_bronze
 COMMENT 'Raw synthetic transactions, ingested incrementally from the pulse volume folder'
 AS SELECT *,
   _metadata.file_path AS source_file,
@@ -21,7 +21,7 @@ FROM STREAM read_files(
 );
 
 -- Bronze: raw users, one row per CSV line. Expects users_dirty.csv in the pulse/users/ folder.
-CREATE OR REFRESH STREAMING TABLE workspace.default.pulse_users_bronze
+CREATE OR REFRESH STREAMING TABLE pulse_users_bronze
 COMMENT 'Raw users, ingested incrementally from the pulse volume folder'
 AS SELECT *,
   _metadata.file_path AS source_file,
@@ -35,14 +35,14 @@ FROM STREAM read_files(
 );
 
 -- Store dimension: coordinates and region for the map.
-CREATE OR REFRESH MATERIALIZED VIEW workspace.default.pulse_dim_stores
+CREATE OR REFRESH MATERIALIZED VIEW pulse_dim_stores
 COMMENT 'One row per store with coordinates and region'
 AS SELECT store_location, CAST(longitude AS DOUBLE) AS longitude, CAST(latitude AS DOUBLE) AS latitude, region
 FROM read_files('/Volumes/workspace/default/lakestream/pulse/stores.csv', format => 'csv', header => true);
 
 -- Silver step 1: typed and checked, one row per bronze row that passes. Rows that break a rule
 -- are dropped and counted in the event log. Stores are checked against the store dimension.
-CREATE OR REFRESH STREAMING TABLE workspace.default.pulse_transactions_validated (
+CREATE OR REFRESH STREAMING TABLE pulse_transactions_validated (
   CONSTRAINT valid_id      EXPECT (transaction_id IS NOT NULL)        ON VIOLATION DROP ROW,
   CONSTRAINT valid_time    EXPECT (transaction_ts IS NOT NULL)        ON VIOLATION DROP ROW,
   CONSTRAINT positive_qty  EXPECT (quantity > 0)                      ON VIOLATION DROP ROW,
@@ -67,20 +67,20 @@ AS SELECT
   b.source_file,
   b.file_modified_at,
   b.ingested_at
-FROM STREAM workspace.default.pulse_transactions_bronze b
-LEFT JOIN workspace.default.pulse_dim_stores s ON trim(b.store_location) = s.store_location;
+FROM STREAM pulse_transactions_bronze b
+LEFT JOIN pulse_dim_stores s ON trim(b.store_location) = s.store_location;
 
 -- Silver step 2: one row per transaction_id. A correction arrives as a new file; the version
 -- from the newest file wins, so a corrected transaction is never counted twice.
-CREATE OR REFRESH MATERIALIZED VIEW workspace.default.pulse_transactions_silver
+CREATE OR REFRESH MATERIALIZED VIEW pulse_transactions_silver
 COMMENT 'Cleaned transactions, one row per transaction_id (latest file wins)'
-AS SELECT * FROM workspace.default.pulse_transactions_validated
+AS SELECT * FROM pulse_transactions_validated
 QUALIFY row_number() OVER (
   PARTITION BY transaction_id ORDER BY file_modified_at DESC, source_file DESC, ingested_at DESC) = 1;
 
 -- Silver: one row per user_id. signup_date arrives as M/d/yy or M.d.yy. users is a snapshot file,
 -- so the row from the newest file wins; within one file the latest valid signup wins.
-CREATE OR REFRESH MATERIALIZED VIEW workspace.default.pulse_users_silver (
+CREATE OR REFRESH MATERIALIZED VIEW pulse_users_silver (
   CONSTRAINT valid_id       EXPECT (user_id IS NOT NULL)                          ON VIOLATION DROP ROW,
   CONSTRAINT valid_signup   EXPECT (signup_date IS NOT NULL)                      ON VIOLATION DROP ROW,
   CONSTRAINT known_country  EXPECT (country IN ('US', 'UK', 'AU', 'CA', 'DE'))
@@ -97,33 +97,33 @@ AS SELECT * FROM (
     lower(trim(referral_source)) AS referral_source,
     file_modified_at,
     ingested_at
-  FROM workspace.default.pulse_users_bronze
+  FROM pulse_users_bronze
 )
 QUALIFY row_number() OVER (
   PARTITION BY user_id ORDER BY file_modified_at DESC, ingested_at DESC, signup_date DESC NULLS LAST) = 1;
 
 -- Gold: one row per transaction with its map position. Store Atlas Pulse reads this table.
-CREATE OR REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_events
+CREATE OR REFRESH MATERIALIZED VIEW gold_pulse_events
 COMMENT 'Map feed for Store Atlas Pulse: transactions joined to store geography'
 AS SELECT t.transaction_ts, t.store_location, t.region, s.longitude, s.latitude,
           t.category, t.product_name, t.total_amount
-FROM workspace.default.pulse_transactions_silver t
-JOIN workspace.default.pulse_dim_stores s USING (store_location);
+FROM pulse_transactions_silver t
+JOIN pulse_dim_stores s USING (store_location);
 
 -- Gold: daily trend by region and category, for the dashboard.
-CREATE OR REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_daily_sales
+CREATE OR REFRESH MATERIALIZED VIEW gold_pulse_daily_sales
 COMMENT 'Orders, units and revenue per day, region and category'
 AS SELECT CAST(t.transaction_ts AS DATE) AS sale_date, t.region, t.category,
           count(*) AS orders, sum(t.quantity) AS units, sum(t.total_amount) AS revenue
-FROM workspace.default.pulse_transactions_silver t
+FROM pulse_transactions_silver t
 GROUP BY ALL;
 
 -- Gold: one row per customer with lifetime spend and user attributes.
-CREATE OR REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_customers
+CREATE OR REFRESH MATERIALIZED VIEW gold_pulse_customers
 COMMENT 'Lifetime orders and revenue per customer, with country and referral source'
 AS SELECT t.customer_id, u.country, u.referral_source, u.signup_date,
           count(*) AS orders, sum(t.total_amount) AS revenue,
           min(t.transaction_ts) AS first_purchase_ts, max(t.transaction_ts) AS last_purchase_ts
-FROM workspace.default.pulse_transactions_silver t
-LEFT JOIN workspace.default.pulse_users_silver u ON t.customer_id = u.user_id
+FROM pulse_transactions_silver t
+LEFT JOIN pulse_users_silver u ON t.customer_id = u.user_id
 GROUP BY t.customer_id, u.country, u.referral_source, u.signup_date;

@@ -1,0 +1,36 @@
+bundle:
+  name: store_atlas
+
+variables:
+  catalog:
+    default: workspace
+  schema:
+    default: default
+
+resources:
+  pipelines:
+    lakestream_pulse:
+      name: lakestream_pulse
+      serverless: true
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      libraries:
+        - file:
+            path: pipelines/lakestream_pulse.sql
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      profile: lakestream
+  test:
+    workspace:
+      profile: lakestream
+    variables:
+      schema: lakestream_test
+    resources:
+      schemas:
+        lakestream_test:
+          name: lakestream_test
+          catalog_name: ${var.catalog}
