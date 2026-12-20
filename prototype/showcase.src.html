@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE · Store Atlas showcase</title>
+<style>
+  :root{
+    --bg:#0f0f10; --panel:#151516; --line:#2a2a2c; --ink:#d6d6d6; --dim:#7d7d80;
+    --gold:#e6c34a; --ok:#6fd08c; --fix:#6fb7ff; --bad:#ff6b6b; --land:#8f8f92;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace}
+  .proto{background:#2b2206;color:var(--gold);text-align:center;padding:5px 10px;font-size:11px;letter-spacing:.04em;border-bottom:1px solid #4a3b0c}
+  header{padding:18px 24px 6px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  header h1{margin:0;font-size:20px;font-weight:600;letter-spacing:.02em}
+  header h1 .x{color:var(--dim);margin:0 8px}
+  header p{margin:0;color:var(--dim)}
+  main{display:grid;grid-template-columns:minmax(380px,1.05fr) minmax(420px,1fr);gap:22px;padding:10px 24px 40px;align-items:start}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  .globe-wrap{position:sticky;top:10px}
+  .stage{position:relative;aspect-ratio:1/1;width:100%;max-width:760px;margin:0 auto}
+  canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  canvas:active{cursor:grabbing}
+  .tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--line);padding:5px 8px;border-radius:4px;font-size:11px;white-space:nowrap;display:none}
+  .regions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
+  .regions button{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;border-radius:3px;font:inherit;font-size:11px;cursor:pointer}
+  .regions button:hover,.regions button.on{color:var(--ink);border-color:#555}
+  .hint{text-align:center;color:var(--dim);font-size:11px;margin-top:8px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:14px}
+  section h2{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+  .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .go{background:var(--gold);color:#1a1500;border:0;border-radius:4px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;letter-spacing:.02em}
+  .go:disabled{opacity:.45;cursor:wait}
+  select{background:#0c0c0d;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px;font:inherit}
+  .note{color:var(--dim);font-size:11px}
+  .tablewrap{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+  table{border-collapse:collapse;width:100%;font-size:11.5px;white-space:nowrap}
+  th{position:sticky;top:0;background:#1c1c1e;text-align:left;color:var(--dim);font-weight:500;padding:5px 8px;border-bottom:1px solid var(--line)}
+  td{padding:4px 8px;border-bottom:1px solid #1f1f21}
+  td.bad{background:#ff6b6b1f;color:var(--bad);outline:1px solid #ff6b6b55;outline-offset:-1px}
+  td.empty::after{content:"∅"}
+  .st{font-weight:600}
+  .st.ok{color:var(--ok)} .st.fixed{color:var(--fix)} .st.dropped{color:var(--bad)} .st.pending{color:var(--dim)}
+  tr.new{animation:rowin .35s ease-out}
+  @keyframes rowin{from{background:#e6c34a33}to{background:transparent}}
+  .pipe{display:flex;align-items:stretch;gap:0}
+  .node{flex:1;border:1px solid var(--line);padding:8px 8px;text-align:center;position:relative;transition:.25s}
+  .node + .node{border-left:0}
+  .node b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .node span{display:block;color:var(--dim);font-size:11px;min-height:16px}
+  .node.active{border-color:var(--gold);background:#e6c34a14;z-index:1}
+  .node.active+ .node{border-left:1px solid var(--line)}
+  .node.done{background:#6fd08c10}
+  .node.done b{color:var(--ok)}
+  .log{margin-top:10px;background:#0b0b0c;border:1px solid var(--line);border-radius:4px;padding:8px 10px;height:112px;overflow:auto;font-size:11px;color:#9a9a9d}
+  .log div{white-space:pre-wrap;word-break:break-all}
+  .log .k{color:var(--gold)} .log .g{color:var(--ok)} .log .r{color:var(--bad)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .kpi{border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+  .kpi small{display:block;color:var(--dim);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .kpi strong{font-size:18px;font-weight:600}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.cols{grid-template-columns:1fr}}
+  .bar{display:grid;grid-template-columns:96px 1fr 62px;gap:8px;align-items:center;margin:4px 0;font-size:11px}
+  .bar i{display:block;height:9px;background:#26262a;border-radius:2px;overflow:hidden}
+  .bar i u{display:block;height:100%;background:var(--gold);width:0;transition:width .35s;text-decoration:none}
+  .bar span:last-child{text-align:right;color:var(--dim)}
+  .bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rules .bar i u{background:var(--bad)}
+  .sub{color:var(--dim);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
+</style>
+</head>
+<body>
+<div class="proto">PROTOTYPE · throwaway · the "send to Databricks" step is mocked in the browser, nothing leaves this page</div>
+<header>
+  <h1>Store Atlas<span class="x">×</span>Databricks</h1>
+  <p>Generate dirty data. Watch it clean up. Watch the map light up.</p>
+</header>
+
+<main>
+  <div class="globe-wrap">
+    <div class="stage">
+      <canvas id="globe"></canvas>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="regions" id="regions"></div>
+    <div class="hint">drag to spin · scroll to zoom · hover a store</div>
+  </div>
+
+  <div>
+    <section>
+      <h2>1 · Generate</h2>
+      <div class="controls">
+        <button class="go" id="go">Generate dirty data</button>
+        <select id="count"><option>20</option><option selected>40</option><option>100</option></select>
+        <span class="note">rows per batch · ~35% carry a defect</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>2 · The raw rows <span id="tablemeta"></span></h2>
+      <div class="tablewrap"><table id="tbl"><thead><tr>
+        <th>transaction_id</th><th>transaction_date</th><th>qty</th><th>total</th><th>store</th><th>silver</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>3 · Send → medallion <span class="note">mock</span></h2>
+      <div class="pipe" id="pipe">
+        <div class="node" data-s="volume"><b>Volume</b><span>—</span></div>
+        <div class="node" data-s="bronze"><b>Bronze</b><span>—</span></div>
+        <div class="node" data-s="silver"><b>Silver</b><span>—</span></div>
+        <div class="node" data-s="gold"><b>Gold</b><span>—</span></div>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+
+    <section>
+      <h2>4 · Dashboard <span class="note" id="dashmeta">waiting for data</span></h2>
+      <div class="kpis">
+        <div class="kpi"><small>sent</small><strong id="k-sent">0</strong></div>
+        <div class="kpi"><small>kept</small><strong id="k-kept">0</strong></div>
+        <div class="kpi"><small>dropped</small><strong id="k-drop">0</strong></div>
+        <div class="kpi"><small>revenue</small><strong id="k-rev">$0</strong></div>
+      </div>
+      <div class="cols">
+        <div><p class="sub">Revenue by region</p><div id="b-region"></div>
+             <p class="sub" style="margin-top:12px">Top stores</p><div id="b-store"></div></div>
+        <div><p class="sub">Revenue by category</p><div id="b-cat"></div>
+             <p class="sub rules" style="margin-top:12px">Expectation drops</p><div class="rules" id="b-rule"></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>/*D3ARRAY*/</script>
+<script>/*D3GEO*/</script>
+<script>/*TOPO*/</script>
+<script>
+const LAND_TOPO = /*LAND*/;
+const STORES = /*STORES*/;
+</script>
+<script>
+// ---------- data model (mirrors pipelines/lakestream_pulse.sql expectations) ----------
+const PRODUCTS=[["Backpack","Accessories",49.99],["Ballpoint Pen Pack","Office Supplies",8.49],["Coffee Mug","Kitchen",14.99],["Desk Lamp","Home",34.5],["Headphones","Electronics",59.99],["Mechanical Keyboard","Electronics",89.99],["Notebook","Office Supplies",6.75],["Phone Charger","Electronics",16.99],["Protein Bar","Food",2.49],["Running Shoes","Apparel",79.99],["T-Shirt","Apparel",18],["USB-C Cable","Electronics",12.5],["Water Bottle","Kitchen",19.99],["Wireless Mouse","Electronics",24.99],["Yoga Mat","Fitness",29.99]];
+const RULES={dedup:"dedup (silver)",valid_id:"valid_id",valid_time:"valid_time",positive_qty:"positive_qty",amount_math:"amount_math",known_store:"known_store"};
+const storeByName=Object.fromEntries(STORES.map(s=>[s.name.toLowerCase(),s]));
+const pick=a=>a[Math.floor(Math.random()*a.length)], rnd=(a,b)=>a+Math.random()*(b-a);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pad=(n,l=2)=>String(n).padStart(l,"0");
+let seq=1;
+
+function cleanRow(){
+  const [product,category,unit]=pick(PRODUCTS), st=pick(STORES), qty=1+Math.floor(Math.random()*3), d=new Date(Date.now()-Math.random()*36e5);
+  return {id:"STX"+pad(seq++,6),
+    ts:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`,
+    product,category,qty,unit,total:+(qty*unit).toFixed(2),store:st.name,flags:{}};
+}
+const DEFECTS=[
+  r=>{r.id="";r.flags.id="valid_id: transaction_id is null"},
+  r=>{r.ts=pick(["2025-13-45 99:00:00","yesterday","31/12/2025","0000-00-00 00:00:00"]);r.flags.ts="valid_time: unparseable timestamp"},
+  r=>{r.qty=pick([0,-1,-2]);r.flags.qty="positive_qty: quantity must be > 0"},
+  r=>{r.total=+(r.total*rnd(.5,1.7)).toFixed(2);r.flags.total="amount_math: total ≠ qty × unit_price"},
+  r=>{r.store=r.store.slice(0,-1)+"x";r.flags.store="known_store: no such store"},
+  r=>{r.store=" "+r.store.toUpperCase()+" ";r.flags.store="messy casing/whitespace (silver fixes it)"},
+];
+function generate(n){
+  const out=[];
+  for(let i=0;i<n;i++){
+    const r=cleanRow();
+    if(Math.random()<.35) pick(DEFECTS)(r);
+    out.push(r);
+    if(Math.random()<.05 && r.id){out.push({...r,flags:{id:"dedup: duplicate transaction_id"}});}
+  }
+  return out;
+}
+const TS_RE=/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) ([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/;
+function silver(rows){
+  const seen=new Set();
+  return rows.map(r=>{
+    const st=storeByName[r.store.trim().toLowerCase()];
+    let rule=null;
+    if(r.id && seen.has(r.id)) rule="dedup"; else if(r.id) seen.add(r.id);
+    if(!rule && !r.id) rule="valid_id";
+    else if(!rule && !TS_RE.test(r.ts)) rule="valid_time";
+    else if(!rule && !(r.qty>0)) rule="positive_qty";
+    else if(!rule && Math.abs(r.total-r.qty*r.unit)>=.01) rule="amount_math";
+    else if(!rule && !st) rule="known_store";
+    if(rule) return {row:r,status:"dropped",rule,store:st};
+    return {row:r,status:r.store===st.name?"ok":"fixed",store:st};
+  });
+}
+
+// ---------- stats ----------
+const S={sent:0,kept:0,drop:0,rev:0,region:{},store:{},cat:{},rule:{}};
+const inc=(o,k,v)=>o[k]=(o[k]||0)+v;
+function bars(el,obj,fmt,max=6){
+  const ent=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,max), top=ent.length?ent[0][1]:1;
+  el.innerHTML=ent.map(([k,v])=>`<div class="bar"><span title="${k}">${k}</span><i><u style="width:${(v/top*100).toFixed(0)}%"></u></i><span>${fmt(v)}</span></div>`).join("")||`<span class="note">—</span>`;
+}
+let dashDirty=false;
+function renderDash(){
+  dashDirty=false;
+  k_sent.textContent=S.sent; k_kept.textContent=S.kept; k_drop.textContent=S.drop; k_rev.textContent=money(S.rev);
+  const rules={}; for(const k in S.rule) rules[RULES[k]]=S.rule[k];
+  bars(b_region,S.region,money); bars(b_store,S.store,money,5); bars(b_cat,S.cat,money); bars(b_rule,rules,v=>v,6);
+}
+const $=id=>document.getElementById(id);
+const [k_sent,k_kept,k_drop,k_rev,b_region,b_store,b_cat,b_rule]=["k-sent","k-kept","k-drop","k-rev","b-region","b-store","b-cat","b-rule"].map($);
+function touchDash(){ if(!dashDirty){dashDirty=true;requestAnimationFrame(renderDash);} }
+
+// ---------- table + pipeline UI ----------
+function cell(r,f,txt){const bad=r.flags[f];return `<td class="${bad?"bad":""} ${txt===""?"empty":""}" ${bad?`title="${bad}"`:""}>${txt}</td>`}
+function renderTable(rows,res){
+  const tb=$("tbl").tBodies[0];
+  tb.innerHTML=rows.map((r,i)=>{
+    const s=res&&res[i];
+    const st=s?(s.status==="dropped"?`<span class="st dropped">✕ ${RULES[s.rule]}</span>`:s.status==="fixed"?`<span class="st fixed">✎ fixed</span>`:`<span class="st ok">✓ ok</span>`):`<span class="st pending">…</span>`;
+    return `<tr class="${res?"":"new"}">${cell(r,"id",r.id)}${cell(r,"ts",r.ts)}${cell(r,"qty",r.qty)}${cell(r,"total",r.total)}${cell(r,"store",r.store.replace(/ /g,"·"))}<td>${st}</td></tr>`;
+  }).join("");
+  $("tablemeta").textContent=`${rows.length} rows · ${rows.filter(r=>Object.keys(r.flags).length).length} with defects`;
+}
+const logEl=$("log");
+function log(html){const d=document.createElement("div");d.innerHTML=html;logEl.appendChild(d);logEl.scrollTop=1e9;}
+function node(s,state,txt){const n=document.querySelector(`.node[data-s=${s}]`);n.className="node "+state;if(txt!=null)n.querySelector("span").textContent=txt;}
+
+let batch=0;
+async function run(){
+  const btn=$("go"); btn.disabled=true; batch++;
+  const rows=generate(+$("count").value), n=rows.length, file=`showcase_${pad(batch,4)}.csv`;
+  document.querySelectorAll(".node").forEach(x=>{x.className="node";x.querySelector("span").textContent="—"});
+  renderTable(rows);
+  S.sent+=n; touchDash(); $("dashmeta").textContent=`batch ${batch}`;
+  await sleep(500);
+
+  node("volume","active","uploading…");
+  log(`<span class="k">PUT</span> dbfs:/Volumes/workspace/default/lakestream/pulse/transactions/${file}  (${(n*92/1024).toFixed(1)} KB)`);
+  await sleep(700); node("volume","done",`${n} rows`);
+
+  node("bronze","active","Auto Loader…");
+  log(`<span class="k">REFRESH</span> STREAMING TABLE workspace.default.pulse_transactions_bronze`);
+  await sleep(700); node("bronze","done",`+${n} raw`);
+
+  node("silver","active","expectations…");
+  log(`<span class="k">REFRESH</span> STREAMING TABLE workspace.default.pulse_transactions_validated`);
+  const res=silver(rows); await sleep(800);
+  const dropped=res.filter(x=>x.status==="dropped"), fixed=res.filter(x=>x.status==="fixed").length, kept=res.length-dropped.length;
+  for(const d of dropped){inc(S.rule,d.rule,1);} S.drop+=dropped.length; S.kept+=kept; touchDash();
+  renderTable(rows,res);
+  node("silver","done",`${kept} kept · ${dropped.length} dropped`);
+  const byRule={}; dropped.forEach(d=>inc(byRule,d.rule,1));
+  log(`  <span class="g">kept ${kept}</span> (${fixed} normalised) · <span class="r">dropped ${dropped.length}</span> ${Object.entries(byRule).map(([k,v])=>k+"="+v).join(" ")}`);
+
+  node("gold","active","aggregating…");
+  log(`<span class="k">REFRESH</span> MATERIALIZED VIEW workspace.default.gold_pulse_events`);
+  log(`<span class="k">REFRESH</span> MATERIALIZED VIEW workspace.default.gold_pulse_sales_fact`);
+  await sleep(700); node("gold","done","map + dashboard fed");
+
+  // gold -> map: every accepted row pulses on its store and ticks the dashboard
+  res.forEach((x,i)=>setTimeout(()=>{
+    if(x.status==="dropped"){ if(x.rule!=="dedup"&&x.store) addPulse(x.store,"#ff6b6b",true); return; }
+    const r=x.row, amt=r.total;
+    S.rev+=amt; inc(S.region,x.store.region,amt); inc(S.store,x.store.name,amt); inc(S.cat,r.category,amt);
+    x.store.rev=(x.store.rev||0)+amt; x.store.n=(x.store.n||0)+1;
+    addPulse(x.store,"#e6c34a",false); touchDash();
+  },i*(2600/n)));
+  await sleep(2600+300);
+  log(`<span class="g">done</span> · map and dashboard are up to date`);
+  btn.disabled=false;
+}
+$("go").onclick=run;
+
+// ---------- globe ----------
+const cv=$("globe"), ctx=cv.getContext("2d"), tip=$("tip");
+const land=topojson.feature(LAND_TOPO,LAND_TOPO.objects.land);
+const grat=d3.geoGraticule10(), sphere={type:"Sphere"};
+const proj=d3.geoOrthographic().clipAngle(90).precision(.4), path=d3.geoPath(proj,ctx);
+let rot=[-10,-28,0], zoom=1, W=0, vel=[0,0], dragging=false, idleAt=0, tween=null, mouse=null;
+const pulses=[];
+function addPulse(st,color,bad){pulses.push({st,color,bad,t0:performance.now(),dur:bad?1300:1900}); st.lastPulse=performance.now();}
+
+function fit(){
+  const r=cv.parentElement.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+  W=r.width; cv.width=r.width*dpr; cv.height=r.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener("resize",fit);
+
+const visible=(st)=>d3.geoDistance([st.lon,st.lat],[-rot[0],-rot[1]])<Math.PI/2-.02;
+function frame(){
+  const now=performance.now();
+  const R=W/2-8;
+  if(tween){const k=Math.min(1,(now-tween.t0)/tween.dur), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    rot=[tween.a[0]+tween.d[0]*e,tween.a[1]+tween.d[1]*e,0]; zoom=tween.z0+(tween.z1-tween.z0)*e; if(k>=1)tween=null;}
+  else if(!dragging){
+    rot[0]+=vel[0]; rot[1]=Math.max(-80,Math.min(80,rot[1]+vel[1])); vel[0]*=.94; vel[1]*=.94;
+    if(now>idleAt && Math.abs(vel[0])<.02) rot[0]+=.08;
+  }
+  proj.translate([W/2,W/2]).scale(R*zoom).rotate(rot);
+  ctx.clearRect(0,0,W,W);
+  ctx.beginPath(); path(sphere); ctx.fillStyle="#161617"; ctx.fill();
+  ctx.beginPath(); path(grat); ctx.strokeStyle="rgba(255,255,255,.07)"; ctx.lineWidth=1; ctx.stroke();
+  ctx.beginPath(); path(land); ctx.fillStyle="#8f8f92"; ctx.fill();
+  ctx.beginPath(); path(sphere); ctx.strokeStyle="rgba(255,255,255,.18)"; ctx.lineWidth=1.5; ctx.stroke();
+
+  // stores
+  const vis=[];
+  for(const st of STORES){
+    if(!visible(st)) continue;
+    const [x,y]=proj([st.lon,st.lat]); st._x=x; st._y=y; vis.push(st);
+    const rad=3+Math.min(9,Math.sqrt(st.rev||0)*.11), has=!!st.rev;
+    if(has){ctx.beginPath();ctx.arc(x,y,rad+3,0,7);ctx.fillStyle="rgba(230,195,74,.16)";ctx.fill();}
+    ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fillStyle=has?"#e6c34a":"#111";ctx.fill();
+    ctx.lineWidth=1.5;ctx.strokeStyle=has?"#fff3":"#e6c34a";ctx.stroke();
+  }
+  // pulses
+  for(let i=pulses.length-1;i>=0;i--){
+    const p=pulses[i], k=(now-p.t0)/p.dur;
+    if(k>=1){pulses.splice(i,1);continue;}
+    if(!visible(p.st)) continue;
+    const [x,y]=proj([p.st.lon,p.st.lat]);
+    ctx.beginPath();ctx.arc(x,y,5+k*(p.bad?20:34),0,7);
+    ctx.strokeStyle=p.color;ctx.globalAlpha=(1-k)*.9;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
+    if(p.bad){ctx.fillStyle=p.color;ctx.globalAlpha=1-k;ctx.font="bold 13px ui-monospace,monospace";ctx.fillText("✕",x-4,y-10-k*12);ctx.globalAlpha=1;}
+  }
+  // labels: recently pulsed, hovered, or zoomed in
+  ctx.font="11px ui-monospace,Menlo,monospace"; ctx.textBaseline="middle";
+  for(const st of vis){
+    const hot=now-(st.lastPulse||-1e9)<3500, hov=st===hoverSt;
+    if(!(hot||hov||zoom>1.7)) continue;
+    ctx.lineWidth=3;ctx.strokeStyle="#111";ctx.strokeText(st.name,st._x+9,st._y);
+    ctx.fillStyle=hov||hot?"#fff":"#bbb";ctx.fillText(st.name,st._x+9,st._y);
+  }
+  requestAnimationFrame(frame);
+}
+
+// interaction
+let hoverSt=null,last=null;
+cv.addEventListener("pointerdown",e=>{dragging=true;tween=null;last=[e.clientX,e.clientY];vel=[0,0];cv.setPointerCapture(e.pointerId);setRegion(null)});
+cv.addEventListener("pointermove",e=>{
+  const b=cv.getBoundingClientRect(); mouse=[e.clientX-b.left,e.clientY-b.top];
+  if(dragging){
+    const k=.35/zoom, dx=(e.clientX-last[0])*k, dy=(e.clientY-last[1])*k; last=[e.clientX,e.clientY];
+    rot[0]+=dx; rot[1]=Math.max(-80,Math.min(80,rot[1]-dy)); vel=[dx*.6,-dy*.6];
+  } else {
+    hoverSt=null; let best=14;
+    for(const st of STORES){ if(!visible(st))continue; const d=Math.hypot(st._x-mouse[0],st._y-mouse[1]); if(d<best){best=d;hoverSt=st;} }
+    if(hoverSt){tip.style.display="block";tip.style.left=mouse[0]+14+"px";tip.style.top=mouse[1]+10+"px";
+      tip.innerHTML=`<b>${hoverSt.name}</b> · ${hoverSt.region}<br>${hoverSt.n||0} sales · ${money(hoverSt.rev||0)}`;}
+    else tip.style.display="none";
+  }
+});
+cv.addEventListener("pointerup",()=>{dragging=false;idleAt=performance.now()+3500});
+cv.addEventListener("pointerleave",()=>{hoverSt=null;tip.style.display="none"});
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.8,Math.min(3,zoom*(e.deltaY<0?1.08:.92)));idleAt=performance.now()+3500},{passive:false});
+
+// region jump buttons
+const REG=["World",...new Set(STORES.map(s=>s.region))];
+const regEl=$("regions");
+REG.forEach(r=>{const b=document.createElement("button");b.textContent=r;b.dataset.r=r;b.onclick=()=>jump(r);regEl.appendChild(b);});
+function setRegion(r){regEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));}
+function jump(r){
+  setRegion(r); const list=STORES.filter(s=>r==="World"||s.region===r);
+  const lon=list.reduce((a,s)=>a+s.lon,0)/list.length, lat=list.reduce((a,s)=>a+s.lat,0)/list.length;
+  const tgt=r==="World"?[rot[0],-25]:[-lon,-lat];
+  let dl=((tgt[0]-rot[0]+540)%360)-180;
+  tween={t0:performance.now(),dur:1100,a:[rot[0],rot[1]],d:[dl,tgt[1]-rot[1]],z0:zoom,z1:r==="World"?1:1.9};
+  idleAt=performance.now()+6000; vel=[0,0];
+}
+
+fit(); renderDash(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
