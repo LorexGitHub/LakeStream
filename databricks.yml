@@ -18,6 +18,29 @@ resources:
         - file:
             path: pipelines/lakestream_pulse.sql
 
+  jobs:
+    daily_ingest:
+      name: daily_ingest
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: UTC
+      tasks:
+        - task_key: copy_s3
+          spark_python_task:
+            python_file: ingest/copy_s3.py
+          environment_key: default
+        - task_key: run_pipeline
+          depends_on:
+            - task_key: copy_s3
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.lakestream_pulse.id}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "3"
+            dependencies:
+              - boto3
+
 targets:
   dev:
     default: true
