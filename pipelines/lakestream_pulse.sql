@@ -110,12 +110,24 @@ AS SELECT t.transaction_ts, t.store_location, t.region, s.longitude, s.latitude,
 FROM pulse_transactions_silver t
 JOIN pulse_dim_stores s USING (store_location);
 
--- Gold: daily trend by region and category, for the dashboard.
-CREATE OR REFRESH MATERIALIZED VIEW gold_pulse_daily_sales
-COMMENT 'Orders, units and revenue per day, region and category'
-AS SELECT CAST(t.transaction_ts AS DATE) AS sale_date, t.region, t.category,
-          count(*) AS orders, sum(t.quantity) AS units, sum(t.total_amount) AS revenue
-FROM pulse_transactions_silver t
+-- Gold: sales fact for the dashboard. Grain: sale_date x store x product x payment method.
+-- orders, units and revenue are additive, so any coarser rollup is a plain SUM.
+-- product_name and category follow the product's newest transaction, so a renamed product stays one row.
+CREATE OR REFRESH MATERIALIZED VIEW gold_pulse_sales_fact
+COMMENT 'Orders, units and revenue per day, store, product and payment method'
+AS SELECT
+    t.store_location,
+    t.product_id,
+    t.payment_method,
+    cast(t.transaction_ts AS DATE) AS sale_date,
+    cast(date_trunc('WEEK', t.transaction_ts) AS DATE) AS week_start,
+    any_value(t.region) AS region,
+    max_by(t.product_name, t.transaction_ts) AS product_name,
+    max_by(t.category, t.transaction_ts) AS category,
+    count(*) AS orders,
+    sum(t.quantity) AS units,
+    sum(t.total_amount) AS revenue
+FROM pulse_transactions_silver AS t
 GROUP BY ALL;
 
 -- Gold: one row per customer with lifetime spend and user attributes.

@@ -21,7 +21,7 @@ REFRESH = [
     "REFRESH STREAMING TABLE workspace.default.pulse_transactions_validated",
     "REFRESH MATERIALIZED VIEW workspace.default.pulse_transactions_silver",
     "REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_events",
-    "REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_daily_sales",
+    "REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_sales_fact",
     "REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_customers",
 ]
 
