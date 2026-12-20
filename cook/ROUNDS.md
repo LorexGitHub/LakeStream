@@ -25,3 +25,8 @@ User feedback: "i want to be able to click on a point. then it should show me it
 Changed: click a store to inspect: camera flies and zooms to it, globe shifts left, land and other stores dim, brackets close in, leader line runs to a card with sales, revenue, avg basket, rejected rows, best seller, category bars, latest rows, and the last rejected row with its reason. Card updates live while rows land. Esc, x, clicking empty globe or dragging closes it. Globe now sits higher ((H-130)/2, radius (H-210)/2); chevron 22px.
 Measured: headless run with a synthetic click on the top store: card visible with data, no console errors. Card entrance moved from CSS transitions to the frame loop (CSS transition stayed at opacity 0 under headless virtual time).
 Critic scores: not run. Motion: not measured.
+
+## Verdict (2026-12-20)
+User: "i like this very much". Approved: monochrome dot globe, globe-only hero that fades on scroll, data controls, regenerate, click-to-inspect.
+Question settled: the showcase is a globe-first static page fed by gold tables; the dashboard sits below the fold.
+Not yet decided: whether the real page writes to Databricks or replays snapshot batches.
