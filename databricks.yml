@@ -34,6 +34,12 @@ resources:
             - task_key: copy_s3
           pipeline_task:
             pipeline_id: ${resources.pipelines.lakestream_pulse.id}
+        - task_key: health_view
+          depends_on:
+            - task_key: run_pipeline
+          spark_python_task:
+            python_file: ingest/create_health_view.py
+          environment_key: default
       environments:
         - environment_key: default
           spec:
