@@ -78,10 +78,28 @@
   .checks input{accent-color:var(--ink)}
   #regen2{width:100%;padding:10px;border:0;border-radius:8px;background:var(--btn);color:var(--btnink);font:inherit;font-weight:600;cursor:pointer}
   #regen2:disabled,.side:disabled{opacity:.5;cursor:wait}
+  .insp{position:fixed;z-index:5;right:36px;top:50%;width:350px;max-height:82vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;
+        opacity:0;transform:translate(40px,-50%);pointer-events:none}
+  @media(max-width:900px){.insp{left:12px;right:12px;width:auto;top:auto;bottom:100px;max-height:52vh}}
+  .insp .x{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--dim);font-size:22px;cursor:pointer;line-height:1}
+  .insp .x:hover{color:var(--ink)}
+  .insp h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .insp .where{color:var(--dim);font-size:12.5px;margin:2px 0 16px}
+  .insp .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .insp .stats div{background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:8px;padding:9px 11px}
+  .insp .stats small{display:block;color:var(--dim);font-size:11.5px}
+  .insp .stats strong{font-size:19px;font-variant-numeric:tabular-nums}
+  .insp h4{margin:14px 0 6px;font-size:12.5px;font-weight:600;color:var(--dim)}
+  .insp .bar{grid-template-columns:96px 1fr 54px}
+  .insp table{font-size:12px}
+  .insp td{padding:4px 6px}
+  .insp .rej{font-size:12.5px;line-height:1.55}
+  .insp .rej code{color:var(--bad);font:12px ui-monospace,Menlo,monospace}
+  .insp .empty{color:var(--dim);font-size:13px}
   .styles{position:fixed;z-index:4;right:22px;bottom:38px;display:flex;gap:8px}
   .styles button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .2s}
   .styles button.on{border-color:var(--ink);transform:scale(1.15)}
-  .chev{position:fixed;z-index:4;left:50%;bottom:104px;transform:translateX(-50%);color:var(--ink);opacity:0;transition:opacity .4s;pointer-events:none}
+  .chev{position:fixed;z-index:4;left:50%;bottom:100px;width:22px;height:22px;transform:translateX(-50%);color:var(--ink);opacity:0;transition:opacity .4s;pointer-events:none}
   .chev.show{opacity:.7;animation:bob 1.4s ease-in-out infinite}
   @keyframes bob{50%{transform:translate(-50%,6px)}}
   .proto{position:fixed;z-index:4;left:16px;bottom:16px;font-size:11px;color:var(--dim);opacity:.7}
@@ -123,7 +141,7 @@
   </div>
 </div>
 
-<svg class="chev" id="chev" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+<svg class="chev" id="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
 <button class="gen" id="go" title="Generate dirty data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="styles" id="styles"></div>
 <button class="side" id="cfgbtn" style="--dx:-84px" title="Adjust the generated data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
@@ -136,6 +154,7 @@
   <div class="checks" id="c-types"></div>
   <button id="regen2">Regenerate dataset</button>
 </div>
+<aside class="insp" id="insp"><button class="x" id="inspx" title="Close">×</button><div id="insp-body"></div></aside>
 <div class="proto">prototype · mocked send</div>
 
 <script>/*D3ARRAY*/</script>
@@ -288,24 +307,83 @@ function launch(x){
 }
 function land_(f){
   const x=f.x;
-  if(x.status==="dropped"){inc(S.rule,x.rule,1);S.drop++;return;}
+  if(x.status==="dropped"){inc(S.rule,x.rule,1);S.drop++;
+    const hs=x.row.home; hs.rej=hs.rej||{}; inc(hs.rej,x.rule,1); hs.lastRej=x; if(insp===hs) renderInspect(hs,true); return;}
   const r=x.row,amt=r.total; S.kept++; S.rev+=amt;
   inc(S.region,x.store.region,amt); inc(S.store,x.store.name,amt); inc(S.cat,r.category,amt);
   x.store.rev=(x.store.rev||0)+amt; x.store.n=(x.store.n||0)+1; x.store.hot=performance.now();
-  pops.push({st:x.store,t0:performance.now()}); renderDash();
+  const st=x.store; (st.rows=st.rows||[]).push(r); if(st.rows.length>300) st.rows.shift();
+  st.cat=st.cat||{}; inc(st.cat,r.category,amt); st.prod=st.prod||{}; inc(st.prod,r.product,r.qty);
+  pops.push({st,t0:performance.now()}); renderDash(); if(insp===st) renderInspect(st,true);
 }
+
+let cardK=0;
+// card entrance runs on the frame loop: fade, slide, and each block rises in turn
+function driveCard(now){
+  const el=$("insp"), tgt=insp&&now-insp.t0>380?1:0; cardK+=(tgt-cardK)*.13; if(Math.abs(tgt-cardK)<.002) cardK=tgt;
+  const e=ease(cardK), wide=innerWidth>900;
+  el.style.opacity=e; el.style.transform=wide?`translate(${(1-e)*40}px,-50%)`:`translateY(${(1-e)*40}px)`; el.style.pointerEvents=cardK>.5?"auto":"none";
+  const kids=$("insp-body").children;
+  for(let i=0;i<kids.length;i++){const c=kids[i],k=insp?Math.min(1,Math.max(0,(now-(c._t0||insp.t0)-450-i*55)/420)):1,q=ease(k);c.style.opacity=q;c.style.transform=`translateY(${(1-q)*10}px)`;}
+}
+let insp=null, tween=null, shift=0, shiftT=0, focus=0, CX=0, CY=0;
+function camTo(rt,zt,dur){const dl=((rt[0]-rot[0]+540)%360)-180;tween={t0:performance.now(),dur,a:[rot[0],rot[1]],d:[dl,rt[1]-rot[1]],z0:zoom,z1:zt};}
+// brackets close in on the inspected store, then a leader line runs out to the card
+function drawReticle(st,now){
+  const k=Math.min(1,Math.max(0,(now-st.t0-500)/600)), e=ease(k), x=st._x, y=st._y, s=46-30*e, l=8;
+  ctx.globalAlpha=k; ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.lineCap="square"; ctx.beginPath();
+  for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ctx.moveTo(x+sx*s,y+sy*(s-l));ctx.lineTo(x+sx*s,y+sy*s);ctx.lineTo(x+sx*(s-l),y+sy*s);}
+  ctx.stroke();
+  const c=$("insp").getBoundingClientRect(), k2=ease(Math.min(1,Math.max(0,(now-st.t0-850)/450)));
+  if(c.width&&innerWidth>900&&k2>0){const tx=c.left-10, ty=c.top+44, ex=x+s+6, mx=ex+(tx-ex)*k2, my=y+(ty-y)*k2;
+    ctx.globalAlpha=.6; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(ex,y); ctx.lineTo(mx,my); ctx.stroke();}
+  ctx.globalAlpha=1; ctx.lineCap="round";
+}
+function inspect(st){
+  insp=st; st.t0=performance.now(); vel=[0,0]; shiftT=innerWidth>900?1:0;
+  camTo([-st.lon,-st.lat+(innerWidth>900?0:12)],2.6,1000); tip.style.display="none";
+  renderInspect(st,false); $("insp").classList.add("open");
+}
+function uninspect(){
+  if(!insp) return; insp=null; shiftT=0; camTo([rot[0],-20],1,850); $("insp").classList.remove("open"); idleAt=performance.now()+2500;
+}
+function renderInspect(st,live){
+  const b=$("insp-body"), rows=st.rows||[], rej=st.rej||{}, nrej=Object.values(rej).reduce((a,v)=>a+v,0);
+  const d=()=>"";
+  let h=`<h3 ${d(0)}>${st.name}</h3><p class="where" ${d(0)}>${st.region} · ${st.lat.toFixed(2)}°, ${st.lon.toFixed(2)}°</p>
+  <div class="stats" ${d(1)}><div><small>Sales</small><strong>${rows.length}</strong></div><div><small>Revenue</small><strong>${money(st.rev||0)}</strong></div>
+  <div><small>Avg basket</small><strong>${rows.length?money((st.rev||0)/rows.length):"–"}</strong></div><div><small>Rejected by silver</small><strong>${nrej}</strong></div></div>`;
+  if(!rows.length&&!nrej){b.innerHTML=h+`<p class="empty" ${d(2)}>No rows have reached this store yet. Press + to send a batch.</p>`;if(live)for(const c of b.children)c._t0=-1e9;return;}
+  if(rows.length){
+    const best=Object.entries(st.prod).sort((a,b)=>b[1]-a[1])[0];
+    h+=`<h4 ${d(2)}>Best seller</h4><p ${d(2)} style="margin:0">${best[0]} <span style="color:var(--dim)">· ${best[1]} units</span></p>
+    <h4 ${d(3)}>Revenue by category</h4><div ${d(3)} id="insp-cat"></div>
+    <h4 ${d(4)}>Latest rows</h4><div ${d(4)}><table><tbody>${rows.slice(-5).reverse().map(r=>`<tr style="animation:none"><td>${r.id}</td><td>${r.ts.slice(11,16)}</td><td>${r.product}</td><td>×${r.qty}</td><td>${money(r.total)}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  if(nrej){const lr=st.lastRej;
+    h+=`<h4 ${d(5)}>Why rows were rejected</h4><div class="rej" ${d(5)}>${Object.entries(rej).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${RULES[k]} <span style="color:var(--dim)">×${v}</span>`).join(" · ")}
+    <br><span style="color:var(--dim)">Last one:</span> <code>${lr.row.id||"null"}</code> ${Object.values(lr.row.flags)[0]||RULES[lr.rule]}</div>`;}
+  b.innerHTML=h; if(rows.length) bars($("insp-cat"),st.cat,money,4);
+  if(live) for(const c of b.children) c._t0=-1e9;
+}
+$("inspx").onclick=uninspect;
+addEventListener("keydown",e=>{if(e.key==="Escape")uninspect();});
 
 function frame(){
   const now=performance.now();
   // intro: decelerating spin + zoom in
   const intro=Math.min(1,(now-t0)/1800);
-  if(!dragging){
+  if(tween){const k=Math.min(1,(now-tween.t0)/tween.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    rot=[tween.a[0]+tween.d[0]*e,tween.a[1]+tween.d[1]*e,0]; zoom=tween.z0+(tween.z1-tween.z0)*e; if(k>=1)tween=null;}
+  else if(!dragging&&!insp){
     rot[0]+=vel[0]; rot[1]=Math.max(-70,Math.min(70,rot[1]+vel[1])); vel[0]*=.95; vel[1]*=.9;
     if(now>idleAt&&Math.abs(vel[0])<.05) rot[0]+=.06;
   }
   const baseZoom=.55+.45*ease(intro);
-  const R=Math.min(W,H)*.44*zoom*baseZoom*(1-.18*scrollP);
-  proj.translate([W/2,H/2]).scale(R).rotate(rot);
+  shift+=(shiftT-shift)*.07; focus+=((insp?1:0)-focus)*.08;
+  CX=W/2-shift*W*.16; CY=(H-130)/2;
+  const R=Math.min(W*.46,(H-210)/2)*zoom*baseZoom*(1-.18*scrollP);
+  proj.translate([CX,CY]).scale(R).rotate(rot);
   styleFade=Math.min(1,styleFade+.06);
   ctx.clearRect(0,0,W,H);
   cv.style.opacity=(1-.82*scrollP)*(.35+.65*styleFade);
@@ -313,8 +391,9 @@ function frame(){
   ctx.beginPath(); path(sphere); ctx.fillStyle=G.ocean; ctx.fill();
   if(G.grat){ctx.beginPath();path(grat);ctx.strokeStyle=G.grat;ctx.lineWidth=1;ctx.stroke();}
   if(G.dots){
-    ctx.fillStyle=G.land; const s=Math.max(1.6,R/190), c=centre();
+    ctx.globalAlpha=1-.5*focus; ctx.fillStyle=G.land; const s=Math.max(1.6,R/190), c=centre();
     for(const d of DOTS){ if(d3.geoDistance(d,c)>Math.PI/2-.02) continue; const p=proj(d); ctx.fillRect(p[0]-s/2,p[1]-s/2,s,s); }
+    ctx.globalAlpha=1;
   } else {
     ctx.beginPath(); path(land);
     if(G.land){ctx.fillStyle=G.land;ctx.fill();}
@@ -323,10 +402,11 @@ function frame(){
   ctx.beginPath(); path(sphere); ctx.strokeStyle=G.rim; ctx.lineWidth=styleName==="flat"?3:1.5; ctx.stroke();
 
   // stores + revenue spikes (a spike is the store lifted off the sphere along its normal)
-  const vis=[], up=d3.geoOrthographic().clipAngle(null).translate([W/2,H/2]).rotate(rot);
+  const vis=[], up=d3.geoOrthographic().clipAngle(null).translate([CX,CY]).rotate(rot);
   for(const st of STORES){
     if(!visible([st.lon,st.lat])) continue;
     const [x,y]=proj([st.lon,st.lat]); st._x=x; st._y=y; vis.push(st);
+    ctx.globalAlpha=insp&&st!==insp?1-.7*focus:1;
     const target=st.rev?Math.min(.32,.04+Math.sqrt(st.rev)*.009):0; st.h=(st.h||0)+(target-(st.h||0))*.08;
     if(st.h>.005){
       up.scale(R*(1+st.h)); const [tx,ty]=up([st.lon,st.lat]);
@@ -337,12 +417,14 @@ function frame(){
     if(pop){const k=(now-pop.t0)/450; if(k<1) r*=1+Math.sin(k*Math.PI)*.9;}
     ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=G.store;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=G.storeLine;ctx.stroke();
   }
+  ctx.globalAlpha=1;
+  if(insp&&visible([insp.lon,insp.lat])) drawReticle(insp,now);
   for(let i=pops.length-1;i>=0;i--) if(now-pops[i].t0>450) pops.splice(i,1);
 
   // flights: from the button, arcing onto the store; drops fall away
   for(let i=flights.length-1;i>=0;i--){
     const f=flights[i], k=(now-f.t0)/f.dur, drop=f.x.status==="dropped";
-    const tgt=visible([f.st.lon,f.st.lat])?proj([f.st.lon,f.st.lat]):[W/2,H/2-R*.2];
+    const tgt=visible([f.st.lon,f.st.lat])?proj([f.st.lon,f.st.lat]):[CX,CY-R*.2];
     if(!drop&&k>=1){flights.splice(i,1);land_(f);continue;}
     if(drop&&k>=1.9){flights.splice(i,1);continue;}
     let x,y,a=1;
@@ -358,25 +440,34 @@ function frame(){
   ctx.font="600 12px system-ui,sans-serif"; ctx.textBaseline="middle"; ctx.lineJoin="round";
   const boxes=[];
   for(const st of [...vis].sort((a,b)=>(b===hoverSt)-(a===hoverSt)||(b.hot||0)-(a.hot||0))){
-    if(!(st===hoverSt||now-(st.hot||-1e9)<2500)) continue;
+    if(!(st===hoverSt||st===insp||now-(st.hot||-1e9)<2500)) continue;
     const w=ctx.measureText(st.name).width+12, bx=[st._x+6,st._y-9,w,18];
     if(boxes.some(o=>bx[0]<o[0]+o[2]&&o[0]<bx[0]+bx[2]&&bx[1]<o[1]+o[3]&&o[1]<bx[1]+bx[3])) continue; boxes.push(bx);
     ctx.lineWidth=4;ctx.strokeStyle=G.halo;ctx.strokeText(st.name,st._x+9,st._y);ctx.fillStyle=G.label;ctx.fillText(st.name,st._x+9,st._y);
   }
-  tickCounters();
+  driveCard(now); tickCounters();
   requestAnimationFrame(frame);
 }
 
-cv.addEventListener("pointerdown",e=>{dragging=true;moved=0;last=[e.clientX,e.clientY];vel=[0,0];cv.setPointerCapture(e.pointerId);cv.classList.add("grab")});
+let downAt=null;
+cv.addEventListener("pointerdown",e=>{dragging=true;moved=0;downAt=[e.clientX,e.clientY];last=[e.clientX,e.clientY];vel=[0,0];cv.setPointerCapture(e.pointerId);cv.classList.add("grab")});
 cv.addEventListener("pointermove",e=>{
   if(dragging){const k=.3/zoom,dx=(e.clientX-last[0])*k,dy=(e.clientY-last[1])*k;last=[e.clientX,e.clientY];moved+=Math.abs(dx)+Math.abs(dy);
+    if(Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<5) return;
+    if(insp) uninspect(); tween=null;
     rot[0]+=dx;rot[1]=Math.max(-70,Math.min(70,rot[1]-dy));vel=[dx*.7,-dy*.7];return;}
   hoverSt=null;let best=14;
   for(const st of STORES){if(st._x==null||!visible([st.lon,st.lat]))continue;const d=Math.hypot(st._x-e.clientX,st._y-e.clientY);if(d<best){best=d;hoverSt=st;}}
-  if(hoverSt){tip.style.display="block";tip.style.left=e.clientX+14+"px";tip.style.top=e.clientY+12+"px";tip.innerHTML=`<b>${hoverSt.name}</b>, ${hoverSt.region}<br>${hoverSt.n||0} sales, ${money(hoverSt.rev||0)}`;}
+  cv.style.cursor=hoverSt?"pointer":"";
+  if(hoverSt&&!insp){tip.style.display="block";tip.style.left=e.clientX+14+"px";tip.style.top=e.clientY+12+"px";tip.innerHTML=`<b>${hoverSt.name}</b>, ${hoverSt.region}<br>${hoverSt.n||0} sales, ${money(hoverSt.rev||0)}`;}
   else tip.style.display="none";
 });
-cv.addEventListener("pointerup",()=>{dragging=false;idleAt=performance.now()+3000;cv.classList.remove("grab")});
+cv.addEventListener("pointerup",e=>{
+  if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<5){
+    let hit=null,best=16; for(const st of STORES){if(st._x==null||!visible([st.lon,st.lat]))continue;const d=Math.hypot(st._x-e.clientX,st._y-e.clientY);if(d<best){best=d;hit=st;}}
+    if(hit&&hit!==insp) inspect(hit); else if(!hit) uninspect();
+  }
+  dragging=false;idleAt=performance.now()+3000;cv.classList.remove("grab")});
 cv.addEventListener("pointerleave",()=>{hoverSt=null;tip.style.display="none"});
 cv.addEventListener("wheel",e=>{if(scrollP>.05||!e.ctrlKey)return;e.preventDefault();zoom=Math.max(.7,Math.min(2.6,zoom*(e.deltaY<0?1.08:.93)));idleAt=performance.now()+3000},{passive:false});
 
@@ -397,7 +488,7 @@ addEventListener("click",()=>{$("cfg").classList.remove("open");$("cfgbtn").clas
 function regenerate(){
   if($("go").disabled) return;
   Object.assign(S,{sent:0,kept:0,drop:0,rev:0,region:{},store:{},cat:{},rule:{}});
-  STORES.forEach(st=>{st.rev=0;st.n=0;st.hot=0});
+  STORES.forEach(st=>{st.rev=0;st.n=0;st.hot=0;st.rows=[];st.cat={};st.prod={};st.rej={};st.lastRej=null}); uninspect();
   seq=1; batch=0; $("log").innerHTML=""; flights.length=0; renderDash(); run();
 }
 $("regen").onclick=regenerate; $("regen2").onclick=e=>{e.stopPropagation();regenerate();$("cfg").classList.remove("open");$("cfgbtn").classList.remove("on")};

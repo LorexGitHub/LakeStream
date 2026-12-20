@@ -19,3 +19,9 @@ User feedback: "i like 2. but the pallet looks ai generated to me. maybe use whi
 Changed: kept only the dot style; monochrome palette (white on near-black, red only for drops); removed flat and blueprint; added a controls panel (rows per batch, defect rate, duplicate rate, defect types) and a regenerate button that resets stats and runs a fresh batch.
 Measured: headless Chromium run of generate, change rows to 120, regenerate, open controls; no console errors.
 Critic scores: not run. Motion: not measured.
+
+## Round 3 (07:53)
+User feedback: "i want to be able to click on a point. then it should show me its data ... a cool inspect/zoom animation for a single point would be nice." and the arrow is "a little too close to the globe or to big or the globe is too low."
+Changed: click a store to inspect: camera flies and zooms to it, globe shifts left, land and other stores dim, brackets close in, leader line runs to a card with sales, revenue, avg basket, rejected rows, best seller, category bars, latest rows, and the last rejected row with its reason. Card updates live while rows land. Esc, x, clicking empty globe or dragging closes it. Globe now sits higher ((H-130)/2, radius (H-210)/2); chevron 22px.
+Measured: headless run with a synthetic click on the top store: card visible with data, no console errors. Card entrance moved from CSS transitions to the frame loop (CSS transition stayed at opacity 0 under headless virtual time).
+Critic scores: not run. Motion: not measured.
