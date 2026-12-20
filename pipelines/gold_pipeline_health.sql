@@ -1,8 +1,9 @@
 -- Gold: pipeline health for the dashboard, one row per metric (decision: LorexGitHub/LakeStream#10).
 -- A plain view, created by the job after the pipeline update (not inside the pipeline), because a pipeline
 -- table that reads its own event log would only ever show the previous run.
--- Sources: the pulse_* tables, ingest_run_log and the pipeline event log. Unqualified names resolve in the
--- job's default catalog and schema.
+-- Sources: the pulse_* tables and the pipeline event log. Unqualified names resolve in the catalog and schema
+-- the job task selects (USE CATALOG / USE SCHEMA from the bundle variables).
+-- Databricks only lets the pipeline owner query a view over event_log(), so dashboards must run as the owner.
 CREATE OR REPLACE VIEW gold_pipeline_health
 COMMENT 'Pipeline health metrics: metric name, numeric value, note text and the time the value refers to'
 AS
@@ -39,11 +40,13 @@ expectations AS (
                 details:flow_progress.data_quality.expectations,
                 'array<struct<name:string, dataset:string, failed_records:bigint>>'
             )
-        ) as e
+        ) ex AS e
 ),
 
 -- The streaming silver table only sees new files each update, so its failures add up over updates.
 -- The users view is recomputed in full each update, so only its latest update counts.
+-- Streaming totals run from the start of the event log: a full refresh of the table counts its rows again.
+-- Warn-only expectations keep the row, so they are reported as warned_rows, not dropped_rows.
 dropped AS (
     SELECT
         dataset,
@@ -122,9 +125,11 @@ SELECT
 FROM rescued
 UNION ALL
 SELECT
-    concat('dropped_rows.', dataset, '.', expectation) AS metric,
+    concat(if(expectation IN ('known_country'), 'warned_rows.', 'dropped_rows.'), dataset, '.', expectation) AS metric,
     cast(failed_records AS DOUBLE) AS metric_value,
-    NULL AS note,
+    if(
+        dataset = 'pulse_transactions_validated', 'cumulative over the event log', 'latest update'
+    ) AS note,
     as_of
 FROM dropped
 UNION ALL

@@ -39,6 +39,9 @@ resources:
             - task_key: run_pipeline
           spark_python_task:
             python_file: ingest/create_health_view.py
+            parameters:
+              - ${var.catalog}
+              - ${var.schema}
           environment_key: default
       environments:
         - environment_key: default
