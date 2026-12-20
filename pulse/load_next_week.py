@@ -26,12 +26,12 @@ REFRESH = [
 ]
 
 
-def run_sql(warehouse, statement):
+def run_sql(warehouse, statement, **context):
     res = databricks(
         "api",
         "post",
         "/api/2.0/sql/statements",
-        body={"warehouse_id": warehouse, "statement": statement, "wait_timeout": "50s"},
+        body={"warehouse_id": warehouse, "statement": statement, "wait_timeout": "50s", **context},
     )
     while res["status"]["state"] in ("PENDING", "RUNNING"):
         res = databricks("api", "get", f"/api/2.0/sql/statements/{res['statement_id']}")

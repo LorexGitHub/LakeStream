@@ -30,7 +30,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - name: The pipeline SQL parses as Databricks SQL
-        run: sqlfluff parse pipelines/ > /dev/null
+        run: sqlfluff parse pipelines/ > /dev/null && sqlfluff parse integration/assertions/ > /dev/null
       - name: Strict rules against the shrinking baseline
         run: python ci/strict.py --base-ref origin/${{ github.base_ref || 'main' }}
 
