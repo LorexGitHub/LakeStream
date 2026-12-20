@@ -6,9 +6,7 @@
 <title>PROTOTYPE · Store Atlas showcase</title>
 <style>
   :root{--t:.45s}
-  body[data-style=flat]{--bg:#dfe8f1;--panel:#ffffff;--ink:#10213f;--dim:#5a6b85;--line:#c7d3e1;--accent:#e4572e;--ok:#1f9d6b;--bad:#e4572e;--bar:#2b59c3;--btn:#10213f;--btnink:#fff}
-  body[data-style=dots]{--bg:#0b0f14;--panel:#121820;--ink:#e8eef3;--dim:#7f8b97;--line:#222c37;--accent:#5fd3b0;--ok:#5fd3b0;--bad:#ff7a6b;--bar:#5fd3b0;--btn:#5fd3b0;--btnink:#06231b}
-  body[data-style=blueprint]{--bg:#0e3a66;--panel:#0f416f;--ink:#eaf3fc;--dim:#9dbbd9;--line:#2f5f8f;--accent:#ffcf5a;--ok:#9fe6b8;--bad:#ff9a8a;--bar:#ffcf5a;--btn:#ffcf5a;--btnink:#0e3a66}
+  body[data-style=dots]{--bg:#0a0a0a;--panel:#141414;--ink:#f2f2f2;--dim:#8a8a8a;--line:#272727;--accent:#ffffff;--ok:#f2f2f2;--bad:#ff5a4f;--bar:#f2f2f2;--btn:#ffffff;--btnink:#0a0a0a}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background var(--t),color var(--t)}
@@ -64,6 +62,22 @@
   .gen svg{width:28px;height:28px;transition:transform .6s}
   .gen.busy svg{transform:rotate(360deg)}
   .gen:disabled{cursor:wait}
+  .side{position:fixed;z-index:4;left:calc(50% + var(--dx));bottom:38px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .2s,border-color .2s}
+  .side:hover{border-color:var(--ink);transform:translateX(-50%) scale(1.06)}
+  .side svg{width:20px;height:20px;transition:transform .5s}
+  #regen:active svg{transform:rotate(-200deg)}
+  .side.on{background:var(--ink);color:var(--bg)}
+  .cfg{position:fixed;z-index:5;left:50%;bottom:110px;width:330px;transform:translate(-50%,14px);opacity:0;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+  .cfg.open{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .cfg label{display:block;font-size:13px;margin-bottom:12px}
+  .cfg output{float:right;color:var(--dim);font-variant-numeric:tabular-nums}
+  .cfg input[type=range]{width:100%;margin-top:6px;accent-color:var(--ink)}
+  .cfg p{margin:4px 0 8px;font-size:13px}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px;color:var(--dim);margin-bottom:14px}
+  .checks label{margin:0;font-size:12.5px;display:flex;gap:6px;align-items:center;cursor:pointer}
+  .checks input{accent-color:var(--ink)}
+  #regen2{width:100%;padding:10px;border:0;border-radius:8px;background:var(--btn);color:var(--btnink);font:inherit;font-weight:600;cursor:pointer}
+  #regen2:disabled,.side:disabled{opacity:.5;cursor:wait}
   .styles{position:fixed;z-index:4;right:22px;bottom:38px;display:flex;gap:8px}
   .styles button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .2s}
   .styles button.on{border-color:var(--ink);transform:scale(1.15)}
@@ -73,7 +87,7 @@
   .proto{position:fixed;z-index:4;left:16px;bottom:16px;font-size:11px;color:var(--dim);opacity:.7}
 </style>
 </head>
-<body data-style="flat">
+<body data-style="dots">
 <canvas id="globe"></canvas>
 <div class="tip" id="tip"></div>
 
@@ -112,6 +126,16 @@
 <svg class="chev" id="chev" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
 <button class="gen" id="go" title="Generate dirty data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="styles" id="styles"></div>
+<button class="side" id="cfgbtn" style="--dx:-84px" title="Adjust the generated data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+<button class="side" id="regen" style="--dx:84px" title="Regenerate the dataset from scratch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+<div class="cfg" id="cfg">
+  <label>Rows per batch <output id="o-rows"></output><input type="range" id="c-rows" min="10" max="200" step="10" value="50"></label>
+  <label>Rows with a defect <output id="o-defect"></output><input type="range" id="c-defect" min="0" max="80" step="5" value="35"></label>
+  <label>Duplicate rows <output id="o-dup"></output><input type="range" id="c-dup" min="0" max="20" value="5"></label>
+  <p>Defect types</p>
+  <div class="checks" id="c-types"></div>
+  <button id="regen2">Regenerate dataset</button>
+</div>
 <div class="proto">prototype · mocked send</div>
 
 <script>// https://d3js.org/d3-array/ v3.2.5 Copyright 2010-2026 Mike Bostock
@@ -131,14 +155,11 @@ const STORES = [{"name": "London", "lon": -0.13, "lat": 51.51, "region": "Europe
 <script>
 // ---------- styles ----------
 const STYLES={
-  flat:     {sw:"#2b59c3",ocean:"#2b59c3",land:"#f2c14e",landLine:null,grat:null,rim:"#10213f",store:"#e4572e",storeLine:"#10213f",spike:"#e4572e",fly:"#10213f",bad:"#e4572e",label:"#10213f",halo:"#dfe8f1"},
-  dots:     {sw:"#5fd3b0",ocean:"#111821",land:"#5fd3b0",dots:true,grat:null,rim:"#1d2833",store:"#ffffff",storeLine:"#0b0f14",spike:"#ffffff",fly:"#5fd3b0",bad:"#ff7a6b",label:"#e8eef3",halo:"#0b0f14"},
-  blueprint:{sw:"#ffcf5a",ocean:"#0e3a66",land:null,landLine:"#eaf3fc",grat:"rgba(234,243,252,.16)",rim:"#eaf3fc",store:"#ffcf5a",storeLine:"#0e3a66",spike:"#ffcf5a",fly:"#ffcf5a",bad:"#ff9a8a",label:"#eaf3fc",halo:"#0e3a66"},
+  dots:{ocean:"#121212",land:"rgba(255,255,255,.58)",dots:true,grat:null,rim:"#2a2a2a",store:"#ffffff",storeLine:"#0a0a0a",spike:"#ffffff",fly:"#ffffff",bad:"#ff5a4f",label:"#f2f2f2",halo:"#0a0a0a"},
 };
-let styleName=new URLSearchParams(location.search).get("style"); if(!STYLES[styleName]) styleName="flat";
+let styleName=new URLSearchParams(location.search).get("style"); if(!STYLES[styleName]) styleName="dots";
 let G=STYLES[styleName], styleFade=1;
 const stylesEl=document.getElementById("styles");
-for(const k in STYLES){const b=document.createElement("button");b.style.background=STYLES[k].sw;b.title=k;b.dataset.k=k;b.onclick=()=>setStyle(k);stylesEl.appendChild(b);}
 function setStyle(k){
   styleName=k; document.body.dataset.style=k; styleFade=0; G=STYLES[k];
   stylesEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
@@ -161,14 +182,22 @@ function cleanRow(){
     product,category,qty,unit,total:+(qty*unit).toFixed(2),store:st.name,home:st,flags:{}};
 }
 const DEFECTS=[
-  r=>{r.id="";r.flags.id="valid_id: transaction_id is null"},
-  r=>{r.ts=pick(["2025-13-45 99:00:00","yesterday","31/12/2025"]);r.flags.ts="valid_time: unparseable timestamp"},
-  r=>{r.qty=pick([0,-1,-2]);r.flags.qty="positive_qty: quantity must be > 0"},
-  r=>{r.total=+(r.total*rnd(.5,1.7)).toFixed(2);r.flags.total="amount_math: total is not qty × unit_price"},
-  r=>{r.store=r.store.slice(0,-1)+"x";r.flags.store="known_store: no such store"},
-  r=>{r.store=" "+r.store.toUpperCase()+" ";r.flags.store="messy casing, silver normalises it"},
+  ["null id",r=>{r.id="";r.flags.id="valid_id: transaction_id is null"}],
+  ["bad date",
+  r=>{r.ts=pick(["2025-13-45 99:00:00","yesterday","31/12/2025"]);r.flags.ts="valid_time: unparseable timestamp"}],
+  ["bad quantity",
+  r=>{r.qty=pick([0,-1,-2]);r.flags.qty="positive_qty: quantity must be > 0"}],
+  ["wrong total",
+  r=>{r.total=+(r.total*rnd(.5,1.7)).toFixed(2);r.flags.total="amount_math: total is not qty × unit_price"}],
+  ["unknown store",
+  r=>{r.store=r.store.slice(0,-1)+"x";r.flags.store="known_store: no such store"}],
+  ["messy casing",
+  r=>{r.store=" "+r.store.toUpperCase()+" ";r.flags.store="messy casing, silver normalises it"}],
 ];
-function generate(n){const out=[];for(let i=0;i<n;i++){const r=cleanRow();if(Math.random()<.35)pick(DEFECTS)(r);out.push(r);if(Math.random()<.05&&r.id)out.push({...r,flags:{id:"duplicate transaction_id"}});}return out;}
+const CFG={rows:50,defect:35,dup:5,types:new Set(DEFECTS.map(d=>d[0]))};
+function generate(){const out=[],pool=DEFECTS.filter(d=>CFG.types.has(d[0]));
+  for(let i=0;i<CFG.rows;i++){const r=cleanRow();if(pool.length&&Math.random()*100<CFG.defect)pick(pool)[1](r);out.push(r);if(Math.random()*100<CFG.dup&&r.id)out.push({...r,flags:{id:"duplicate transaction_id"}});}
+  return out;}
 const TS_RE=/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) ([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/;
 function silver(rows){
   const seen=new Set();
@@ -217,8 +246,8 @@ function node(s,state,txt){const n=document.querySelector(`.node[data-s=${s}]`);
 
 let batch=0, revealed=false;
 async function run(){
-  const btn=$("go"); btn.disabled=true; btn.classList.add("busy"); batch++;
-  const rows=generate(50), n=rows.length;
+  const btn=$("go"); btn.disabled=true; $("regen").disabled=$("regen2").disabled=true; btn.classList.add("busy"); batch++;
+  const rows=generate(), n=rows.length;
   document.querySelectorAll(".node").forEach(x=>{x.className="node";x.querySelector("span").textContent=""});
   renderTable(rows); S.sent+=n; $("dashmeta").textContent=`after batch ${batch}`;
   node("volume","active","uploading");
@@ -235,7 +264,7 @@ async function run(){
   node("silver","done",`${n-dropped.length} kept, ${dropped.length} dropped`);
   node("gold","active","aggregating"); log(`<b>REFRESH</b> gold_pulse_events, gold_pulse_sales_fact`);
   await sleep(FLY-1900+900); node("gold","done","map fed");
-  btn.disabled=false; btn.classList.remove("busy");
+  btn.disabled=false; btn.classList.remove("busy"); $("regen").disabled=$("regen2").disabled=false;
   if(!revealed && scrollY<innerHeight*.3){revealed=true; setTimeout(()=>scrollTo({top:innerHeight*.92}),500);}
 }
 $("go").onclick=run;
@@ -363,6 +392,22 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll(".card").forEach((c,i)=>{c.style.transitionDelay=(i*.08)+"s";io.observe(c)});
 
 if(location.search.includes('shot=dash'))setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,innerHeight*.92);dispatchEvent(new Event('scroll'))},6200);
+// data controls
+const typesEl=$("c-types");
+DEFECTS.forEach(([name])=>{const l=document.createElement("label");l.innerHTML=`<input type="checkbox" checked> ${name}`;
+  l.firstChild.onchange=e=>{e.target.checked?CFG.types.add(name):CFG.types.delete(name)};typesEl.appendChild(l);});
+[["rows",v=>v],["defect",v=>v+"%"],["dup",v=>v+"%"]].forEach(([k,f])=>{const i=$("c-"+k),o=$("o-"+k);
+  const set=()=>{CFG[k]=+i.value;o.textContent=f(i.value)};i.oninput=set;set();});
+$("cfgbtn").onclick=e=>{e.stopPropagation();$("cfg").classList.toggle("open");$("cfgbtn").classList.toggle("on")};
+$("cfg").onclick=e=>e.stopPropagation();
+addEventListener("click",()=>{$("cfg").classList.remove("open");$("cfgbtn").classList.remove("on")});
+function regenerate(){
+  if($("go").disabled) return;
+  Object.assign(S,{sent:0,kept:0,drop:0,rev:0,region:{},store:{},cat:{},rule:{}});
+  STORES.forEach(st=>{st.rev=0;st.n=0;st.hot=0});
+  seq=1; batch=0; $("log").innerHTML=""; flights.length=0; renderDash(); run();
+}
+$("regen").onclick=regenerate; $("regen2").onclick=e=>{e.stopPropagation();regenerate();$("cfg").classList.remove("open");$("cfgbtn").classList.remove("on")};
 fit(); renderDash(); requestAnimationFrame(frame);
 </script>
 </body>
