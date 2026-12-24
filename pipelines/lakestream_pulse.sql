@@ -2,6 +2,7 @@
 -- Deployed as a declarative pipeline by the Databricks Asset Bundle (databricks.yml).
 -- Source: synthetic data from synthetic/generate.py, uploaded to the volume below.
 -- Upload users_dirty.csv to pulse/users/ as well.
+-- ${source_root} is the pipeline setting source_root (databricks.yml): the pulse folder, or the test fixtures.
 -- Tables land in the pipeline's catalog and schema (see databricks.yml); names here stay unqualified.
 
 -- Bronze: Auto Loader picks up each new weekly CSV once. Every column stays a STRING on purpose,
@@ -13,7 +14,7 @@ AS SELECT *,
   _metadata.file_modification_time AS file_modified_at,
   current_timestamp() AS ingested_at
 FROM STREAM read_files(
-  '/Volumes/workspace/default/lakestream/pulse/transactions/',
+  '${source_root}/transactions/',
   format => 'csv', header => true, rescuedDataColumn => '_rescued_data', schema => '
     transaction_id STRING, transaction_date STRING, customer_id STRING, product_id STRING,
     product_name STRING, category STRING, quantity STRING, unit_price STRING,
@@ -28,7 +29,7 @@ AS SELECT *,
   _metadata.file_modification_time AS file_modified_at,
   current_timestamp() AS ingested_at
 FROM STREAM read_files(
-  '/Volumes/workspace/default/lakestream/pulse/users/',
+  '${source_root}/users/',
   format => 'csv', header => true, rescuedDataColumn => '_rescued_data', schema => '
     user_id STRING, first_name STRING, last_name STRING, email STRING,
     signup_date STRING, country STRING, referral_source STRING'
@@ -38,7 +39,7 @@ FROM STREAM read_files(
 CREATE OR REFRESH MATERIALIZED VIEW pulse_dim_stores
 COMMENT 'One row per store with coordinates and region'
 AS SELECT store_location, CAST(longitude AS DOUBLE) AS longitude, CAST(latitude AS DOUBLE) AS latitude, region
-FROM read_files('/Volumes/workspace/default/lakestream/pulse/stores.csv', format => 'csv', header => true);
+FROM read_files('${source_root}/stores.csv', format => 'csv', header => true);
 
 -- Silver step 1: typed and checked, one row per bronze row that passes. Rows that break a rule
 -- are dropped and counted in the event log. Stores are checked against the store dimension.

@@ -1,0 +1,10 @@
+transaction_id,transaction_date,customer_id,product_id,product_name,category,quantity,unit_price,total_amount,store_location,payment_method
+T001,2025-01-06 09:00:00,USR_1,P1,Notebook,Office Supplies,2,10.00,20.00,London,Card
+T002,2025-01-06 09:30:00,USR_1,P2,Pen,Office Supplies,1,5.00,5.00,London,Cash
+T003,2025-01-06 10:00:00,USR_2,P2,Pen,Office Supplies,3,4.00,12.00,Paris,Card
+T004,2025-01-06 11:00:00,USR_3,P3,Backpack,Accessories,1,50.00,50.00,Tokyo,Card
+T005,2025-01-06 12:00:00,USR_2,P1,Notebook,Office Supplies,1,10.00,10.00,Paris,Card
+T006,2025-01-06 13:00:00,USR_1,P1,Notebook,Office Supplies,0,10.00,0.00,London,Card
+T007,2025-01-06 14:00:00,USR_1,P1,Notebook,Office Supplies,2,10.00,25.00,London,Card
+T008,2025-01-06 15:00:00,USR_2,P1,Notebook,Office Supplies,1,10.00,10.00,Atlantis,Card
+T009,not-a-date,USR_2,P1,Notebook,Office Supplies,1,10.00,10.00,Paris,Card

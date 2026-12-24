@@ -1,0 +1,5 @@
+user_id,first_name,last_name,email,signup_date,country,referral_source
+USR_1,ann,lee,Ann.Lee@example.com,1/5/23,UK,organic
+USR_1,ann,lee,Ann.Lee@example.com,3/9/23,UK,organic
+USR_2,bo,kim,bo.kim@example.com,8.12.22,AU,google_ads
+USR_3,cy,ng,cy.ng@example.com,2/2/24,FR,organic

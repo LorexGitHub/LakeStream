@@ -1,0 +1,4 @@
+transaction_id,transaction_date,customer_id,product_id,product_name,category,quantity,unit_price,total_amount,store_location,payment_method
+T002,2025-01-06 09:30:00,USR_1,P2,Pen,Office Supplies,2,5.00,10.00,London,Cash
+T010,2025-01-13 09:00:00,USR_9,P1,  notebook ,Office Supplies,2,10.00,20.00,Tokyo,Cash
+T011,2025-01-13 10:00:00,USR_1,P2,Pen,Office Supplies,1,4.00,4.00,Paris,Card
