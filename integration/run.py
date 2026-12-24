@@ -9,10 +9,12 @@ per violation; any row fails the run (decision: LorexGitHub/LakeStream#12).
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "pulse"))
+
 from build import databricks, default_warehouse
 from load_next_week import run_sql
 
-HERE = pathlib.Path(__file__).parent
+HERE = pathlib.Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures" / "pulse"
 ASSERTIONS = HERE / "assertions"
 HEALTH_VIEW = HERE.parent / "pipelines" / "gold_pipeline_health.sql"

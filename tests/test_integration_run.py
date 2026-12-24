@@ -1,4 +1,6 @@
 import pathlib
+import subprocess
+import sys
 
 import pytest
 import run as integration
@@ -9,6 +11,12 @@ def calls(monkeypatch):
     log = []
     monkeypatch.setattr(integration, "databricks", lambda *args, **_: log.append(args))
     return log
+
+
+def test_script_imports_without_pytest_path_setup(tmp_path):
+    script = pathlib.Path(integration.__file__)
+    code = f"import runpy; runpy.run_path({str(script)!r}, run_name='imported')"
+    subprocess.run([sys.executable, "-c", code], check=True, cwd=tmp_path)
 
 
 def test_fixtures_upload_in_name_order_with_folders_made_first(calls):
