@@ -4,9 +4,10 @@ Databricks data engineering project: S3 sample data, a bronze/silver/gold SQL pi
 
 ## Project map
 
-- `pipelines/lakestream_pulse.sql`: Auto Loader bronze, silver with data quality expectations, `gold_pulse_events` map feed.
-- `synthetic/`: seeded synthetic data (`generate.py`, `stores.csv`, weekly CSVs). Kept apart from the original video datasets in `transactions/` and `users_dirty.csv`.
+- `pipelines/lakestream_pulse.sql`: Auto Loader bronze, silver with data quality expectations, `gold_pulse_events` map feed, `gold_pulse_rejects` (rows silver left out, with the reason).
+- `synthetic/`: seeded synthetic data (`generate.py`, `stores.csv`, weekly CSVs, and a `_dirty.csv` per week with rows for silver to reject). Kept apart from the original video datasets in `transactions/` and `users_dirty.csv`.
 - `pulse/`: `build.py` reads `gold_pulse_events` and writes `pulse/index.html`; `load_next_week.py`; `template.html`.
+- `showcase/`: `export.py` reads the tables and writes `site/data/*.json`; `site/` is the public globe page, deployed to GitHub Pages by `pages.yml`. The page computes no totals.
 - `assets/`: brand files (`build_brand.py` regenerates them).
 
 Commands:
@@ -14,7 +15,8 @@ Commands:
 1. `python synthetic/generate.py`: writes weekly CSVs and `stores.csv` to `synthetic/`.
 2. Upload to `/Volumes/workspace/default/lakestream/pulse/`, then `databricks bundle deploy -t dev` and `databricks bundle run lakestream_pulse -t dev`.
 3. `python pulse/build.py`: needs the Databricks CLI login; open `pulse/index.html`.
-4. `pip install --group dev`, then the offline CI gates: `ruff check .`, `ruff format --check .`, `python ci/strict.py`, `coverage run -m pytest`. After fixing strict violations, `python ci/strict.py --update` lowers the baseline; it may never grow.
+4. `python showcase/export.py`: same login; then `python -m http.server -d showcase/site` and open `http://localhost:8000`. Commit the JSON.
+5. `pip install --group dev`, then the offline CI gates: `ruff check .`, `ruff format --check .`, `python ci/strict.py`, `coverage run -m pytest`. After fixing strict violations, `python ci/strict.py --update` lowers the baseline; it may never grow.
 
 The project was once called LakeStream. The S3 bucket, the volume path and some file names keep that name; don't rename them.
 
