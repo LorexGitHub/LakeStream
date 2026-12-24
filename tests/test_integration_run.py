@@ -54,3 +54,19 @@ def test_every_assertion_and_fixture_exists():
     names = {p.name for p in integration.ASSERTIONS.glob("*.sql")}
     assert len(names) == 5
     assert pathlib.Path(integration.FIXTURES / "stores.csv").exists()
+
+
+@pytest.mark.parametrize(("broken", "exit_code"), [({}, 0), ({"01_row_counts.sql": [["silver", "6", "7"]]}, 1)])
+def test_main_exits_nonzero_only_when_an_assertion_breaks(monkeypatch, capsys, broken, exit_code):
+    steps = []
+    monkeypatch.setattr(integration, "deploy_and_run_pipeline", lambda: steps.append("pipeline"))
+    monkeypatch.setattr(integration, "default_warehouse", lambda: "w")
+    monkeypatch.setattr(integration, "create_health_view", lambda w: steps.append("view"))
+    monkeypatch.setattr(integration, "failures", lambda w, files: steps.append("assertions") or broken)
+    with pytest.raises(SystemExit) as stop:
+        integration.main()
+    assert stop.value.code == exit_code
+    assert steps == ["pipeline", "view", "assertions"]
+    out = capsys.readouterr().out
+    assert f"{5 - len(broken)} of 5 assertions passed" in out
+    assert all(f"FAILED {name}" in out for name in broken)
