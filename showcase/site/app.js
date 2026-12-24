@@ -89,6 +89,39 @@ function setBusy(b) {
   $("go").disabled = b || end; $("go").classList.toggle("busy", b); $("go").classList.toggle("end", !b && end);
   $("restart").disabled = b; $("restart").hidden = !week;
 }
+function begin(batch) {
+  const rows = batch.rows.map(asRow);
+  prev = next; next = batch; landed = 0; launched = rows.length; dirty = true;
+  for (const st of STORES) { st.before = st.now; st.due = st.got = 0; }
+  for (const r of rows) if (r.known) byName[r.store].due++;
+  const done = new Promise(r => { allLanded = r; });
+  launch(rows);
+  return {done, rejectsFirst: [...rows.filter(r => r.reason), ...rows.filter(r => !r.reason)]};
+}
+async function showStages(batch, rejectsFirst, done) {
+  const plus = layer => "+" + count(added(batch, layer));
+  renderTable(rejectsFirst, false);
+  $("tablemeta").textContent = `${count(rejectsFirst.length)} rows, rejected ones first`;
+  $("pipemeta").textContent = `week of ${batch.week}`; $("dashmeta").textContent = `week ${week} of ${FILES.length}`;
+  node("silver", "", ""); node("gold", "", "");
+  node("volume", "done", `week ${week}`); node("bronze", "active", "Auto Loader");
+  log(`<b>week of ${batch.week}</b>`);
+  await sleep(700);
+  node("bronze", "done", plus("bronze")); node("silver", "active", "expectations");
+  log(`pulse_transactions_bronze ${plus("bronze")}`);
+  await sleep(900);
+  renderTable(rejectsFirst, true);
+  node("silver", "done", `${plus("silver")}, ${count(added(batch, "rejects"))} rejected`); node("gold", "active", "aggregating");
+  log(`pulse_transactions_silver ${plus("silver")}, gold_pulse_rejects ${plus("rejects")}`);
+  await done;
+  node("gold", "done", plus("events"));
+  log(`gold_pulse_events ${plus("events")}, gold_pulse_sales_fact ${plus("fact_rows")}`);
+}
+function revealOnce() {
+  if (revealed || insp || scrollY >= innerHeight * .3) return;
+  revealed = true;
+  setTimeout(() => { if (!insp) scrollTo({top: innerHeight * .92}); }, 500);
+}
 async function run() {
   if (busy || week >= FILES.length) return;
   setBusy(true);
@@ -96,34 +129,9 @@ async function run() {
   try { batch = await getJson("data/" + FILES[week]); }
   catch (e) { setBusy(false); $("tablemeta").textContent = `could not load the week (${e.message})`; return; }
   week++; setBusy(true);
-  const rows = batch.rows.map(asRow), rejectsFirst = [...rows.filter(r => r.reason), ...rows.filter(r => !r.reason)];
-  prev = next; next = batch; landed = 0; launched = rows.length; dirty = true;
-  for (const st of STORES) { st.before = st.now; st.due = st.got = 0; }
-  for (const r of rows) if (r.known) byName[r.store].due++;
-  const done = new Promise(r => { allLanded = r; });
-  launch(rows);
-
-  renderTable(rejectsFirst, false);
-  $("tablemeta").textContent = `${count(rows.length)} rows, rejected ones first`;
-  $("pipemeta").textContent = `week of ${batch.week}`; $("dashmeta").textContent = `week ${week} of ${FILES.length}`;
-  node("silver", "", ""); node("gold", "", "");
-  node("volume", "done", `week ${week}`); node("bronze", "active", "Auto Loader");
-  log(`<b>week of ${batch.week}</b>`);
-  await sleep(700);
-  node("bronze", "done", `+${count(added(batch, "bronze"))}`); node("silver", "active", "expectations");
-  log(`pulse_transactions_bronze +${count(added(batch, "bronze"))}`);
-  await sleep(900);
-  renderTable(rejectsFirst, true);
-  node("silver", "done", `+${count(added(batch, "silver"))}, ${count(added(batch, "rejects"))} rejected`); node("gold", "active", "aggregating");
-  log(`pulse_transactions_silver +${count(added(batch, "silver"))}, gold_pulse_rejects +${count(added(batch, "rejects"))}`);
-  await done;
-  node("gold", "done", `+${count(added(batch, "events"))}`);
-  log(`gold_pulse_events +${count(added(batch, "events"))}, gold_pulse_sales_fact +${count(added(batch, "fact_rows"))}`);
-  setBusy(false); showChevron();
-  if (!revealed && !insp && scrollY < innerHeight * .3) {
-    revealed = true;
-    setTimeout(() => { if (!insp) scrollTo({top: innerHeight * .92}); }, 500);
-  }
+  const {done, rejectsFirst} = begin(batch);
+  await showStages(batch, rejectsFirst, done);
+  setBusy(false); showChevron(); revealOnce();
 }
 function restart() {
   if (busy) return;
@@ -235,35 +243,42 @@ function uninspect() {
   if (!insp) return;
   insp = null; shiftT = 0; camTo([rot[0], -20], 1, 850); idleAt = performance.now() + 2500; showChevron();
 }
+function salesHtml(s, latest) {
+  const bar = ([k, v]) => `<div class="bar"><span>${esc(k)}</span><i><u style="width:${(v / s.categories[0][1] * 100).toFixed(1)}%"></u></i><span>${money(v)}</span></div>`;
+  const sale = r => `<tr><td>${esc(r.id)}</td><td>${esc(r.ts.slice(5, 10))}</td><td>${esc(r.product)}</td><td>×${esc(r.qty)}</td><td>€${esc(r.amount)}</td></tr>`;
+  return `<h4>Best seller</h4><p>${esc(s.best[0])} <span class="dim">· ${count(s.best[1])} units</span></p>
+    <h4>Revenue by category</h4><div>${s.categories.slice(0, 4).map(bar).join("")}</div>
+    <h4>Latest rows</h4><table><tbody>${latest.slice(-5).reverse().map(sale).join("")}</tbody></table>`;
+}
+function rejectsHtml(reasons, row) {
+  return `<h4>Why rows were rejected</h4><p class="rej">${reasons.map(([k, n]) => `${esc(k)} <span class="dim">×${n}</span>`).join(" · ")}
+    <br><span class="dim">Last one:</span> <code>${orNull(row.id)}</code> ${esc(REASONS[row.reason][0])}</p>`;
+}
 function renderInspect(st) {
-  const s = st.now || {}, stat = (label, value) => `<div><small>${label}</small><strong>${value}</strong></div>`;
+  const s = {orders: 0, revenue: 0, rejected: 0, ...st.now}, stat = (label, value) => `<div><small>${label}</small><strong>${value}</strong></div>`;
   const deg = (v, pos, neg) => `${Math.abs(v).toFixed(2)}° ${v < 0 ? neg : pos}`;
   let h = `<h3>${esc(st.name)}</h3><p class="where">${esc(st.region)} · ${deg(st.lat, "N", "S")}, ${deg(st.lon, "E", "W")}</p>
-    <div class="stats">${stat("Sales", count(s.orders || 0))}${stat("Revenue", money(s.revenue || 0))}
-    ${stat("Avg basket", s.orders ? "€" + s.basket.toFixed(2) : "–")}${stat("Rejected rows", count(s.rejected || 0))}</div>`;
+    <div class="stats">${stat("Sales", count(s.orders))}${stat("Revenue", money(s.revenue))}
+    ${stat("Avg basket", s.orders ? "€" + s.basket.toFixed(2) : "–")}${stat("Rejected rows", count(s.rejected))}</div>`;
   if (!st.now) h += `<p class="dim">No rows have reached this store yet. Press + to replay a week.</p>`;
-  if (s.orders) {
-    const bar = ([k, v]) => `<div class="bar"><span>${esc(k)}</span><i><u style="width:${(v / s.categories[0][1] * 100).toFixed(1)}%"></u></i><span>${money(v)}</span></div>`;
-    const sale = r => `<tr><td>${esc(r.id)}</td><td>${esc(r.ts.slice(5, 10))}</td><td>${esc(r.product)}</td><td>×${esc(r.qty)}</td><td>€${esc(r.amount)}</td></tr>`;
-    h += `<h4>Best seller</h4><p>${esc(s.best[0])} <span class="dim">· ${count(s.best[1])} units</span></p>
-      <h4>Revenue by category</h4><div>${s.categories.slice(0, 4).map(bar).join("")}</div>
-      <h4>Latest rows</h4><table><tbody>${st.latest.slice(-5).reverse().map(sale).join("")}</tbody></table>`;
-  }
-  if (s.reasons) h += `<h4>Why rows were rejected</h4><p class="rej">${s.reasons.map(([k, n]) => `${esc(k)} <span class="dim">×${n}</span>`).join(" · ")}
-    <br><span class="dim">Last one:</span> <code>${orNull(st.lastReject.id)}</code> ${esc(REASONS[st.lastReject.reason][0])}</p>`;
+  if (s.orders) h += salesHtml(s, st.latest);
+  if (s.reasons) h += rejectsHtml(s.reasons, st.lastReject);
   $("insp-body").innerHTML = h;
 }
 
 // ---------- frame loop ----------
+function stepTween(now) {
+  const k = Math.min(1, (now - tween.t0) / tween.dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  rot = [tween.a[0] + tween.d[0] * e, tween.a[1] + tween.d[1] * e, 0]; zoom = tween.z0 + (tween.z1 - tween.z0) * e;
+  if (k >= 1) tween = null;
+}
+function spin(now) {
+  rot[0] += vel[0]; rot[1] = Math.max(-70, Math.min(70, rot[1] + vel[1])); vel[0] *= .95; vel[1] *= .9;
+  if (!STILL && now > idleAt && Math.abs(vel[0]) < .05) rot[0] += .06;
+}
 function moveCamera(now) {
-  if (tween) {
-    const k = Math.min(1, (now - tween.t0) / tween.dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-    rot = [tween.a[0] + tween.d[0] * e, tween.a[1] + tween.d[1] * e, 0]; zoom = tween.z0 + (tween.z1 - tween.z0) * e;
-    if (k >= 1) tween = null;
-  } else if (!dragging && !insp) {
-    rot[0] += vel[0]; rot[1] = Math.max(-70, Math.min(70, rot[1] + vel[1])); vel[0] *= .95; vel[1] *= .9;
-    if (!STILL && now > idleAt && Math.abs(vel[0]) < .05) rot[0] += .06;
-  }
+  if (tween) stepTween(now);
+  else if (!dragging && !insp) spin(now);
   shift += (shiftT - shift) * .07; focus += ((insp ? 1 : 0) - focus) * .08;
   CX = W / 2 - shift * W * .16; CY = (H - 130) / 2;
   const intro = STILL ? 1 : ease(clamp01((now - t0) / 1800));
@@ -301,32 +316,41 @@ function drawStores(R, now) {
   ctx.globalAlpha = 1;
   return shown;
 }
+// the arc from the button to the store, at k in 0..1
+function arcPoint(f, k, R) {
+  const to = f.st?.seen ? [f.st._x, f.st._y] : [CX, CY - R * .2];
+  const e = ease(k), mx = (f.from[0] + to[0]) / 2, my = Math.min(f.from[1], to[1]) - H * .25;
+  return [(1 - e) * (1 - e) * f.from[0] + 2 * (1 - e) * e * mx + e * e * to[0], (1 - e) * (1 - e) * f.from[1] + 2 * (1 - e) * e * my + e * e * to[1]];
+}
+function dot([x, y], r, colour, alpha) { ctx.globalAlpha = alpha; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = colour; ctx.fill(); }
+const DROP_AT = .62;
+function drawReject(f, k, R) {
+  if (k <= DROP_AT || !f.at) { f.at = arcPoint(f, Math.min(k, DROP_AT), R); dot(f.at, 3.4, BAD, 1); return; }
+  const t = k - DROP_AT;
+  dot([f.at[0] + t * 60, f.at[1] + t * t * H * 1.1], 3.4, BAD, Math.max(0, 1 - t * 1.1));
+}
+// draws one row in flight and says whether it is still in the air
+function stepFlight(f, now, R) {
+  const k = (now - f.t0) / f.dur, [lands, ends] = f.row.reason ? [.55, 1.9] : [1, 1];
+  if (k < 0) return true;
+  if (!f.counted && k >= lands) { f.counted = true; land(f); }
+  if (k >= ends) return false;
+  if (f.row.reason) drawReject(f, k, R); else dot(arcPoint(f, k, R), 2.6, "#fff", 1);
+  return true;
+}
 // kept rows arc onto the store; rejected rows are red and fall away before they reach it
 function drawFlights(R, now) {
-  for (let i = flights.length - 1; i >= 0; i--) {
-    const f = flights[i], k = (now - f.t0) / f.dur, drop = f.row.reason;
-    if (k < 0) continue;
-    if (!f.counted && k >= (drop ? .55 : 1)) { f.counted = true; land(f); }
-    if (k >= (drop ? 1.9 : 1)) { flights.splice(i, 1); continue; }
-    let x, y, a = 1;
-    if (!drop || k <= .62 || f.lx === undefined) {
-      const to = f.st?.seen ? [f.st._x, f.st._y] : [CX, CY - R * .2];
-      const e = ease(drop ? Math.min(k, .62) : k), mx = (f.from[0] + to[0]) / 2, my = Math.min(f.from[1], to[1]) - H * .25;
-      x = (1 - e) * (1 - e) * f.from[0] + 2 * (1 - e) * e * mx + e * e * to[0];
-      y = (1 - e) * (1 - e) * f.from[1] + 2 * (1 - e) * e * my + e * e * to[1];
-      f.lx = x; f.ly = y;
-    } else { const t = k - .62; x = f.lx + t * 60; y = f.ly + t * t * H * 1.1; a = Math.max(0, 1 - t * 1.1); }
-    ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, y, drop ? 3.4 : 2.6, 0, 7); ctx.fillStyle = drop ? BAD : "#fff"; ctx.fill();
-  }
+  for (let i = flights.length - 1; i >= 0; i--) if (!stepFlight(flights[i], now, R)) flights.splice(i, 1);
   ctx.globalAlpha = 1;
 }
+const overlaps = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+function labelRank(st) { return st === insp ? 2 : st === hoverSt ? 1 : 0; }
 function drawLabels(shown, now) {
   ctx.font = "600 12px system-ui,sans-serif"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-  const boxes = [], first = st => st === insp ? 2 : st === hoverSt ? 1 : 0, revenue = st => st.now?.revenue || 0;
-  for (const st of shown.sort((a, b) => first(b) - first(a) || revenue(b) - revenue(a))) {
-    if (!first(st) && now - st.hot > 2500) continue;
-    const w = ctx.measureText(st.name).width + 12, box = [st._x + 6, st._y - 9, w, 18];
-    if (boxes.some(o => box[0] < o[0] + o[2] && o[0] < box[0] + box[2] && box[1] < o[1] + o[3] && o[1] < box[1] + box[3])) continue;
+  const boxes = [], revenue = st => st.now?.revenue || 0;
+  for (const st of shown.sort((a, b) => labelRank(b) - labelRank(a) || revenue(b) - revenue(a))) {
+    const box = [st._x + 6, st._y - 9, ctx.measureText(st.name).width + 12, 18];
+    if ((!labelRank(st) && now - st.hot > 2500) || boxes.some(b => overlaps(b, box))) continue;
     boxes.push(box); ctx.lineWidth = 4; ctx.strokeStyle = BG; ctx.strokeText(st.name, st._x + 9, st._y);
     ctx.fillStyle = "#f2f2f2"; ctx.fillText(st.name, st._x + 9, st._y);
   }
@@ -393,7 +417,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll(".card").forEach(c => io.observe(c));
 
 async function start() {
-  const [topo, index] = await Promise.all([getJson("vendor/land.json"), getJson("data/index.json")]);
+  const [topo, index] = await Promise.all([getJson("land.json"), getJson("data/index.json")]);
   STORES = index.stores.map(s => ({...s, ...BLANK_STORE, latest: []}));
   byName = Object.fromEntries(STORES.map(s => [s.name, s])); FILES = index.batches; maxRevenue = index.top_revenue;
   renderLineage(index.tables); fillDots(topojson.feature(topo, topo.objects.land)); setBusy(false);
