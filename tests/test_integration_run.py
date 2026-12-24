@@ -60,7 +60,7 @@ def test_health_view_is_created_in_the_test_schema(monkeypatch):
 
 def test_every_assertion_and_fixture_exists():
     names = {p.name for p in integration.ASSERTIONS.glob("*.sql")}
-    assert len(names) == 5
+    assert len(names) == 6
     assert pathlib.Path(integration.FIXTURES / "stores.csv").exists()
 
 
@@ -76,5 +76,5 @@ def test_main_exits_nonzero_only_when_an_assertion_breaks(monkeypatch, capsys, b
     assert stop.value.code == exit_code
     assert steps == ["pipeline", "view", "assertions"]
     out = capsys.readouterr().out
-    assert f"{5 - len(broken)} of 5 assertions passed" in out
+    assert f"{6 - len(broken)} of 6 assertions passed" in out
     assert all(f"FAILED {name}" in out for name in broken)

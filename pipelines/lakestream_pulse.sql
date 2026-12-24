@@ -140,3 +140,65 @@ AS SELECT t.customer_id, u.country, u.referral_source, u.signup_date,
 FROM pulse_transactions_silver t
 LEFT JOIN pulse_users_silver u ON t.customer_id = u.user_id
 GROUP BY t.customer_id, u.country, u.referral_source, u.signup_date;
+
+-- Gold: every bronze transaction row that silver left out, with the first rule it broke. The CASE repeats the
+-- expectations of pulse_transactions_validated, because an expectation drops a row without keeping it.
+-- 'duplicate' is a row that passed the rules but lost to a newer version of its transaction_id.
+-- bronze rows = silver rows + rows here (integration/assertions/06_rejects_explain_bronze.sql).
+-- Raw values stay STRING; region is NULL when the store is unknown.
+CREATE OR REFRESH MATERIALIZED VIEW gold_pulse_rejects
+COMMENT 'Transaction rows rejected on the way to silver, with the reason'
+AS
+WITH checked AS (
+    SELECT
+        b.transaction_id,
+        b.transaction_date,
+        b.product_name,
+        b.category,
+        b.quantity,
+        b.total_amount,
+        b.store_location,
+        s.region,
+        b.source_file,
+        CASE
+            WHEN b.transaction_id IS null THEN 'valid_id'
+            WHEN try_to_timestamp(b.transaction_date, 'yyyy-MM-dd HH:mm:ss') IS null THEN 'valid_time'
+            WHEN NOT coalesce(try_cast(b.quantity AS INT) > 0, false) THEN 'positive_qty'
+            WHEN
+                NOT coalesce(
+                    abs(
+                        try_cast(b.total_amount AS DECIMAL(12, 2))
+                        - try_cast(b.quantity AS INT) * try_cast(b.unit_price AS DECIMAL(10, 2))
+                    ) < 0.01,
+                    false
+                )
+                THEN 'amount_math'
+            WHEN s.region IS null THEN 'known_store'
+        END AS reason
+    FROM pulse_transactions_bronze AS b
+    LEFT JOIN pulse_dim_stores AS s ON trim(b.store_location) = s.store_location
+),
+
+superseded AS (
+    SELECT
+        transaction_id,
+        date_format(transaction_ts, 'yyyy-MM-dd HH:mm:ss') AS transaction_date,
+        product_name,
+        category,
+        cast(quantity AS STRING) AS quantity,
+        cast(total_amount AS STRING) AS total_amount,
+        store_location,
+        region,
+        source_file,
+        'duplicate' AS reason
+    FROM pulse_transactions_validated
+    QUALIFY row_number() OVER (
+        PARTITION BY transaction_id
+        ORDER BY file_modified_at DESC, source_file DESC, ingested_at DESC
+    ) > 1
+)
+
+SELECT * FROM checked
+WHERE reason IS NOT null
+UNION ALL
+SELECT * FROM superseded;

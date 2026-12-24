@@ -19,10 +19,10 @@ select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["pulse", "synthetic", "ci", "assets", "terraform", "ingest", "integration"]
+pythonpath = ["pulse", "synthetic", "ci", "assets", "terraform", "ingest", "integration", "showcase"]
 
 [tool.coverage.run]
-source = ["pulse", "synthetic", "assets", "ci", "terraform", "ingest", "integration"]
+source = ["pulse", "synthetic", "assets", "ci", "terraform", "ingest", "integration", "showcase"]
 branch = true
 
 [tool.sqlfluff.core]

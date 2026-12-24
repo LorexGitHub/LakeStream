@@ -36,7 +36,7 @@ def test_uploads_only_the_oldest_missing_week(workspace, monkeypatch, capsys):
     assert len(uploads) == 1
     assert uploads[0][3].endswith("/w2.csv")
     assert workspace["sql"][: len(lnw.REFRESH)] == lnw.REFRESH
-    assert "1 weeks left" in capsys.readouterr().out
+    assert "1 files left" in capsys.readouterr().out
 
 
 def test_stops_when_every_week_is_loaded(workspace, monkeypatch, capsys):

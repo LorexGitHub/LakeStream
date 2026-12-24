@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Atlas</title>
+<meta name="description" content="A Databricks bronze, silver and gold pipeline, replayed on a globe.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="globe" role="img" aria-label="Globe with one dot per store. Drag to turn it, click a store to inspect it."></canvas>
+<div class="tip" id="tip"></div>
+
+<div class="hero"></div>
+<main class="content">
+  <div class="grid2">
+    <section class="card"><h2>Raw rows <small id="tablemeta">press + to replay the first week</small></h2>
+      <div class="tablewrap"><table id="tbl"><thead><tr><th>transaction_id</th><th>date</th><th>qty</th><th>total</th><th>store</th><th>silver</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section class="card"><h2>Pipeline <small id="pipemeta"></small></h2>
+      <div class="pipe">
+        <div class="node" data-s="volume"><b>Volume</b><span></span></div>
+        <div class="node" data-s="bronze"><b>Bronze</b><span></span></div>
+        <div class="node" data-s="silver"><b>Silver</b><span></span></div>
+        <div class="node" data-s="gold"><b>Gold</b><span></span></div>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+  </div>
+  <section class="card"><h2>Dashboard <small id="dashmeta"></small></h2>
+    <div class="kpis">
+      <div class="kpi"><small>Rows ingested</small><strong id="k-bronze">0</strong></div>
+      <div class="kpi"><small>Kept by silver</small><strong id="k-silver">0</strong></div>
+      <div class="kpi"><small>Rejected</small><strong id="k-rejects">0</strong></div>
+      <div class="kpi"><small>Revenue</small><strong id="k-revenue">€0</strong></div>
+    </div>
+    <div class="cols">
+      <div><p class="sub">Revenue by region</p><div id="b-regions"></div>
+           <p class="sub gap">Top stores</p><div id="b-top_stores"></div></div>
+      <div><p class="sub">Revenue by category</p><div id="b-categories"></div>
+           <p class="sub gap">Rejected rows by reason</p><div class="rules" id="b-reasons"></div></div>
+    </div>
+  </section>
+  <section class="card"><h2>Lineage <small>row counts of the full tables</small></h2>
+    <div class="lineage" id="lineage"></div>
+    <p class="note">Synthetic data. Databricks computes every total on this page; the site replays an export of the tables, one week at a time.
+      <a href="https://github.com/LorexGitHub/StoreAtlas">Source on GitHub</a></p>
+  </section>
+</main>
+
+<svg class="chev" id="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+<button class="gen" id="go" title="Replay the next week" aria-label="Replay the next week" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="side" id="restart" title="Start over from the first week" aria-label="Start over from the first week" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+<aside class="insp" id="insp" aria-label="Store details"><button class="x" id="inspx" aria-label="Close">×</button><div id="insp-body"></div></aside>
+
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" integrity="sha384-VpKMdU+TlpggHFip46tJ/xkFUs8NFBwLqUMo3+3uiu411lU6eUQYsHVU+JFpA5ja" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js" integrity="sha384-VNiKRUXp0MmglFfqDwkfuk+Y78C3WTJShdKSaFwOacLR3UmamxHIJLBTD3BadIXD" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>

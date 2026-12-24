@@ -41,9 +41,12 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "24" }
       - run: pip install -q --upgrade pip && pip install -q --group dev
       - run: coverage run -m pytest
       - run: coverage report --fail-under=90
+      - run: node --test tests/showcase.test.mjs
 
   ub-gates:
     name: crapper, dryer
@@ -54,6 +57,8 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "${{ env.PYTHON_VERSION }}" }
       - run: pip install -q --upgrade pip && pip install -q --group dev
+      - uses: actions/setup-node@v5
+        with: { node-version: "24" }
       - name: Cache crapper's tree-sitter parsers
         uses: actions/cache@v4
         with:
@@ -72,6 +77,8 @@ jobs:
           ../ub/bin/pip install -q -e ../crapper -e ../dryer 'tree-sitter-language-pack<2'
       - name: Coverage as LCOV for crapper
         run: coverage run -m pytest -q && coverage lcov -o coverage/lcov.info
+      - name: Coverage of the showcase page as LCOV for crapper
+        run: mkdir -p coverage/js && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/js/lcov.info tests/showcase.test.mjs
       - name: Show this change to --changed
         # crapper reads --changed from `git status`. A soft reset to the merge base
         # leaves every file the PR adds or edits staged.
@@ -90,5 +97,5 @@ jobs:
           exit 1
       - name: dryer (fails on any duplicate pair at 0.8)
         run: |
-          ../ub/bin/python -m dryer --threshold 0.8 pulse synthetic ci assets tests | tee dryer.log
+          ../ub/bin/python -m dryer --threshold 0.8 pulse showcase synthetic ci assets tests | tee dryer.log
           grep -q "No duplicate candidates found" dryer.log

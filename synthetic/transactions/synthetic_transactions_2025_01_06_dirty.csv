@@ -1,0 +1,86 @@
+transaction_id,transaction_date,customer_id,product_id,product_name,category,quantity,unit_price,total_amount,store_location,payment_method
+STX000371,2025-01-10 12:32:24,USR_1026,P002,USB-C Cable,Electronics,1,12.5,12.5,New York,Mobile Pay
+SDX000024,2025-01-12 13:21:46,USR_1045,P010,Backpack,Accessories,2,49.99,1.00,Rome,Mobile Pay
+SDX000002,2025-13-45 99:00:00,USR_1042,P002,USB-C Cable,Electronics,1,12.5,12.5,Berlin,Debit Card
+,2025-01-06 19:11:03,USR_1016,P007,Water Bottle,Kitchen,1,19.99,19.99,Munich,Debit Card
+STX000255,2025-01-09 08:25:16,USR_1000,P013,Yoga Mat,Fitness,1,29.99,29.99,Buenos Aires,Mobile Pay
+SDX000013,2025-01-08 18:26:29,USR_1021,P012,Running Shoes,Apparel,-2,79.99,159.98,Madrid,Debit Card
+SDX000007,yesterday,USR_1033,P005,Ballpoint Pen Pack,Office Supplies,1,8.49,8.49,Dubai,Credit Card
+SDX000043,2025-01-12 14:06:18,USR_1039,P006,Coffee Mug,Kitchen,-2,14.99,14.99,Paris,Debit Card
+STX000538,2025-01-12 08:03:44,USR_1007,P011,T-Shirt,Apparel,1,18.0,18.0,Zurich,Credit Card
+SDX000017,2025-13-45 99:00:00,USR_1049,P014,Protein Bar,Food,3,2.49,7.47,Seoul,Debit Card
+,2025-01-12 11:43:01,USR_1015,P009,Phone Charger,Electronics,1,16.99,16.99,Munich,Mobile Pay
+,2025-01-12 16:38:05,USR_1018,P002,USB-C Cable,Electronics,1,12.5,12.5,Tokyo,Mobile Pay
+SDX000038,2025-01-09 16:49:18,USR_1045,P009,Phone Charger,Electronics,-1,16.99,16.99,Rome,Mobile Pay
+SDX000033,2025-01-06 18:21:17,USR_1009,P013,Yoga Mat,Fitness,0,29.99,89.97,Rome,Credit Card
+SDX000020,2025-01-07 09:18:22,USR_1023,P001,Wireless Mouse,Electronics,1,24.99,24.99,Atlantis,Debit Card
+STX000501,2025-01-11 17:25:37,USR_1040,P013,Yoga Mat,Fitness,1,29.99,29.99,Tokyo,Cash
+SDX000055,2025-01-12 12:53:03,USR_1044,P005,Ballpoint Pen Pack,Office Supplies,2,8.49,16.98,Londn,Debit Card
+STX000351,2025-01-10 09:48:46,USR_1028,P009,Phone Charger,Electronics,3,16.99,50.97,Athens,Credit Card
+SDX000034,2025-01-08 19:12:14,USR_1008,P004,Notebook,Office Supplies,1,6.75,0.01,Madrid,Debit Card
+SDX000047,2025-13-45 99:00:00,USR_1016,P007,Water Bottle,Kitchen,4,19.99,79.96,Prague,Credit Card
+STX000460,2025-01-11 11:46:00,USR_1003,P006,Coffee Mug,Kitchen,1,14.99,14.99,Munich,Credit Card
+STX000322,2025-01-09 19:05:51,USR_1043,P003,Mechanical Keyboard,Electronics,4,89.99,359.96,Lagos,Credit Card
+SDX000053,2025-01-12 11:08:44,USR_1046,P015,Headphones,Electronics,-1,59.99,179.97,Paris,Debit Card
+SDX000054,2025-01-06 19:22:19,USR_1014,P004,Notebook,Office Supplies,3,6.75,1.00,Milan,Cash
+,2025-01-09 21:08:41,USR_1022,P007,Water Bottle,Kitchen,1,19.99,19.99,Berlin,Mobile Pay
+SDX000039,2025-01-10 20:30:22,USR_1030,P008,Desk Lamp,Home,3,34.5,1.00,Berlin,Mobile Pay
+SDX000022,yesterday,USR_1040,P007,Water Bottle,Kitchen,1,19.99,19.99,London,Debit Card
+STX000185,2025-01-08 10:48:10,USR_1017,P014,Protein Bar,Food,1,2.49,2.49,Stockholm,Mobile Pay
+SDX000005,2025-01-06 18:17:48,USR_1026,P008,Desk Lamp,Home,1,34.5,34.5,Atlantis,Debit Card
+,2025-01-08 10:55:20,USR_1036,P007,Water Bottle,Kitchen,1,19.99,19.99,Copenhagen,Credit Card
+STX000624,2025-01-12 18:03:55,USR_1009,P007,Water Bottle,Kitchen,2,19.99,39.98,Madrid,Debit Card
+STX000041,2025-01-06 17:28:57,USR_1033,P007,Water Bottle,Kitchen,5,19.99,99.95,Stockholm,Debit Card
+SDX000015,2025-01-07 08:26:28,USR_1044,P009,Phone Charger,Electronics,1,16.99,16.99,Store 404,Debit Card
+SDX000025,2025-01-07 14:54:23,USR_1006,P004,Notebook,Office Supplies,1,6.75,6.75,Londn,Credit Card
+STX000477,2025-01-11 13:53:51,USR_1031,P010,Backpack,Accessories,2,49.99,99.98,Athens,Debit Card
+SDX000027,31/12/2025,USR_1013,P002,USB-C Cable,Electronics,2,12.5,25.0,Toronto,Cash
+STX000156,2025-01-07 18:21:59,USR_1032,P014,Protein Bar,Food,1,2.49,2.49,Amsterdam,Debit Card
+SDX000042,31/12/2025,USR_1036,P001,Wireless Mouse,Electronics,3,24.99,74.97,Rome,Mobile Pay
+SDX000028,2025-01-12 19:29:42,USR_1037,P002,USB-C Cable,Electronics,-2,12.5,37.5,Cape Town,Debit Card
+SDX000052,yesterday,USR_1041,P007,Water Bottle,Kitchen,1,19.99,19.99,Shanghai,Mobile Pay
+SDX000018,2025-01-06 20:07:24,USR_1036,P007,Water Bottle,Kitchen,0,19.99,39.98,Barcelona,Debit Card
+,2025-01-12 12:20:40,USR_1003,P008,Desk Lamp,Home,1,34.5,34.5,London,Debit Card
+,2025-01-10 14:19:55,USR_1002,P002,USB-C Cable,Electronics,2,12.5,25.0,Stockholm,Credit Card
+SDX000029,2025-01-06 19:16:48,USR_1015,P012,Running Shoes,Apparel,3,79.99,9999.00,Shanghai,Debit Card
+SDX000060,2025-01-12 08:40:46,USR_1015,P004,Notebook,Office Supplies,1,6.75,6.75,Store 404,Credit Card
+,2025-01-06 20:27:53,USR_1035,P010,Backpack,Accessories,3,49.99,149.97,Stockholm,Debit Card
+SDX000057,31/12/2025,USR_1030,P008,Desk Lamp,Home,1,34.5,34.5,Tokyo,Cash
+SDX000049,2025-01-12 20:14:11,USR_1033,P013,Yoga Mat,Fitness,2,29.99,0.01,Paris,Mobile Pay
+,2025-01-08 19:14:54,USR_1006,P009,Phone Charger,Electronics,1,16.99,16.99,Warsaw,Mobile Pay
+,2025-01-11 09:13:53,USR_1020,P005,Ballpoint Pen Pack,Office Supplies,3,8.49,25.47,Madrid,Debit Card
+SDX000048,2025-01-12 16:08:29,USR_1032,P004,Notebook,Office Supplies,0,6.75,27.0,Lisbon,Credit Card
+STX000589,2025-01-12 14:41:14,USR_1043,P013,Yoga Mat,Fitness,5,29.99,149.95,Rome,Cash
+SDX000019,2025-01-08 21:32:50,USR_1032,P002,USB-C Cable,Electronics,5,12.5,0.01,Helsinki,Credit Card
+STX000307,2025-01-09 17:39:27,USR_1017,P006,Coffee Mug,Kitchen,1,14.99,14.99,Los Angeles,Debit Card
+SDX000014,2025-01-06 17:15:16,USR_1025,P004,Notebook,Office Supplies,2,6.75,9999.00,Berlin,Cash
+SDX000004,2025-01-12 21:47:38,USR_1012,P006,Coffee Mug,Kitchen,3,14.99,0.01,Tokyo,Debit Card
+SDX000032,2025-13-45 99:00:00,USR_1039,P013,Yoga Mat,Fitness,2,29.99,59.98,Los Angeles,Debit Card
+STX000084,2025-01-06 21:21:01,USR_1007,P009,Phone Charger,Electronics,1,16.99,16.99,Singapore,Debit Card
+STX000250,2025-01-08 21:53:42,USR_1022,P012,Running Shoes,Apparel,1,79.99,79.99,Paris,Debit Card
+,2025-01-06 18:46:10,USR_1029,P011,T-Shirt,Apparel,2,18.0,36.0,Dubai,Mobile Pay
+SDX000023,2025-01-06 18:46:21,USR_1006,P011,T-Shirt,Apparel,-1,18.0,18.0,Milan,Debit Card
+SDX000030,2025-01-12 14:54:51,USR_1039,P006,Coffee Mug,Kitchen,2,14.99,29.98,Store 404,Mobile Pay
+STX000432,2025-01-10 21:11:23,USR_1020,P010,Backpack,Accessories,1,49.99,49.99,Rome,Debit Card
+SDX000003,2025-01-10 17:54:04,USR_1034,P012,Running Shoes,Apparel,0,79.99,399.95,Hamburg,Credit Card
+STX000169,2025-01-07 19:55:34,USR_1002,P011,T-Shirt,Apparel,2,18.0,36.0,Los Angeles,Debit Card
+SDX000050,2025-01-08 12:03:28,USR_1006,P010,Backpack,Accessories,1,49.99,49.99,Atlantis,Credit Card
+SDX000037,yesterday,USR_1029,P012,Running Shoes,Apparel,3,79.99,239.97,Toronto,Credit Card
+SDX000058,2025-01-08 17:51:08,USR_1035,P002,USB-C Cable,Electronics,-2,12.5,12.5,Paris,Mobile Pay
+SDX000040,2025-01-07 17:46:08,USR_1005,P013,Yoga Mat,Fitness,1,29.99,29.99,Londn,Credit Card
+SDX000008,2025-01-07 10:42:13,USR_1041,P014,Protein Bar,Food,-1,2.49,7.47,Los Angeles,Debit Card
+STX000525,2025-01-11 19:36:56,USR_1015,P009,Phone Charger,Electronics,2,16.99,33.98,Oslo,Debit Card
+STX000438,2025-01-10 21:57:15,USR_1036,P013,Yoga Mat,Fitness,1,29.99,29.99,Budapest,Cash
+SDX000035,2025-01-06 18:10:29,USR_1000,P006,Coffee Mug,Kitchen,1,14.99,14.99,Atlantis,Debit Card
+SDX000012,31/12/2025,USR_1036,P008,Desk Lamp,Home,2,34.5,69.0,Lisbon,Credit Card
+SDX000009,2025-01-10 12:56:41,USR_1019,P007,Water Bottle,Kitchen,1,19.99,1.00,Madrid,Debit Card
+SDX000059,2025-01-11 18:07:29,USR_1039,P001,Wireless Mouse,Electronics,1,24.99,9999.00,New York,Debit Card
+STX000352,2025-01-10 09:51:45,USR_1007,P006,Coffee Mug,Kitchen,1,14.99,14.99,London,Credit Card
+STX000465,2025-01-11 12:11:59,USR_1002,P006,Coffee Mug,Kitchen,1,14.99,14.99,Helsinki,Cash
+STX000295,2025-01-09 16:23:39,USR_1014,P012,Running Shoes,Apparel,1,79.99,79.99,Rome,Debit Card
+SDX000045,2025-01-12 12:36:36,USR_1042,P003,Mechanical Keyboard,Electronics,1,89.99,89.99,Store 404,Debit Card
+SDX000044,2025-01-09 18:29:36,USR_1003,P008,Desk Lamp,Home,1,34.5,9999.00,Helsinki,Cash
+,2025-01-12 10:16:06,USR_1012,P002,USB-C Cable,Electronics,1,12.5,12.5,Sao Paulo,Mobile Pay
+STX000507,2025-01-11 17:58:37,USR_1001,P006,Coffee Mug,Kitchen,3,14.99,44.97,Mexico City,Credit Card
+STX000308,2025-01-09 17:42:30,USR_1033,P009,Phone Charger,Electronics,1,16.99,16.99,Munich,Debit Card
+SDX000010,2025-01-12 16:12:09,USR_1033,P011,T-Shirt,Apparel,2,18.0,36.0,Londn,Debit Card
