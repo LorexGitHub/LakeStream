@@ -1,0 +1,306 @@
+// Plays showcase/site/app.js against a small fake browser with a hand-driven clock.
+// Run: node --test tests/showcase.test.mjs
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {beforeEach, test} from "node:test";
+import {fileURLToPath} from "node:url";
+import vm from "node:vm";
+
+const APP = new URL("../showcase/site/app.js", import.meta.url);
+const SOURCE = readFileSync(fileURLToPath(APP), "utf-8");
+const RAD = Math.PI / 180;
+
+function element(id) {
+  const classes = new Set(), listeners = {};
+  return {
+    id, listeners, style: {}, dataset: {}, children: [], textContent: "", innerHTML: "", hidden: false, disabled: false, clientWidth: 1200, clientHeight: 800,
+    classList: {add: c => classes.add(c), remove: c => classes.delete(c), toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)), contains: c => classes.has(c)},
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+    appendChild(child) { this.children.push(child); },
+    getBoundingClientRect: () => ({left: 600, top: 700, width: 64, height: 64}),
+    setPointerCapture() {},
+  };
+}
+// the bars are the only markup the page reads back
+function barList(id) {
+  const el = element(id);
+  Object.defineProperty(el, "innerHTML", {set(html) {
+    el.children = [...html.matchAll(/data-k="([^"]*)"/g)].map(([, k]) => {
+      const fill = element("u");
+      return {dataset: {k}, querySelector: () => fill, lastChild: element("value")};
+    });
+  }});
+  return el;
+}
+// orthographic projection, enough of d3-geo for the page
+function orthographic() {
+  let centre = [0, 0], scale = 1, rotate = [0, 0];
+  const p = ([lon, lat]) => {
+    const l = (lon + rotate[0]) * RAD, a = lat * RAD, b = -rotate[1] * RAD;
+    return [centre[0] + scale * Math.cos(a) * Math.sin(l), centre[1] - scale * (Math.sin(a) * Math.cos(b) - Math.cos(a) * Math.sin(b) * Math.cos(l))];
+  };
+  return Object.assign(p, {
+    clipAngle: () => p, precision: () => p,
+    translate: v => { centre = v; return p; }, scale: v => { scale = v; return p; }, rotate: v => { rotate = v; return p; },
+  });
+}
+const geoDistance = ([a, b], [c, d]) =>
+  Math.acos(Math.min(1, Math.sin(b * RAD) * Math.sin(d * RAD) + Math.cos(b * RAD) * Math.cos(d * RAD) * Math.cos((a - c) * RAD)));
+
+const sale = (id, store, ts = "2025-01-06 09:00:00") => [id, ts, "Mug", "1", "10.00", store, true, null];
+const snapshot = (orders, extra = {}) => ({orders, revenue: orders * 10, basket: 10, best: ["Mug", orders], categories: [["Kitchen", orders * 10]], ...extra});
+const totals = (n, rejects) => ({bronze: [n + rejects, n + rejects], silver: [n, n], rejects: [rejects, rejects], events: [n, n], fact_rows: [n, n]});
+const WEEK_1 = {
+  week: "2025-01-06",
+  rows: [
+    sale("T2", "Paris", "2025-01-07 09:00:00"), sale("T1", "Paris"), sale("T3", "Lima"),
+    [null, "2025-01-06 10:00:00", "Mug", "1", "10.00", "Paris", true, "valid_id"],
+    ["T9", "2025-01-06 10:00:00", "Mug", "1", "10.00", "<b>Atlantis", false, "known_store"],
+  ],
+  layers: totals(3, 2), revenue: 30, regions: [["Europe", 20], ["South America", 10]], categories: [["Kitchen", 30]],
+  top_stores: [["Paris", 20], ["Lima", 10]], reasons: [["known_store", 1], ["valid_id", 1]],
+  stores: {Paris: snapshot(2, {rejected: 1, reasons: [["valid_id", 1]]}), Lima: snapshot(1)},
+};
+const WEEK_2 = {
+  ...WEEK_1, week: "2025-01-13", rows: [sale("T4", "Paris", "2025-01-13 09:00:00")],
+  layers: {bronze: [1, 6], silver: [1, 4], rejects: [0, 2], events: [1, 4], fact_rows: [1, 4]}, revenue: 40,
+  stores: {...WEEK_1.stores, Paris: snapshot(3, {rejected: 1, reasons: [["valid_id", 1]]})},
+};
+const INDEX = {
+  stores: [
+    {name: "Paris", lon: 2.35, lat: 48.86, region: "Europe"}, {name: "Lima", lon: -77.04, lat: -12.05, region: "South America"},
+    {name: "Tokyo", lon: 139.7, lat: 35.7, region: "Asia"}, {name: "Versailles", lon: 2.4, lat: 48.8, region: "Europe"},
+  ],
+  batches: ["w1.json", "w2.json"], top_revenue: 30, tables: {bronze: 6, validated: 4, silver: 4, events: 4, fact_rows: 4, rejects: 2},
+};
+
+let page;
+async function open({files = {}, still = false, width = 1200} = {}) {
+  const served = {"land.json": {objects: {}}, "data/index.json": INDEX, "data/w1.json": WEEK_1, "data/w2.json": WEEK_2, ...files};
+  const els = {}, listeners = {}, drawn = [], timers = [], frames = [];
+  const get = id => (els[id] ??= id.startsWith("b-") ? barList(id) : element(id));
+  const canvas = new Proxy({}, {
+    get: (t, k) => k === "measureText" ? s => ({width: s.length * 7}) : k in t ? t[k] : (...args) => { drawn.push([k, args, t.fillStyle]); },
+    set: (t, k, v) => { t[k] = v; return true; },
+  });
+  get("globe").getContext = () => canvas;
+  get("tbl").tBodies = [element("tbody")];
+  get("insp-body").children = [element("title"), element("stats")];
+  const nodes = {}, card = element("card");
+  const clock = {now: 0};
+  const context = vm.createContext({
+    console, Promise, clock,
+    document: {
+      getElementById: get, createElement: element, querySelectorAll: () => [card],
+      querySelector: sel => { const n = (nodes[sel] ??= element(sel)); n.querySelector = () => (n.label ??= element("span")); return n; },
+    },
+    performance: {now: () => clock.now},
+    setTimeout: (fn, ms) => timers.push([clock.now + ms, fn]),
+    requestAnimationFrame: fn => frames.push(fn),
+    matchMedia: () => ({matches: still}),
+    fetch: async path => ({ok: path in served, status: path in served ? 200 : 404, json: async () => served[path]}),
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+    IntersectionObserver: class { constructor(fn) { this.fn = fn; } observe(el) { this.fn([{isIntersecting: false, target: el}]); this.fn([{isIntersecting: true, target: el}]); } },
+    d3: {geoOrthographic: orthographic, geoDistance, geoContains: (_, [lon, lat]) => Math.abs(lon) < 20 && Math.abs(lat) < 20},
+    topojson: {feature: () => ({})},
+    innerWidth: width, innerHeight: 800, scrollY: 0, devicePixelRatio: 2,
+    scrollTo: ({top}) => { context.scrollY = top; },
+  });
+  const settle = async () => { for (let i = 0; i < 20; i++) await null; };
+  const advance = async (ms, step = 50) => {
+    for (const end = clock.now + ms; clock.now < end;) {
+      clock.now += step;
+      for (const timer of timers.filter(t => t[0] <= clock.now)) { timers.splice(timers.indexOf(timer), 1); timer[1](); }
+      frames.splice(0).forEach(fn => fn());
+      await settle();
+    }
+  };
+  vm.runInContext(SOURCE, context, {filename: APP.href});
+  await settle();
+  page = {context, els, get, nodes, listeners, drawn, advance, clock, card, read: code => vm.runInContext(code, context)};
+  return page;
+}
+const text = id => page.get(id).textContent;
+const label = stage => page.nodes[`.node[data-s=${stage}]`].label.textContent;
+const pointer = (type, x, y, extra = {}) =>
+  page.get("globe").listeners[type]({clientX: x, clientY: y, pointerId: 1, pointerType: "mouse", preventDefault() {}, ...extra});
+async function play() { page.get("go").onclick(); await page.advance(5000); }
+/** Turn the globe to a store and return where it is on the screen. */
+async function face(name) {
+  page.read(`tween = null; vel = [0, 0]; idleAt = 1e12; rot = [-byName["${name}"].lon, -byName["${name}"].lat, 0]`);
+  await page.advance(50);
+  return page.read(`[byName["${name}"]._x, byName["${name}"]._y]`);
+}
+async function click(x, y, extra) { pointer("pointerdown", x, y, extra); pointer("pointerup", x, y, extra); await page.advance(2500); }
+
+beforeEach(() => open());
+
+test("starts on the globe with the lineage counts and nothing replayed", async () => {
+  await page.advance(2000);
+  assert.equal(page.get("go").disabled, false);
+  assert.equal(page.get("restart").hidden, true);
+  assert.match(page.get("lineage").innerHTML, /pulse_transactions_validated<\/code><strong>4</);
+  assert.match(page.get("lineage").innerHTML, /gold_pulse_rejects<\/code><strong>2</);
+  assert.equal(text("k-bronze"), "0");
+  assert.ok(page.card.classList.contains("in"));
+});
+
+test("a replayed week ends on exactly the exported totals", async () => {
+  await play();
+  assert.deepEqual(["bronze", "silver", "rejects", "revenue"].map(k => text("k-" + k)), ["5", "3", "2", "€30"]);
+  assert.deepEqual(page.get("b-top_stores").children.map(c => [c.dataset.k, c.lastChild.textContent]), [["Paris", "€20"], ["Lima", "€10"]]);
+  assert.deepEqual(["volume", "bronze", "silver", "gold"].map(label), ["week 1", "+5", "+3, 2 rejected", "+3"]);
+  assert.equal(text("dashmeta"), "week 1 of 2");
+  assert.equal(page.context.scrollY, 800 * .92);
+});
+
+test("totals move while rows are in the air", async () => {
+  page.get("go").onclick();
+  await page.advance(1800);
+  const midway = Number(text("k-revenue").slice(1));
+  assert.ok(midway > 0 && midway < 30, `revenue was ${midway}`);
+  assert.equal(page.get("go").disabled, true);
+  page.get("go").onclick(); page.get("restart").onclick();
+  await page.advance(4000);
+  assert.equal(text("k-revenue"), "€30");
+});
+
+test("the table lists rejected rows first, marks the bad cell and escapes values", async () => {
+  await play();
+  const rows = page.get("tbl").tBodies[0].innerHTML.split("<tr").slice(1);
+  assert.match(rows[0], /class="bad" title="transaction_id is null"><span class="null">null/);
+  assert.match(rows[1], /class="bad" title="no such store">&lt;b&gt;Atlantis/);
+  assert.match(rows[2], /✓ kept/);
+});
+
+test("rejected rows are drawn in red, kept rows never", async () => {
+  page.get("go").onclick();
+  await page.advance(3500);
+  assert.ok(page.drawn.some(([op, , fill]) => op === "fill" && fill === "#ff5a4f"));
+  await open({files: {"data/w1.json": WEEK_2}});
+  page.get("go").onclick();
+  await page.advance(3500);
+  assert.ok(!page.drawn.some(([op, , fill]) => op === "fill" && fill === "#ff5a4f"));
+});
+
+test("+ stops after the last week and the arrow starts over", async () => {
+  await play();
+  await play();
+  assert.equal(text("k-revenue"), "€40");
+  assert.equal(page.get("go").disabled, true);
+  assert.ok(page.get("go").classList.contains("end"));
+  page.get("restart").onclick();
+  await page.advance(5000);
+  assert.equal(text("dashmeta"), "week 1 of 2");
+  assert.equal(text("k-revenue"), "€30");
+});
+
+test("clicking a store shows its totals, latest rows and last reject", async () => {
+  page.context.scrollY = 300;
+  await play();
+  await click(...await face("Paris"));
+  const card = page.get("insp-body").innerHTML;
+  assert.match(card, /<h3>Paris<\/h3>.*48\.86° N, 2\.35° E/);
+  assert.match(card, /Sales<\/small><strong>2<.*Revenue<\/small><strong>€20<[^]*€10\.00<.*Rejected rows<\/small><strong>1</);
+  assert.match(card, /T2<\/td><td>01-07[^]*T1<\/td><td>01-06/);
+  assert.match(card, /valid_id <span class="dim">×1[^]*null<\/span><\/code> transaction_id is null/);
+  assert.equal(page.get("insp").style.pointerEvents, "auto");
+  page.listeners.keydown({key: "a"});
+  page.listeners.keydown({key: "Escape"});
+  await page.advance(2500);
+  assert.equal(page.get("insp").style.visibility, "hidden");
+});
+
+test("an open card updates when the store's last row lands", async () => {
+  await click(...await face("Paris"));
+  assert.match(page.get("insp-body").innerHTML, /No rows have reached this store yet/);
+  await play();
+  assert.match(page.get("insp-body").innerHTML, /Sales<\/small><strong>2</);
+  assert.equal(page.context.scrollY, 0);
+});
+
+test("a click on the empty globe or a drag closes the card", async () => {
+  const paris = await face("Paris");
+  await click(...paris);
+  await click(5, 5);
+  assert.equal(page.read("insp"), null);
+  await click(...await face("Paris"), {pointerType: "touch"});
+  assert.equal(page.read("insp.name"), "Paris");
+  const before = page.read("rot[0]");
+  pointer("pointerdown", 100, 100); pointer("pointermove", 102, 100); pointer("pointermove", 200, 130); pointer("pointercancel", 200, 130);
+  assert.equal(page.read("insp"), null);
+  assert.ok(page.read("rot[0]") > before);
+  assert.equal(page.read("dragging"), false);
+});
+
+test("hovering a store shows a tooltip and its label", async () => {
+  await play();
+  const [x, y] = await face("Paris");
+  pointer("pointermove", x, y);
+  assert.match(page.get("tip").innerHTML, /<b>Paris<\/b>, Europe<br>2 sales, €20/);
+  page.drawn.length = 0;
+  await page.advance(3000);
+  assert.deepEqual([...new Set(page.drawn.filter(d => d[0] === "fillText").map(d => d[1][0]))], ["Paris"]);
+  const [tx, ty] = await face("Tokyo");
+  pointer("pointermove", tx, ty);
+  assert.match(page.get("tip").innerHTML, /0 sales, €0/);
+  pointer("pointermove", 5, 5);
+  assert.equal(page.get("tip").style.display, "none");
+  pointer("pointerleave", 5, 5);
+  assert.equal(page.read("hoverSt"), null);
+});
+
+test("overlapping labels show only the store with more revenue", async () => {
+  await play();
+  await face("Paris");
+  page.read("for (const st of STORES) st.hot = clock.now");
+  page.drawn.length = 0;
+  await page.advance(50);
+  const labels = page.drawn.filter(d => d[0] === "fillText").map(d => d[1][0]);
+  assert.ok(labels.includes("Paris") && !labels.includes("Versailles"), labels.join());
+});
+
+test("scrolling past the globe closes the card and frees the page for clicks", async () => {
+  await click(...await face("Paris"));
+  page.context.scrollY = 700;
+  page.listeners.scroll();
+  assert.equal(page.read("insp"), null);
+  assert.equal(page.get("globe").style.pointerEvents, "none");
+  const zoom = page.read("zoom");
+  pointer("wheel", 0, 0, {ctrlKey: true, deltaY: -1});
+  assert.equal(page.read("zoom"), zoom);
+});
+
+test("only ctrl+wheel zooms the globe", () => {
+  pointer("wheel", 0, 0, {ctrlKey: false, deltaY: -1});
+  assert.equal(page.read("zoom"), 1);
+  pointer("wheel", 0, 0, {ctrlKey: true, deltaY: -1});
+  assert.ok(page.read("zoom") > 1);
+  pointer("wheel", 0, 0, {ctrlKey: true, deltaY: 1});
+  assert.ok(page.read("zoom") < 1.08);
+});
+
+test("a phone gets the card without the leader line, and reduced motion stops the idle spin", async () => {
+  await open({width: 390, still: true});
+  const before = page.read("rot[0]");
+  await page.advance(3000);
+  assert.equal(page.read("rot[0]"), before);
+  await click(...await face("Paris"));
+  assert.match(page.get("insp").style.transform, /^translateY/);
+  assert.equal(page.read("shiftT"), 0);
+});
+
+test("a week that cannot load leaves the page usable", async () => {
+  page.context.fetch = async () => ({ok: false, status: 503});
+  await play();
+  assert.equal(text("tablemeta"), "could not load the week (data/w1.json: 503)");
+  assert.equal(page.get("go").disabled, false);
+  assert.equal(text("k-bronze"), "0");
+});
+
+test("missing data is reported on the page", async () => {
+  const index = {};
+  Object.defineProperty(index, "stores", {get() { throw new Error("broken index"); }});
+  await open({files: {"data/index.json": index}});
+  assert.equal(text("tablemeta"), "could not load the data (broken index)");
+});

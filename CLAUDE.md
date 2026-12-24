@@ -16,7 +16,7 @@ Commands:
 2. Upload to `/Volumes/workspace/default/lakestream/pulse/`, then `databricks bundle deploy -t dev` and `databricks bundle run lakestream_pulse -t dev`.
 3. `python pulse/build.py`: needs the Databricks CLI login; open `pulse/index.html`.
 4. `python showcase/export.py`: same login; then `python -m http.server -d showcase/site` and open `http://localhost:8000`. Commit the JSON.
-5. `pip install --group dev`, then the offline CI gates: `ruff check .`, `ruff format --check .`, `python ci/strict.py`, `coverage run -m pytest`. After fixing strict violations, `python ci/strict.py --update` lowers the baseline; it may never grow.
+5. `pip install --group dev`, then the offline CI gates: `ruff check .`, `ruff format --check .`, `python ci/strict.py`, `coverage run -m pytest`, `node --test tests/showcase.test.mjs`. After fixing strict violations, `python ci/strict.py --update` lowers the baseline; it may never grow.
 
 The project was once called LakeStream. The S3 bucket, the volume path and some file names keep that name; don't rename them.
 
