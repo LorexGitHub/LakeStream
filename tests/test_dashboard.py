@@ -63,3 +63,14 @@ def test_bundle_deploys_the_dashboard_on_the_warehouse_variable():
     assert "file_path: dashboards/store_atlas.lvdash.json" in bundle
     assert "warehouse_id: ${var.warehouse_id}" in bundle
     assert "embed_credentials: true" in bundle
+
+
+def test_widgets_do_not_overlap():
+    for page in DASHBOARD["pages"]:
+        taken = {}
+        for item in page["layout"]:
+            p, name = item["position"], item["widget"]["name"]
+            for x in range(p["x"], p["x"] + p["width"]):
+                for y in range(p["y"], p["y"] + p["height"]):
+                    assert (x, y) not in taken, f"{name} overlaps {taken[x, y]}"
+                    taken[x, y] = name
