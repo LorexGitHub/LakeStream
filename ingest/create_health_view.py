@@ -7,20 +7,19 @@ import importlib
 import pathlib
 import sys
 
-SQL_FILE = pathlib.Path(__file__).resolve().parent.parent / "pipelines" / "gold_pipeline_health.sql"
 
-
-def run(spark, catalog, schema, sql_file=SQL_FILE):
+def run(spark, catalog, schema, sql_file):
     # The view's unqualified names must resolve where the pipeline writes (the bundle's catalog and schema).
     spark.sql(f"USE CATALOG `{catalog}`")
     spark.sql(f"USE SCHEMA `{schema}`")
-    spark.sql(sql_file.read_text())
+    spark.sql(pathlib.Path(sql_file).read_text(encoding="utf-8"))
     print("created gold_pipeline_health")
 
 
 def main():  # pragma: no cover - needs a Databricks runtime
-    catalog, schema = sys.argv[1:3]
-    run(importlib.import_module("pyspark.sql").SparkSession.builder.getOrCreate(), catalog, schema)
+    # The bundle passes the SQL path, because Databricks script tasks may not define __file__.
+    catalog, schema, sql_file = sys.argv[1:4]
+    run(importlib.import_module("pyspark.sql").SparkSession.builder.getOrCreate(), catalog, schema, sql_file)
 
 
 if __name__ == "__main__":  # pragma: no cover

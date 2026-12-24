@@ -50,6 +50,7 @@ resources:
             parameters:
               - ${var.catalog}
               - ${var.schema}
+              - ${workspace.file_path}/pipelines/gold_pipeline_health.sql
           environment_key: default
       environments:
         - environment_key: default

@@ -28,12 +28,13 @@ log_events AS (
 ),
 
 -- One row per dataset and expectation per update; failed_records is what the rule rejected.
+-- The event log names datasets in full (catalog.schema.table); keep only the table name.
 expectations AS (
     SELECT
         log_events.timestamp,
-        e.dataset,
         e.name AS expectation,
-        e.failed_records
+        e.failed_records,
+        substring_index(e.dataset, '.', -1) AS dataset
     FROM log_events
         LATERAL VIEW explode(
             from_json(
