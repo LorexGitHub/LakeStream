@@ -23,6 +23,7 @@ REFRESH = [
     "REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_events",
     "REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_sales_fact",
     "REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_customers",
+    "REFRESH MATERIALIZED VIEW workspace.default.gold_pulse_rejects",
 ]
 
 
@@ -63,7 +64,7 @@ def main():
     loaded = remote_files()
     missing = sorted(p for p in LOCAL.glob("*.csv") if p.name not in loaded)
     if not missing:
-        print("all weeks are already loaded (use --reset to start over)")
+        print("all files are already loaded (use --reset to start over)")
         return
     nxt = missing[0]
     databricks("fs", "cp", str(nxt), f"{VOLUME}/{nxt.name}")
@@ -72,7 +73,7 @@ def main():
     rows, files = run_sql(
         warehouse, "SELECT count(*), count(DISTINCT source_file) FROM workspace.default.pulse_transactions_bronze"
     )[0]
-    print(f"loaded {nxt.name}: bronze now has {rows} rows from {files} files, {len(missing) - 1} weeks left")
+    print(f"loaded {nxt.name}: bronze now has {rows} rows from {files} files, {len(missing) - 1} files left")
 
 
 if __name__ == "__main__":

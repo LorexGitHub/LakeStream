@@ -2,6 +2,7 @@
 
 Same schema and product catalog as transactions/, with stores worldwide (prices read as EUR).
 customer_id is drawn from the user_ids in users_dirty.csv so transactions join to users.
+Each week also gets a _dirty.csv with broken and duplicate rows for silver to reject.
 Seeded, so reruns produce identical files. Run: python synthetic/generate.py
 """
 
@@ -105,6 +106,35 @@ def region_of(lon, lat):
     return "Asia"
 
 
+# One bad value per silver rule: (column, replacement values taken in turn).
+DEFECTS = [
+    ("transaction_id", ["", "", ""]),
+    ("transaction_date", ["2025-13-45 99:00:00", "yesterday", "31/12/2025"]),
+    ("quantity", ["0", "-1", "-2"]),
+    ("total_amount", ["0.01", "1.00", "9999.00"]),
+    ("store_location", ["Atlantis", "Londn", "Store 404"]),
+]
+DIRTY_SEED = 7
+BROKEN_PER_WEEK = 60
+DUPLICATES_PER_WEEK = 25
+
+
+def write_dirty(clean, first_id):
+    """Write <week>_dirty.csv next to a clean weekly file: rows that each break one silver rule, plus exact
+    copies of clean rows. Silver rejects all of them, so the clean totals do not change."""
+    with clean.open(newline="") as f:
+        sample = random.sample(list(csv.DictReader(f)), BROKEN_PER_WEEK + DUPLICATES_PER_WEEK)
+    for i, row in enumerate(sample[:BROKEN_PER_WEEK]):
+        column, values = DEFECTS[i % len(DEFECTS)]
+        row["transaction_id"] = f"SDX{first_id + i:06d}"
+        row[column] = values[i // len(DEFECTS) % len(values)]
+    random.shuffle(sample)
+    with clean.with_name(f"{clean.stem}_dirty.csv").open("w", newline="") as f:
+        out = csv.DictWriter(f, FIELDS)
+        out.writeheader()
+        out.writerows(sample)
+
+
 def main():
     random.seed(42)
     OUT.mkdir(exist_ok=True)
@@ -148,6 +178,10 @@ def main():
         out.writerow(["store_location", "longitude", "latitude", "region"])
         for city, (lon, lat, _) in CITIES.items():
             out.writerow([city, lon, lat, region_of(lon, lat)])
+    random.seed(DIRTY_SEED)
+    for w in range(WEEKS):
+        week = START + dt.timedelta(weeks=w)
+        write_dirty(OUT / f"synthetic_transactions_{week:%Y_%m_%d}.csv", first_id=1 + w * BROKEN_PER_WEEK)
     print(f"wrote {n} rows across {WEEKS} weeks and {len(CITIES)} stores to {OUT}")
 
 
