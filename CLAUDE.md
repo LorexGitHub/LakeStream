@@ -12,7 +12,7 @@ Databricks data engineering project: S3 sample data, a bronze/silver/gold SQL pi
 Commands:
 
 1. `python synthetic/generate.py`: writes weekly CSVs and `stores.csv` to `synthetic/`.
-2. Upload to `/Volumes/workspace/default/lakestream/pulse/`, then run `pipelines/lakestream_pulse.sql` in a SQL warehouse.
+2. Upload to `/Volumes/workspace/default/lakestream/pulse/`, then `databricks bundle deploy -t dev` and `databricks bundle run lakestream_pulse -t dev`.
 3. `python pulse/build.py`: needs the Databricks CLI login; open `pulse/index.html`.
 4. `pip install --group dev`, then the offline CI gates: `ruff check .`, `ruff format --check .`, `python ci/strict.py`, `coverage run -m pytest`. After fixing strict violations, `python ci/strict.py --update` lowers the baseline; it may never grow.
 
