@@ -1,4 +1,5 @@
--- Fact revenue, orders and units add up to silver and to the hand-counted fixture total (126.00).
+-- Fact revenue, orders and units add up to silver and to the hand-counted fixture total (126.00), and the fact has
+-- one row per date x store x product x payment method.
 -- Returns one row per measure that differs.
 WITH silver AS (
     SELECT
@@ -42,4 +43,11 @@ SELECT
     126.00,
     fact.revenue
 FROM fact
-WHERE fact.revenue <> 126.00;
+WHERE fact.revenue <> 126.00
+UNION ALL
+SELECT
+    'duplicate_grain_rows',
+    0,
+    count(*) - count(DISTINCT sale_date, store_location, product_id, payment_method)
+FROM gold_pulse_sales_fact
+HAVING count(*) <> count(DISTINCT sale_date, store_location, product_id, payment_method);

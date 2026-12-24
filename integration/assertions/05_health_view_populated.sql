@@ -1,4 +1,5 @@
--- gold_pipeline_health exists and reports the fixture run: counts, files, a completed update.
+-- gold_pipeline_health exists and reports the fixture run: counts, files, a completed update,
+-- with one row per metric and no NULL values.
 -- Returns one row per metric that is missing, NULL or wrong. (Dropped-row metrics are cumulative over the
 -- event log, so they are not pinned here.)
 WITH expected AS (
@@ -24,4 +25,12 @@ SELECT
     count(*)
 FROM gold_pipeline_health
 WHERE metric LIKE 'dropped_rows.%'
-HAVING count(*) = 0;
+HAVING count(*) = 0
+UNION ALL
+SELECT
+    metric,
+    1.0,
+    count(*)
+FROM gold_pipeline_health
+GROUP BY metric
+HAVING count(*) > 1 OR count(metric_value) = 0;
