@@ -6,6 +6,10 @@ variables:
     default: workspace
   schema:
     default: default
+  warehouse_id:
+    description: SQL warehouse the dashboard runs on (the free-edition 2X-Small starter)
+    lookup:
+      warehouse: Serverless Starter Warehouse
 
 resources:
   pipelines:
@@ -49,6 +53,16 @@ resources:
             environment_version: "3"
             dependencies:
               - boto3
+
+  dashboards:
+    store_atlas:
+      display_name: Store Atlas
+      file_path: dashboards/store_atlas.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${var.schema}
+      # gold_pipeline_health reads the pipeline event log, which only the pipeline owner may query.
+      embed_credentials: true
 
 targets:
   dev:
