@@ -90,5 +90,5 @@ jobs:
           exit 1
       - name: dryer (fails on any duplicate pair at 0.8)
         run: |
-          ../ub/bin/python -m dryer --threshold 0.8 pulse synthetic ci assets tests | tee dryer.log
+          ../ub/bin/python -m dryer --threshold 0.8 pulse showcase synthetic ci assets tests | tee dryer.log
           grep -q "No duplicate candidates found" dryer.log

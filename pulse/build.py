@@ -35,14 +35,14 @@ def default_warehouse():
     return (running or warehouses)[0]["id"]
 
 
-def fetch_rows(warehouse):
+def fetch_rows(warehouse, statement=QUERY):
     res = databricks(
         "api",
         "post",
         "/api/2.0/sql/statements",
         body={
             "warehouse_id": warehouse,
-            "statement": QUERY,
+            "statement": statement,
             "wait_timeout": "50s",
             "disposition": "INLINE",
             "format": "JSON_ARRAY",
