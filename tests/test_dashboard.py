@@ -58,6 +58,12 @@ def test_health_datasets_use_metrics_the_view_produces():
         assert f"'{metric}' AS metric" in HEALTH_SQL
 
 
+def test_health_tiles_do_not_use_two_argument_if():
+    # Databricks requires if(cond, a, b); the two-argument form fails when the dataset loads.
+    health = "".join(next(d for d in DASHBOARD["datasets"] if d["name"] == "health")["queryLines"])
+    assert not re.search(r"\bif\([^,()]*,[^,()]*\)", health)
+
+
 def test_bundle_deploys_the_dashboard_on_the_warehouse_variable():
     bundle = (ROOT / "databricks.yml").read_text()
     assert "file_path: dashboards/store_atlas.lvdash.json" in bundle

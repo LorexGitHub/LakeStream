@@ -15,11 +15,11 @@
       "displayName": "Pipeline health summary",
       "queryLines": [
         "SELECT\n",
-        "  max(if(metric = 'files_loaded', metric_value)) AS files_loaded,\n",
-        "  max(if(metric = 'rows_bronze', metric_value)) AS rows_bronze,\n",
-        "  max(if(metric = 'rows_silver', metric_value)) AS rows_silver,\n",
-        "  max(if(metric = 'rows_gold', metric_value)) AS rows_gold,\n",
-        "  max(if(metric = 'freshness_hours', metric_value)) AS freshness_hours\n",
+        "  max(metric_value) FILTER (WHERE metric = 'files_loaded') AS files_loaded,\n",
+        "  max(metric_value) FILTER (WHERE metric = 'rows_bronze') AS rows_bronze,\n",
+        "  max(metric_value) FILTER (WHERE metric = 'rows_silver') AS rows_silver,\n",
+        "  max(metric_value) FILTER (WHERE metric = 'rows_gold') AS rows_gold,\n",
+        "  max(metric_value) FILTER (WHERE metric = 'freshness_hours') AS freshness_hours\n",
         "FROM gold_pipeline_health"
       ]
     },
