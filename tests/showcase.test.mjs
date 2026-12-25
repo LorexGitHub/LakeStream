@@ -151,7 +151,7 @@ test("a replayed week ends on exactly the exported totals", async () => {
   assert.deepEqual(page.get("b-top_stores").children.map(c => [c.dataset.k, c.lastChild.textContent]), [["Paris", "€20"], ["Lima", "€10"]]);
   assert.deepEqual(["volume", "bronze", "silver", "gold"].map(label), ["week 1", "+5", "+3, 2 rejected", "+3"]);
   assert.equal(text("dashmeta"), "week 1 of 2");
-  assert.equal(page.context.scrollY, 800 * .92);
+  assert.equal(page.context.scrollY, 0);
 });
 
 test("totals move while rows are in the air", async () => {
@@ -196,7 +196,6 @@ test("+ stops after the last week and the arrow starts over", async () => {
 });
 
 test("clicking a store shows its totals, latest rows and last reject", async () => {
-  page.context.scrollY = 300;
   await play();
   await click(...await face("Paris"));
   const card = page.get("insp-body").innerHTML;
@@ -285,13 +284,85 @@ test("scrolling past the globe closes the card and frees the page for clicks", a
   assert.equal(page.read("zoom"), zoom);
 });
 
-test("only ctrl+wheel zooms the globe", () => {
-  pointer("wheel", 0, 0, {ctrlKey: false, deltaY: -1});
+/** Scroll over the globe and say whether the page was kept from scrolling. */
+function wheel(deltaY, extra) {
+  let held = false;
+  pointer("wheel", 600, 300, {deltaY, preventDefault() { held = true; }, ...extra});
+  return held;
+}
+
+test("scrolling zooms in and out within limits and never moves the page", async () => {
+  await page.advance(500);
+  assert.ok(wheel(-100));
+  await page.advance(1000);
+  const closer = page.read("zoom");
+  assert.ok(closer > 1.1 && closer < 1.4, `zoom was ${closer}`);
+  for (let i = 0; i < 40; i++) wheel(-100);
+  await page.advance(2000);
+  assert.ok(Math.abs(page.read("zoom") - 4) < .01);
+  for (let i = 0; i < 40; i++) wheel(100);
+  await page.advance(2000);
+  assert.ok(Math.abs(page.read("zoom") - .7) < .01);
+});
+
+test("trackpad steps, pinches and line-based wheels zoom at a similar rate", async () => {
+  await page.advance(500);
+  const factor = (delta, extra) => { page.read("zoom = zoomT = 1"); wheel(delta, extra); return page.read("zoomT"); };
+  const notch = factor(-100);
+  assert.ok(factor(-4) < 1.02);
+  assert.ok(factor(-4, {ctrlKey: true}) < notch);
+  assert.ok(factor(-100, {ctrlKey: true}) < 1.3);
+  assert.ok(Math.abs(factor(-3, {deltaMode: 1}) - notch) < .02);
+});
+
+test("scrolling out of a store closes its card and leaves from the current zoom", async () => {
+  await click(...await face("Paris"));
+  assert.ok(Math.abs(page.read("zoom") - 2.6) < .01);
+  wheel(-100);
+  assert.equal(page.read("insp.name"), "Paris");
+  await page.advance(1000);
+  const from = page.read("zoom");
+  wheel(100);
+  assert.equal(page.read("insp"), null);
+  await page.advance(50);
+  assert.ok(page.read("zoom") < from && page.read("zoom") > from * .9);
+  for (let i = 0; i < 6; i++) wheel(100);
+  await page.advance(2000);
+  assert.ok(page.read("zoom") < 1.2);
+});
+
+test("scrolling takes the zoom over from the flight to a store", async () => {
+  const [x, y] = await face("Paris");
+  pointer("pointerdown", x, y); pointer("pointerup", x, y);
+  await page.advance(500);
+  const from = page.read("zoom");
+  wheel(100);
+  await page.advance(2000);
+  assert.ok(page.read("zoom") < from, `${page.read("zoom")} is not below ${from}`);
+});
+
+test("the scroll that brings the page back to the globe does not zoom it", async () => {
+  page.listeners.scroll();
+  assert.ok(!wheel(-100));
+  await page.advance(150);
+  assert.ok(!wheel(-100));
+  await page.advance(250);
   assert.equal(page.read("zoom"), 1);
-  pointer("wheel", 0, 0, {ctrlKey: true, deltaY: -1});
-  assert.ok(page.read("zoom") > 1);
-  pointer("wheel", 0, 0, {ctrlKey: true, deltaY: 1});
-  assert.ok(page.read("zoom") < 1.08);
+  assert.ok(wheel(-100));
+});
+
+test("two fingers zoom the globe, and lifting them is not a click", async () => {
+  const [x, y] = await face("Paris"), finger = (type, id, px) => pointer(type, px, y, {pointerId: id, pointerType: "touch"});
+  finger("pointerdown", 1, x); finger("pointerdown", 2, x + 100);
+  finger("pointermove", 2, x + 200);
+  await page.advance(2000);
+  assert.ok(Math.abs(page.read("zoom") - 2) < .01);
+  finger("pointerup", 2, x + 200); finger("pointermove", 1, x + 1); finger("pointerup", 1, x);
+  assert.equal(page.read("insp"), null);
+  let held = 0;
+  const touch = n => page.get("globe").listeners.touchmove({touches: {length: n}, cancelable: true, preventDefault() { held++; }});
+  touch(1); assert.equal(held, 0);
+  touch(2); assert.equal(held, 1);
 });
 
 test("a phone gets the card without the leader line, and reduced motion stops the idle spin", async () => {
