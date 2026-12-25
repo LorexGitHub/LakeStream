@@ -13,7 +13,7 @@ const RAD = Math.PI / 180;
 function element(id) {
   const classes = new Set(), listeners = {};
   return {
-    id, listeners, style: {}, dataset: {}, children: [], textContent: "", innerHTML: "", hidden: false, disabled: false, clientWidth: 1200, clientHeight: 800,
+    id, listeners, style: {}, dataset: {}, children: [], textContent: "", innerHTML: "", hidden: false, disabled: false, clientWidth: 1200, clientHeight: 800, offsetWidth: 500, offsetHeight: 350,
     classList: {add: c => classes.add(c), remove: c => classes.delete(c), toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)), contains: c => classes.has(c)},
     addEventListener: (type, fn) => { listeners[type] = fn; },
     appendChild(child) { this.children.push(child); },
@@ -86,12 +86,12 @@ async function open({files = {}, still = false, width = 1200} = {}) {
   get("globe").getContext = () => canvas;
   get("tbl").tBodies = [element("tbody")];
   get("insp-body").children = [element("title"), element("stats")];
-  const nodes = {}, card = element("card");
+  const nodes = {};
   const clock = {now: 0};
   const context = vm.createContext({
     console, Promise, clock,
     document: {
-      getElementById: get, createElement: element, querySelectorAll: () => [card],
+      getElementById: get, createElement: element,
       querySelector: sel => { const n = (nodes[sel] ??= element(sel)); n.querySelector = () => (n.label ??= element("span")); return n; },
     },
     performance: {now: () => clock.now},
@@ -100,11 +100,9 @@ async function open({files = {}, still = false, width = 1200} = {}) {
     matchMedia: () => ({matches: still}),
     fetch: async path => ({ok: path in served, status: path in served ? 200 : 404, json: async () => served[path]}),
     addEventListener: (type, fn) => { listeners[type] = fn; },
-    IntersectionObserver: class { constructor(fn) { this.fn = fn; } observe(el) { this.fn([{isIntersecting: false, target: el}]); this.fn([{isIntersecting: true, target: el}]); } },
     d3: {geoOrthographic: orthographic, geoDistance, geoContains: (_, [lon, lat]) => Math.abs(lon) < 20 && Math.abs(lat) < 20},
     topojson: {feature: () => ({})},
-    innerWidth: width, innerHeight: 800, scrollY: 0, devicePixelRatio: 2,
-    scrollTo: ({top}) => { context.scrollY = top; },
+    innerWidth: width, innerHeight: 800, devicePixelRatio: 2,
   });
   const settle = async () => { for (let i = 0; i < 20; i++) await null; };
   const advance = async (ms, step = 50) => {
@@ -117,7 +115,7 @@ async function open({files = {}, still = false, width = 1200} = {}) {
   };
   vm.runInContext(SOURCE, context, {filename: APP.href});
   await settle();
-  page = {context, els, get, nodes, listeners, drawn, advance, clock, card, read: code => vm.runInContext(code, context)};
+  page = {context, els, get, nodes, listeners, drawn, advance, clock, read: code => vm.runInContext(code, context)};
   return page;
 }
 const text = id => page.get(id).textContent;
@@ -142,7 +140,7 @@ test("starts on the globe with the lineage counts and nothing replayed", async (
   assert.match(page.get("lineage").innerHTML, /pulse_transactions_validated<\/code><strong>4</);
   assert.match(page.get("lineage").innerHTML, /gold_pulse_rejects<\/code><strong>2</);
   assert.equal(text("k-bronze"), "0");
-  assert.ok(page.card.classList.contains("in"));
+  assert.ok(!page.get("data").classList.contains("open"));
 });
 
 test("a replayed week ends on exactly the exported totals", async () => {
@@ -151,7 +149,6 @@ test("a replayed week ends on exactly the exported totals", async () => {
   assert.deepEqual(page.get("b-top_stores").children.map(c => [c.dataset.k, c.lastChild.textContent]), [["Paris", "€20"], ["Lima", "€10"]]);
   assert.deepEqual(["volume", "bronze", "silver", "gold"].map(label), ["week 1", "+5", "+3, 2 rejected", "+3"]);
   assert.equal(text("dashmeta"), "week 1 of 2");
-  assert.equal(page.context.scrollY, 0);
 });
 
 test("totals move while rows are in the air", async () => {
@@ -214,21 +211,37 @@ test("an open card updates when the store's last row lands", async () => {
   assert.match(page.get("insp-body").innerHTML, /No rows have reached this store yet/);
   await play();
   assert.match(page.get("insp-body").innerHTML, /Sales<\/small><strong>2</);
-  assert.equal(page.context.scrollY, 0);
 });
 
-test("the arrow opens the details from the first visit and hides while a store is open", async () => {
-  const arrow = page.get("chev").classList;
-  assert.ok(arrow.contains("show"));
+test("the data button shows and hides the panel, and the globe moves into the space left", async () => {
+  const centre = () => page.read("[CX, CY]").map(Math.round), panel = page.get("data").classList;
+  await page.advance(3000);
+  assert.deepEqual([...centre()], [600, 335]);
+  page.get("toggle").onclick();
+  await page.advance(3000);
+  assert.ok(panel.contains("open"));
+  assert.equal(page.get("toggle").ariaExpanded, "true");
+  assert.deepEqual([...centre()], [850, 335]);   // the panel takes 500 of 1200 px
+  page.get("toggle").onclick();
+  await page.advance(3000);
+  assert.ok(!panel.contains("open"));
+  assert.deepEqual([...centre()], [600, 335]);
+});
+
+test("a store opened next to the panel sits between the panel and its card", async () => {
+  page.get("toggle").onclick();
   await click(...await face("Paris"));
-  assert.ok(!arrow.contains("show"));
-  page.listeners.keydown({key: "Escape"});
-  assert.ok(arrow.contains("show"));
-  page.get("chev").onclick();
-  assert.equal(page.context.scrollY, 800 * .92);
-  assert.ok(page.get("details").focused);
-  page.listeners.scroll();
-  assert.ok(!arrow.contains("show"));
+  await page.advance(2000);
+  const x = page.read("insp._x");
+  assert.ok(x > 500 && x < 1200 - 386, `x was ${x}`);
+  assert.ok(page.get("data").classList.contains("open"));
+});
+
+test("on a phone the panel takes space from the bottom, at once with reduced motion", async () => {
+  await open({width: 390, still: true});
+  page.get("toggle").onclick();
+  await page.advance(50);
+  assert.deepEqual([...page.read("[CX, CY]")], [600, 160]);
 });
 
 test("a click on the empty globe or a drag closes the card", async () => {
@@ -272,18 +285,7 @@ test("overlapping labels show only the store with more revenue", async () => {
   assert.ok(labels.includes("Paris") && !labels.includes("Versailles"), labels.join());
 });
 
-test("scrolling past the globe closes the card and frees the page for clicks", async () => {
-  await click(...await face("Paris"));
-  page.context.scrollY = 700;
-  page.listeners.scroll();
-  assert.equal(page.read("insp"), null);
-  assert.equal(page.get("globe").style.pointerEvents, "none");
-  const zoom = page.read("zoom");
-  pointer("wheel", 0, 0, {ctrlKey: true, deltaY: -1});
-  assert.equal(page.read("zoom"), zoom);
-});
-
-/** Scroll over the globe and say whether the page was kept from scrolling. */
+/** Turn the wheel over the globe and say whether the browser was kept from acting on it. */
 function wheel(deltaY, extra) {
   let held = false;
   pointer("wheel", 600, 300, {deltaY, preventDefault() { held = true; }, ...extra});
@@ -340,16 +342,6 @@ test("scrolling takes the zoom over from the flight to a store", async () => {
   assert.ok(page.read("zoom") < from, `${page.read("zoom")} is not below ${from}`);
 });
 
-test("the scroll that brings the page back to the globe does not zoom it", async () => {
-  page.listeners.scroll();
-  assert.ok(!wheel(-100));
-  await page.advance(150);
-  assert.ok(!wheel(-100));
-  await page.advance(250);
-  assert.equal(page.read("zoom"), 1);
-  assert.ok(wheel(-100));
-});
-
 test("two fingers zoom the globe, and lifting them is not a click", async () => {
   const [x, y] = await face("Paris"), finger = (type, id, px) => pointer(type, px, y, {pointerId: id, pointerType: "touch"});
   finger("pointerdown", 1, x); finger("pointerdown", 2, x + 100);
@@ -358,10 +350,6 @@ test("two fingers zoom the globe, and lifting them is not a click", async () => 
   assert.ok(Math.abs(page.read("zoom") - 2) < .01);
   finger("pointerup", 2, x + 200); finger("pointermove", 1, x + 1); finger("pointerup", 1, x);
   assert.equal(page.read("insp"), null);
-  let held = 0;
-  const touch = n => page.get("globe").listeners.touchmove({touches: {length: n}, cancelable: true, preventDefault() { held++; }});
-  touch(1); assert.equal(held, 0);
-  touch(2); assert.equal(held, 1);
 });
 
 test("a phone gets the card without the leader line, and reduced motion stops the idle spin", async () => {
