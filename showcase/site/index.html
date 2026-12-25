@@ -15,7 +15,7 @@
 <div class="hero"></div>
 <main class="content">
   <div class="grid2">
-    <section class="card" id="details" tabindex="-1"><h2>Raw rows <small id="tablemeta">press + to replay the first week</small></h2>
+    <section class="card" id="details" tabindex="-1"><h2>Raw rows <small id="tablemeta">press + or play to replay the first week</small></h2>
       <div class="tablewrap"><table id="tbl"><thead><tr><th>transaction_id</th><th>date</th><th>qty</th><th>total</th><th>store</th><th>silver</th></tr></thead><tbody></tbody></table></div>
     </section>
     <section class="card"><h2>Pipeline <small id="pipemeta"></small></h2>
@@ -51,6 +51,9 @@
 
 <button class="chev" id="chev" title="Show the rows, pipeline and dashboard" aria-label="Show the rows, pipeline and dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <button class="gen" id="go" title="Replay the next week" aria-label="Replay the next week" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="side play" id="play" title="Play the weeks live" aria-label="Play the weeks live" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on-pause" d="M8 5l11 7-11 7z"/><path class="on-play" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<div class="live" id="live" hidden><span id="clock"></span>
+  <fieldset id="speeds" aria-label="Playback speed"><label><input type="radio" name="speed" value="1" autocomplete="off" checked><span>1×</span></label><label><input type="radio" name="speed" value="2" autocomplete="off"><span>2×</span></label><label><input type="radio" name="speed" value="5" autocomplete="off"><span>5×</span></label><label><input type="radio" name="speed" value="10" autocomplete="off"><span>10×</span></label></fieldset></div>
 <button class="side" id="restart" title="Start over from the first week" aria-label="Start over from the first week" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
 <aside class="insp" id="insp" aria-label="Store details"><button class="x" id="inspx" aria-label="Close">×</button><div id="insp-body"></div></aside>
 

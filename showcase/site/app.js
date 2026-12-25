@@ -12,12 +12,13 @@ const REASONS = {
 };
 const EMPTY = {layers: {}, revenue: 0, regions: [], categories: [], top_stores: [], reasons: [], stores: {}};
 const BLANK_STORE = {h: 0, hot: -1e9, pop: -1e9, due: 0, got: 0, before: null, now: null, lastReject: null, seen: false};
-const FLY = 2600, STILL = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const FLY = 2600;                                  // + launches a whole week within this many ms
+const WEEK_MS = 30000, REAL_WEEK = 7 * 864e5;      // live play shows a week in this many ms at 1×
+const STILL = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const count = n => Math.round(n).toLocaleString("en-US");
 const money = n => "€" + count(n);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const orNull = s => s === null ? `<span class="null">null</span>` : esc(s);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function getJson(path) {
   const res = await fetch(path);
   if (!res.ok) throw new Error(`${path}: ${res.status}`);
@@ -27,11 +28,29 @@ async function getJson(path) {
 // ---------- replay state ----------
 let STORES = [], byName = {}, FILES = [], maxRevenue = 1;
 let prev = EMPTY, next = EMPTY;   // snapshots before and after the week being replayed
-let week = 0, landed = 0, launched = 0, busy = false, dirty = true, allLanded = () => {};
+let week = 0, landed = 0, launched = 0, dirty = true, allLanded = () => {};
+let phase = "idle";               // idle, step (+ replays one week), play or pause (live)
+let live = false, speed = 1, loading = false, session = 0;
 const mix = (a, b) => a + (b - a) * (launched ? landed / launched : 1);
 const added = (batch, layer) => (batch.layers[layer] || [0, 0])[0];
 const total = (batch, layer) => (batch.layers[layer] || [0, 0])[1];
 const asRow = ([id, ts, product, qty, amount, store, known, reason]) => ({id, ts, product, qty, amount, store, known, reason});
+
+// ---------- replay clock ----------
+// Flights, pipeline stages and the date all read this clock, so pause and speed reach them together.
+let replayNow = 0, frameAt = 0, weekStart = 0, waiters = [];
+const until = at => new Promise(wake => waiters.push({at, wake}));
+const sleep = ms => until(replayNow + ms);
+function tick(now) {
+  const elapsed = Math.min(100, now - frameAt);   // a background tab gets no frames; do not catch up on return
+  frameAt = now;
+  if (phase !== "pause" && !loading) replayNow += elapsed * (phase === "play" ? speed : 1);
+}
+function wakeWaiters() {
+  const due = waiters.filter(w => w.at <= replayNow);
+  waiters = waiters.filter(w => w.at > replayNow);
+  due.forEach(w => w.wake());
+}
 
 // ---------- dashboard ----------
 function bars(el, before, after, fmt) {
@@ -83,11 +102,21 @@ function renderLineage(tables) {
 }
 
 // ---------- replay one week ----------
-function setBusy(b) {
-  busy = b;
-  const end = week >= FILES.length;
-  $("go").disabled = b || end; $("go").classList.toggle("busy", b); $("go").classList.toggle("end", !b && end);
-  $("restart").disabled = b; $("restart").hidden = !week;
+const atEnd = () => week >= FILES.length;
+function setPhase(p) {
+  phase = p;
+  $("go").disabled = p !== "idle" || atEnd(); $("go").classList.toggle("busy", p === "step");
+  $("restart").disabled = p === "step"; $("restart").hidden = !week;
+  const button = $("play");
+  button.disabled = p === "step" || p === "idle" && atEnd(); button.classList.toggle("playing", p === "play");
+  button.title = button.ariaLabel = p === "play" ? "Pause" : "Play the weeks live";
+  $("live").hidden = !live;
+}
+// + sends the rows off evenly; live play sends each one at its own timestamp
+const evenly = (row, i, n) => i * FLY / n;
+function atTimestamp(row, i, n) {
+  const share = (Date.parse(row.ts?.replace(" ", "T") + "Z") - Date.parse(next.week)) / REAL_WEEK;
+  return WEEK_MS * (share >= 0 && share < 1 ? share : (i + .5) / n);   // a broken timestamp still gets a place in its week
 }
 function begin(batch) {
   const rows = batch.rows.map(asRow);
@@ -117,22 +146,58 @@ async function showStages(batch, rejectsFirst, done) {
   node("gold", "done", plus("events"));
   log(`gold_pulse_events ${plus("events")}, gold_pulse_sales_fact ${plus("fact_rows")}`);
 }
-async function run() {
-  if (busy || week >= FILES.length) return;
-  setBusy(true);
-  let batch;
-  try { batch = await getJson("data/" + FILES[week]); }
-  catch (e) { setBusy(false); $("tablemeta").textContent = `could not load the week (${e.message})`; return; }
-  week++; setBusy(true);
+function fetchWeek(i) {
+  const batch = i < FILES.length ? getJson("data/" + FILES[i]) : Promise.resolve();
+  batch.catch(() => {});   // reported when the week is played, not when it is fetched ahead
+  return batch;
+}
+async function loadWeek(ahead, mine) {
+  loading = true;
+  const batch = await ahead.catch(e => e);
+  if (mine !== session) return null;   // restarted while loading
+  loading = false;
+  if (!(batch instanceof Error)) return batch;
+  $("tablemeta").textContent = `could not load the week (${batch.message})`;
+  return null;
+}
+async function replayWeek(batch) {
+  week++; setPhase(phase);
   const {done, rejectsFirst} = begin(batch);
   await showStages(batch, rejectsFirst, done);
-  setBusy(false);
+  if (!live) return;
+  await until(weekStart + WEEK_MS);
+  weekStart += WEEK_MS;
+}
+// "step" replays one week, "play" goes on to the last one
+async function replay(mode) {
+  if (phase !== "idle" || atEnd()) return;
+  const mine = ++session;
+  live = mode === "play"; weekStart = replayNow; setPhase(mode);
+  let ahead = fetchWeek(week);
+  do {
+    const batch = await loadWeek(ahead, mine);
+    if (mine !== session) return;
+    if (!batch) break;
+    if (live) ahead = fetchWeek(week + 1);
+    await replayWeek(batch);
+  } while (live && !atEnd());
+  setPhase("idle");
+}
+function togglePlay() {
+  if (phase === "idle") replay("play");
+  else if (phase !== "step") setPhase(phase === "play" ? "pause" : "play");
 }
 function restart() {
-  if (busy) return;
-  uninspect(); week = landed = launched = 0; prev = next = EMPTY; $("log").innerHTML = "";
+  if (phase === "step") return;
+  uninspect(); session++; week = landed = launched = flights.length = 0; waiters = []; loading = false; prev = next = EMPTY; $("log").innerHTML = "";
   for (const st of STORES) Object.assign(st, BLANK_STORE, {latest: []});
-  run();
+  phase = "idle"; replay(live ? "play" : "step");
+}
+const DATE = new Intl.DateTimeFormat("en-GB", {timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"});
+function renderClock() {
+  if (!live || !next.week || phase === "idle") return;
+  const share = clamp01((replayNow - weekStart) / WEEK_MS);
+  $("clock").textContent = DATE.format(Date.parse(next.week) + Math.min(share * REAL_WEEK, REAL_WEEK - 6e4));
 }
 
 // ---------- globe ----------
@@ -169,10 +234,16 @@ const visible = st => d3.geoDistance([st.lon, st.lat], [-rot[0], -rot[1]]) < Mat
 const ease = k => 1 - Math.pow(1 - k, 3);
 const clamp01 = k => Math.min(1, Math.max(0, k));
 
-// every row leaves the button and flies toward its store; a row without a known store heads for the globe
+// every row leaves the pressed button and flies toward its store; a row without a known store heads for the globe
 function launch(rows) {
-  const b = $("go").getBoundingClientRect(), from = [b.left + b.width / 2, b.top + b.height / 2], now = performance.now();
-  rows.forEach((row, i) => flights.push({row, st: row.known ? byName[row.store] : null, from, t0: now + i * FLY / rows.length, dur: 900 + Math.random() * 300}));
+  const from = live ? weekStart : replayNow, end = live ? weekStart + WEEK_MS : Infinity, delay = live ? atTimestamp : evenly;
+  rows.forEach((row, i) => flights.push({row, st: row.known ? byName[row.store] : null, t0: from + delay(row, i, rows.length), end}));
+}
+function takeOff(f) {
+  const b = $(live ? "play" : "go").getBoundingClientRect(), rate = phase === "play" ? speed : 1;
+  f.from = [b.left + b.width / 2, b.top + b.height / 2];
+  // fast playback shortens a flight less than the clock, so it stays visible; it still lands within its week
+  f.dur = Math.min((900 + Math.random() * 300) * Math.sqrt(rate), f.end - f.t0);
 }
 function land(f) {
   const st = f.st;
@@ -261,7 +332,7 @@ function renderInspect(st) {
   let h = `<h3>${esc(st.name)}</h3><p class="where">${esc(st.region)} · ${deg(st.lat, "N", "S")}, ${deg(st.lon, "E", "W")}</p>
     <div class="stats">${stat("Sales", count(s.orders))}${stat("Revenue", money(s.revenue))}
     ${stat("Avg basket", s.orders ? "€" + s.basket.toFixed(2) : "–")}${stat("Rejected rows", count(s.rejected))}</div>`;
-  if (!st.now) h += `<p class="dim">No rows have reached this store yet. Press + to replay a week.</p>`;
+  if (!st.now) h += `<p class="dim">${st.got ? "Totals appear when the week's last row for this store lands." : "No rows have reached this store yet. Press + or play to replay a week."}</p>`;
   if (s.orders) h += salesHtml(s, st.latest);
   if (s.reasons) h += rejectsHtml(s.reasons, st.lastReject);
   $("insp-body").innerHTML = h;
@@ -333,8 +404,9 @@ function drawReject(f, k, R) {
 }
 // draws one row in flight and says whether it is still in the air
 function stepFlight(f, now, R) {
+  if (now < f.t0) return true;
+  if (!f.dur) takeOff(f);
   const k = (now - f.t0) / f.dur, [lands, ends] = f.row.reason ? [.55, 1.9] : [1, 1];
-  if (k < 0) return true;
   if (!f.counted && k >= lands) { f.counted = true; land(f); }
   if (k >= ends) return false;
   if (f.row.reason) drawReject(f, k, R); else dot(arcPoint(f, k, R), 2.6, "#fff", 1);
@@ -359,10 +431,12 @@ function drawLabels(shown, now) {
 }
 function frame() {
   const now = performance.now(), R = moveCamera(now);
+  tick(now);
   drawGlobe(R);
   const shown = drawStores(R, now);
   if (insp?.seen) drawReticle(insp, now);
-  drawFlights(R, now); drawLabels(shown, now); driveCard(now);
+  drawFlights(R, replayNow); drawLabels(shown, now); driveCard(now); renderClock();
+  wakeWaiters();
   if (dirty) { dirty = false; renderDash(); }
   requestAnimationFrame(frame);
 }
@@ -438,9 +512,15 @@ cv.addEventListener("wheel", e => {
 // touch-action still allows a vertical pan, which two spreading fingers would start
 for (const type of ["touchstart", "touchmove"]) cv.addEventListener(type, e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive: false});
 
-$("go").onclick = run; $("restart").onclick = restart; $("inspx").onclick = uninspect;
+$("go").onclick = () => replay("step"); $("play").onclick = togglePlay; $("restart").onclick = restart; $("inspx").onclick = uninspect;
 $("chev").onclick = () => { scrollTo({top: innerHeight * .92}); $("details").focus({preventScroll: true}); };   // the arrow hides, so focus moves on
-addEventListener("keydown", e => { if (e.key === "Escape") uninspect(); });
+$("speeds").onchange = e => { speed = Number(e.target.value); };
+function onKey(e) {
+  if (e.key === "Escape") uninspect();
+  if (e.key !== " " || e.repeat || e.target.closest?.("button, a, input:not(:checked)")) return;
+  e.preventDefault(); togglePlay();
+}
+addEventListener("keydown", onKey);
 
 // cards slide in as they scroll into view
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), {threshold: .1});
@@ -450,7 +530,7 @@ async function start() {
   const [topo, index] = await Promise.all([getJson("land.json"), getJson("data/index.json")]);
   STORES = index.stores.map(s => ({...s, ...BLANK_STORE, latest: []}));
   byName = Object.fromEntries(STORES.map(s => [s.name, s])); FILES = index.batches; maxRevenue = index.top_revenue;
-  renderLineage(index.tables); fillDots(topojson.feature(topo, topo.objects.land)); setBusy(false);
+  renderLineage(index.tables); fillDots(topojson.feature(topo, topo.objects.land)); setPhase("idle");
 }
 fit(); onScroll(); requestAnimationFrame(frame);   // a reload can restore a scrolled position
 start().catch(e => { $("tablemeta").textContent = `could not load the data (${e.message})`; });
