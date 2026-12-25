@@ -11,52 +11,42 @@ from PIL import Image
 
 OUT = pathlib.Path(__file__).parent
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-INK, DOT, RED, FG_LIGHT, FG_DARK = "#16181d", "#eceef2", "#e63b2e", "#16181d", "#eceef2"
-MASK = [
-    ".xxxxx...xx.xxxxx.",
-    "xxxxxx..xxxxxxxxxx",
-    ".xxxxx..xxxxxxxxx.",
-    "..xxx...xxxxxxxx..",
-    "...xx...xxxx.xx...",
-    "....xx..xxxx..x...",
-    "....xxx..xxx...x..",
-    "....xxx..xx...xxx.",
-    ".....x...x....xxx.",
-    ".....x............",
-]
-ICON_STORES = [(1, 9)]
-LOGO_STORES = [(1, 9), (2, 3), (3, 14), (7, 15)]
+TILE, EDGE_LINE, WHITE, RED = "#0a0a0a", "#333333", "#f2f2f2", "#ff5a4f"  # the globe page's own colours
+FG_LIGHT, FG_DARK = "#16181d", WHITE
+ARC = (13, 80), (10, 10), (53, 31)  # start, control and end point of the row that lands on the globe
+# (dots on the arc, radius of the first dot, radius added by the last one, radius of the rejected row)
+LOGO_DOTS = (9, 1.5, 3.4, 5.6)
+ICON_DOTS = (5, 2.4, 3.6, 6.6)  # fewer and larger, so a 16 px tab icon stays readable
 
 
-def tile(stores, x0=0, y0=0, size=100):
-    pad, cols, rows = 7, 18, 10
-    cell = (100 - 2 * pad) / cols
-    oy = 50 - rows * cell / 2
-    parts = [f'<rect width="100" height="100" rx="22" fill="{INK}" stroke="#3a3d45"/>']
-    for y, row in enumerate(MASK):
-        for x, c in enumerate(row):
-            store = (y, x) in stores
-            if c != "x" and not store:
-                continue
-            cx, cy = pad + x * cell + cell / 2, oy + y * cell + cell / 2
-            if store:
-                r = cell * 0.55
-                parts.append(
-                    f'<rect x="{cx - r:.2f}" y="{cy - r:.2f}" width="{2 * r:.2f}" height="{2 * r:.2f}" '
-                    f'rx="{r * 0.25:.2f}" fill="{RED}"/>'
-                )
-            else:
-                parts.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{cell * 0.36:.2f}" fill="{DOT}"/>')
-    s = size / 100
-    return f'<g transform="translate({x0} {y0}) scale({s})">{"".join(parts)}</g>'
+def dot(x, y, r, fill):
+    return f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="{fill}"/>'
 
 
-def word(x, y, fg, size=64):
+def tile(dots, x0=0, y0=0, size=100):
+    """One row flies onto the globe; the red one is rejected, as on the showcase page."""
+    n, first, growth, rejected = dots
+    parts = [
+        f'<rect x="0.5" y="0.5" width="99" height="99" rx="21.5" fill="{TILE}" stroke="{EDGE_LINE}"/>',
+        dot(57, 60, 25, WHITE),
+    ]
+    for i in range(n):
+        k = i / (n - 1)
+        x, y = ((1 - k) ** 2 * a + 2 * k * (1 - k) * b + k * k * c for a, b, c in zip(*ARC, strict=True))
+        parts.append(dot(x, y, first + k * growth, WHITE))
+    parts.append(dot(86, 23, rejected, RED))
+    return f'<g transform="translate({x0} {y0}) scale({size / 100})">{"".join(parts)}</g>'
+
+
+def word(x, y, fg, text="Store Atlas", size=64):
     return (
         f'<text x="{x}" y="{y}" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" '
-        f'font-size="{size}" letter-spacing="-1"><tspan fill="{fg}">Store</tspan> '
-        f'<tspan fill="{RED}">Atlas</tspan></text>'
+        f'font-size="{size}" letter-spacing="-1.5" fill="{fg}">{text}</text>'
     )
+
+
+def lockup(fg):
+    return svg(400, 130, tile(LOGO_DOTS, 5, 5, 120) + word(146, 60, fg, "Store", 56) + word(146, 114, fg, "Atlas", 56))
 
 
 def svg(w, h, body):
@@ -64,18 +54,10 @@ def svg(w, h, body):
 
 
 ASSETS = {
-    "icon.svg": svg(100, 100, tile(ICON_STORES)),
-    "logo.svg": svg(100, 100, tile(LOGO_STORES)),
-    "logo-full-light-bg.svg": svg(
-        440,
-        250,
-        tile(LOGO_STORES, 145, 10, 150) + word(220, 232, FG_LIGHT).replace("<text", '<text text-anchor="middle"'),
-    ),
-    "logo-full-dark-bg.svg": svg(
-        440,
-        250,
-        tile(LOGO_STORES, 145, 10, 150) + word(220, 232, FG_DARK).replace("<text", '<text text-anchor="middle"'),
-    ),
+    "icon.svg": svg(100, 100, tile(ICON_DOTS)),
+    "logo.svg": svg(100, 100, tile(LOGO_DOTS)),
+    "logo-full-light-bg.svg": lockup(FG_LIGHT),
+    "logo-full-dark-bg.svg": lockup(FG_DARK),
     "wordmark-light-bg.svg": svg(420, 90, word(0, 66, FG_LIGHT)),
     "wordmark-dark-bg.svg": svg(420, 90, word(0, 66, FG_DARK)),
 }
@@ -85,8 +67,8 @@ PNGS = {  # png name: (svg, width, height)
     "icon-192.png": ("icon.svg", 192, 192),
     "icon-32.png": ("icon.svg", 32, 32),
     "logo.png": ("logo.svg", 512, 512),
-    "logo-full-light-bg.png": ("logo-full-light-bg.svg", 880, 500),
-    "logo-full-dark-bg.png": ("logo-full-dark-bg.svg", 880, 500),
+    "logo-full-light-bg.png": ("logo-full-light-bg.svg", 800, 260),
+    "logo-full-dark-bg.png": ("logo-full-dark-bg.svg", 800, 260),
     "wordmark-light-bg.png": ("wordmark-light-bg.svg", 840, 180),
     "wordmark-dark-bg.png": ("wordmark-dark-bg.svg", 840, 180),
 }
