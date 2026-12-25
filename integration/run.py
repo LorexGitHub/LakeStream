@@ -11,8 +11,8 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "pulse"))
 
-from build import databricks, default_warehouse
 from load_next_week import run_sql
+from warehouse import databricks, default_warehouse
 
 HERE = pathlib.Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures" / "pulse"

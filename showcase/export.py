@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "pulse"))
 
-from build import default_warehouse, fetch_rows
+from warehouse import default_warehouse, fetch_rows
 
 DATA = pathlib.Path(__file__).resolve().parent / "site" / "data"
 TOP_STORES = 5

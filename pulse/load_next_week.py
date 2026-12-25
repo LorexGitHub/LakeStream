@@ -1,8 +1,8 @@
 """Upload the next synthetic week to the volume and refresh the Pulse tables.
 
 Shows incremental ingestion: each run adds one weekly file, and the bronze
-streaming table reads only that new file. Rebuild the map afterwards with
-python pulse/build.py.
+streaming table reads only that new file. Export the globe data afterwards with
+python showcase/export.py.
 
 Run:  python pulse/load_next_week.py           # load one more week
       python pulse/load_next_week.py --reset   # empty the volume folder and tables, start over
@@ -11,7 +11,7 @@ Run:  python pulse/load_next_week.py           # load one more week
 import argparse
 import pathlib
 
-from build import databricks, default_warehouse
+from warehouse import databricks, default_warehouse
 
 ROOT = pathlib.Path(__file__).parent.parent
 LOCAL = ROOT / "synthetic" / "transactions"
