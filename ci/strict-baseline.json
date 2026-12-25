@@ -11,8 +11,6 @@
   "pipelines/lakestream_pulse.sql|LT09": 5,
   "pipelines/lakestream_pulse.sql|ST06": 1,
   "pipelines/lakestream_pulse.sql|ST07": 1,
-  "pulse/build.py|S310": 1,
-  "pulse/build.py|S608": 1,
   "synthetic/generate.py|PLR2004": 9,
   "synthetic/generate.py|PTH123": 3,
   "synthetic/generate.py|S311": 8
