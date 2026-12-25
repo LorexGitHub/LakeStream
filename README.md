@@ -33,7 +33,7 @@ A live world map where every purchase pulses on its store, with World and per-co
 
 ## Showcase site
 
-A public page that opens on a dot-matrix globe: <https://lorexgithub.github.io/StoreAtlas/>. Each press of + replays one week of rows onto the stores, and rejected rows fall away in red. Click a store to inspect it, or scroll down for the raw rows, the pipeline, a dashboard and the table lineage.
+A public page that opens on a dot-matrix globe: <https://lorexgithub.github.io/StoreAtlas/>. Each press of + replays one week of rows onto the stores, and rejected rows fall away in red. Click a store to inspect it, scroll to zoom, or press the arrow for the raw rows, the pipeline, a dashboard and the table lineage.
 
 The site is static. It needs no token, warehouse or backend, and computes no totals itself:
 

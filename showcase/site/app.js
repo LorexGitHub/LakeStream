@@ -27,7 +27,7 @@ async function getJson(path) {
 // ---------- replay state ----------
 let STORES = [], byName = {}, FILES = [], maxRevenue = 1;
 let prev = EMPTY, next = EMPTY;   // snapshots before and after the week being replayed
-let week = 0, landed = 0, launched = 0, busy = false, revealed = false, dirty = true, allLanded = () => {};
+let week = 0, landed = 0, launched = 0, busy = false, dirty = true, allLanded = () => {};
 const mix = (a, b) => a + (b - a) * (launched ? landed / launched : 1);
 const added = (batch, layer) => (batch.layers[layer] || [0, 0])[0];
 const total = (batch, layer) => (batch.layers[layer] || [0, 0])[1];
@@ -117,12 +117,6 @@ async function showStages(batch, rejectsFirst, done) {
   node("gold", "done", plus("events"));
   log(`gold_pulse_events ${plus("events")}, gold_pulse_sales_fact ${plus("fact_rows")}`);
 }
-const showDetails = () => scrollTo({top: innerHeight * .92});
-function revealOnce() {
-  if (revealed || insp || scrollY >= innerHeight * .3) return;
-  revealed = true;
-  setTimeout(() => { if (!insp) showDetails(); }, 500);
-}
 async function run() {
   if (busy || week >= FILES.length) return;
   setBusy(true);
@@ -132,7 +126,7 @@ async function run() {
   week++; setBusy(true);
   const {done, rejectsFirst} = begin(batch);
   await showStages(batch, rejectsFirst, done);
-  setBusy(false); revealOnce();
+  setBusy(false);
 }
 function restart() {
   if (busy) return;
@@ -148,7 +142,7 @@ const proj = d3.geoOrthographic().clipAngle(90).precision(.4);
 const lifted = d3.geoOrthographic().clipAngle(null);
 const DOTS = [], flights = [];
 const t0 = performance.now();
-let rot = [60, -20, 0], zoom = 1, W = 0, H = 0, vel = [STILL ? 0 : -9, 0], dragging = false, idleAt = 0, hoverSt = null, last = null, downAt = null, scrollP = 0;
+let rot = [60, -20, 0], zoom = 1, zoomT = 1, W = 0, H = 0, vel = [STILL ? 0 : -9, 0], dragging = false, idleAt = 0, hoverSt = null, last = null, downAt = null, scrollP = 0, pagedAt = -1e9;
 
 function fillDots(land) {
   for (let lat = -58; lat <= 78; lat += 1.9) {
@@ -163,6 +157,7 @@ function fit() {
 function showChevron() { $("chev").classList.toggle("show", !insp && scrollP < .05); }
 addEventListener("resize", fit);
 function onScroll() {
+  pagedAt = performance.now();
   scrollP = Math.min(1, scrollY / (innerHeight * .85));
   cv.style.pointerEvents = scrollP > .5 ? "none" : "auto";
   if (scrollP > .5) uninspect();
@@ -240,9 +235,14 @@ function inspect(st) {
   insp = st; st.t0 = performance.now(); vel = [0, 0]; shiftT = wide() ? 1 : 0; tip.style.display = "none";
   camTo([-st.lon, -st.lat + (wide() ? 0 : 12)], 2.6, 1000); renderInspect(st); showChevron();
 }
+// closes the card and leaves the camera where it is; uninspect also flies back out to the whole globe
+function closeCard() {
+  if (!insp) return;
+  insp = tween = null; shiftT = 0; idleAt = performance.now() + 2500; showChevron();
+}
 function uninspect() {
   if (!insp) return;
-  insp = null; shiftT = 0; camTo([rot[0], -20], 1, 850); idleAt = performance.now() + 2500; showChevron();
+  closeCard(); camTo([rot[0], -20], 1, 850);
 }
 function salesHtml(s, latest) {
   const bar = ([k, v]) => `<div class="bar"><span>${esc(k)}</span><i><u style="width:${(v / s.categories[0][1] * 100).toFixed(1)}%"></u></i><span>${money(v)}</span></div>`;
@@ -270,17 +270,18 @@ function renderInspect(st) {
 // ---------- frame loop ----------
 function stepTween(now) {
   const k = Math.min(1, (now - tween.t0) / tween.dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-  rot = [tween.a[0] + tween.d[0] * e, tween.a[1] + tween.d[1] * e, 0]; zoom = tween.z0 + (tween.z1 - tween.z0) * e;
+  rot = [tween.a[0] + tween.d[0] * e, tween.a[1] + tween.d[1] * e, 0];
+  if (tween.z1) zoom = zoomT = tween.z0 + (tween.z1 - tween.z0) * e;
   if (k >= 1) tween = null;
 }
 function spin(now) {
   rot[0] += vel[0]; rot[1] = Math.max(-70, Math.min(70, rot[1] + vel[1])); vel[0] *= .95; vel[1] *= .9;
-  if (!STILL && now > idleAt && Math.abs(vel[0]) < .05) rot[0] += .06;
+  if (!STILL && now > idleAt && Math.abs(vel[0]) < .05) rot[0] += .06 / zoom;
 }
 function moveCamera(now) {
   if (tween) stepTween(now);
   else if (!dragging && !insp) spin(now);
-  shift += (shiftT - shift) * .07; focus += ((insp ? 1 : 0) - focus) * .08;
+  zoom += (zoomT - zoom) * .2; shift += (shiftT - shift) * .07; focus += ((insp ? 1 : 0) - focus) * .08;
   CX = W / 2 - shift * W * .16; CY = (H - 130) / 2;
   const intro = STILL ? 1 : ease(clamp01((now - t0) / 1800));
   const R = Math.min(W * .46, (H - 210) / 2) * zoom * (.55 + .45 * intro) * (1 - .18 * scrollP);
@@ -377,41 +378,68 @@ function nearest(e, reach) {
   return hit;
 }
 const isClick = e => Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 5;
-function endDrag() { dragging = false; idleAt = performance.now() + 3000; cv.classList.remove("grab"); }
+const pointers = new Map();   // the fingers or buttons that are down
+let pinch = null;             // the finger distance and the zoom when the second finger came down
+const spread = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; };
+function zoomTo(z) {
+  if (z < zoomT) closeCard();
+  if (tween) tween.z1 = 0;   // keep turning to the store, but the hand decides the zoom
+  zoomT = Math.max(.7, Math.min(4, z)); idleAt = performance.now() + 3000;
+}
+// a mouse notch is about 100 px; a trackpad pinch arrives as ctrl+wheel with much smaller steps
+function wheelPixels(e) {
+  const px = e.deltaY * (e.deltaMode ? 33 : 1) * (e.ctrlKey ? 8 : 1);
+  return Math.max(-120, Math.min(120, px));
+}
+function drag(e) {
+  if (last === downAt && isClick(e)) return;
+  const k = .3 / zoom, dx = (e.clientX - last[0]) * k, dy = (e.clientY - last[1]) * k;
+  last = [e.clientX, e.clientY]; closeCard(); tween = null;
+  rot[0] += dx; rot[1] = Math.max(-70, Math.min(70, rot[1] - dy)); vel = [dx * .7, -dy * .7];
+}
+function showTip(st, e) {
+  const {orders, revenue} = {orders: 0, revenue: 0, ...st.now};
+  tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 190) + "px"; tip.style.top = e.clientY + 12 + "px";
+  tip.innerHTML = `<b>${esc(st.name)}</b>, ${esc(st.region)}<br>${count(orders)} sales, ${money(revenue)}`;
+}
+function hover(e) {
+  hoverSt = nearest(e, 14); cv.style.cursor = hoverSt ? "pointer" : "";
+  if (hoverSt && !insp) showTip(hoverSt, e); else tip.style.display = "none";
+}
+function endDrag(e) {
+  pointers.delete(e.pointerId); pinch = null; dragging = false; idleAt = performance.now() + 3000; cv.classList.remove("grab");
+}
 cv.addEventListener("pointerdown", e => {
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size > 1) { dragging = false; pinch = {spread: spread(), zoom: zoomT}; return; }
   dragging = true; downAt = last = [e.clientX, e.clientY]; vel = [0, 0]; cv.setPointerCapture(e.pointerId); cv.classList.add("grab");
 });
 cv.addEventListener("pointermove", e => {
-  if (dragging) {
-    if (last === downAt && isClick(e)) return;
-    const k = .3 / zoom, dx = (e.clientX - last[0]) * k, dy = (e.clientY - last[1]) * k;
-    last = [e.clientX, e.clientY]; uninspect(); tween = null;
-    rot[0] += dx; rot[1] = Math.max(-70, Math.min(70, rot[1] - dy)); vel = [dx * .7, -dy * .7];
-    return;
-  }
-  hoverSt = nearest(e, 14); cv.style.cursor = hoverSt ? "pointer" : "";
-  tip.style.display = hoverSt && !insp ? "block" : "none";
-  if (hoverSt && !insp) {
-    tip.style.left = Math.min(e.clientX + 14, innerWidth - 190) + "px"; tip.style.top = e.clientY + 12 + "px";
-    tip.innerHTML = `<b>${esc(hoverSt.name)}</b>, ${esc(hoverSt.region)}<br>${count(hoverSt.now?.orders || 0)} sales, ${money(hoverSt.now?.revenue || 0)}`;
-  }
+  if (pointers.has(e.pointerId)) pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch) zoomTo(pinch.zoom * spread() / pinch.spread);
+  else if (dragging) drag(e);
+  else if (!pointers.size) hover(e);
 });
 cv.addEventListener("pointerup", e => {
-  if (isClick(e)) {
+  if (dragging && isClick(e)) {
     const hit = nearest(e, e.pointerType === "touch" ? 26 : 16);
     if (!hit) uninspect(); else if (hit !== insp) inspect(hit);
   }
-  endDrag();
+  endDrag(e);
 });
 cv.addEventListener("pointercancel", endDrag);   // the browser took a vertical swipe over for scrolling
 cv.addEventListener("pointerleave", () => { hoverSt = null; tip.style.display = "none"; });
 cv.addEventListener("wheel", e => {
-  if (scrollP > .05 || !e.ctrlKey) return;
-  e.preventDefault(); zoom = Math.max(.7, Math.min(2.6, zoom * (e.deltaY < 0 ? 1.08 : .93))); idleAt = performance.now() + 3000;
+  const now = performance.now();
+  if (scrollY >= 1) return;
+  if (now - pagedAt < 200) { pagedAt = now; return; }   // still the gesture that scrolled the page back up here
+  e.preventDefault(); zoomTo(zoomT * Math.exp(-wheelPixels(e) * .002));
 }, {passive: false});
+// touch-action still allows a vertical pan, which two spreading fingers would start
+for (const type of ["touchstart", "touchmove"]) cv.addEventListener(type, e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive: false});
 
 $("go").onclick = run; $("restart").onclick = restart; $("inspx").onclick = uninspect;
-$("chev").onclick = () => { showDetails(); $("details").focus({preventScroll: true}); };   // the arrow hides, so focus moves on
+$("chev").onclick = () => { scrollTo({top: innerHeight * .92}); $("details").focus({preventScroll: true}); };   // the arrow hides, so focus moves on
 addEventListener("keydown", e => { if (e.key === "Escape") uninspect(); });
 
 // cards slide in as they scroll into view
