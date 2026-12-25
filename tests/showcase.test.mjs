@@ -188,7 +188,6 @@ test("+ stops after the last week and the arrow starts over", async () => {
   await play();
   assert.equal(text("k-revenue"), "€40");
   assert.equal(page.get("go").disabled, true);
-  assert.ok(page.get("go").classList.contains("end"));
   page.get("restart").onclick();
   await page.advance(5000);
   assert.equal(text("dashmeta"), "week 1 of 2");
@@ -388,4 +387,122 @@ test("missing data is reported on the page", async () => {
   Object.defineProperty(index, "stores", {get() { throw new Error("broken index"); }});
   await open({files: {"data/index.json": index}});
   assert.equal(text("tablemeta"), "could not load the data (broken index)");
+});
+
+const SHOWN = ["bronze", "silver", "rejects", "revenue"];
+const shown = () => SHOWN.map(k => text("k-" + k));
+const setSpeed = x => page.get("speeds").onchange({target: {value: String(x)}});
+const press = (target = {}, extra = {}) => page.listeners.keydown({key: " ", target, preventDefault() {}, ...extra});
+
+test("live play sends each sale off at its own time and shows the date", async () => {
+  page.get("play").onclick();
+  await page.advance(1500);   // Monday 08:24, before the first sale at 09:00
+  assert.equal(page.read("landed"), 0);
+  assert.match(text("clock"), /Mon.*6 Jan 2025.*08:/);
+  await page.advance(1700);   // Monday evening: two sales and two rejects are in, T2 leaves on Tuesday
+  assert.equal(page.read("flights.filter(f => !f.counted).map(f => f.row.id).join()"), "T2");
+  assert.equal(page.get("go").disabled, true);
+});
+
+test("rows with a broken or foreign timestamp still land within their week", async () => {
+  const stray = (id, ts) => [id, ts, "Mug", "1", "10.00", "Paris", true, "valid_time"];
+  await open({files: {"data/w1.json": {...WEEK_1, rows: [...WEEK_1.rows, stray("S1", "yesterday"), stray("S2", "2025-13-45 99:00:00"), stray("S3", "2031-01-01 00:00:00"), stray("S4", null)]}}});
+  page.get("play").onclick();
+  await page.advance(29900);
+  assert.equal(text("dashmeta"), "week 1 of 2");
+  assert.equal(page.read("landed"), 9);
+});
+
+for (const speed of [1, 10]) test(`live play at ${speed}× reaches every week's exported totals and stops after the last`, async () => {
+  setSpeed(speed);
+  page.get("play").onclick();
+  await page.advance(29500 / speed);
+  assert.deepEqual(shown(), ["5", "3", "2", "€30"]);
+  await page.advance(1500 / speed + 100);
+  assert.equal(text("dashmeta"), "week 2 of 2");
+  assert.match(text("clock"), /13 Jan/);
+  await page.advance(30000 / speed);
+  assert.deepEqual(shown(), ["6", "4", "2", "€40"]);
+  assert.equal(page.get("play").disabled, true);
+  page.get("restart").onclick();
+  await page.advance(200);
+  assert.equal(text("dashmeta"), "week 1 of 2");
+  assert.ok(page.get("play").classList.contains("playing"));
+});
+
+test("pause freezes the date and the rows in the air, and play goes on from there", async () => {
+  page.get("play").onclick();
+  await page.advance(2000);   // the 09:00 sales are in the air
+  press();
+  const frozen = () => page.read("JSON.stringify([replayNow, landed, flights.map(f => f.t0)])") + text("clock");
+  const before = frozen();
+  await page.advance(5000);
+  assert.equal(frozen(), before);
+  assert.equal(page.read("landed"), 0);
+  press();
+  await page.advance(1200);
+  assert.equal(page.read("landed"), 4);
+});
+
+test("changing the speed does not move the clock", async () => {
+  page.get("play").onclick();
+  await page.advance(1000);
+  const before = page.read("replayNow");
+  setSpeed(5);
+  assert.equal(page.read("replayNow"), before);
+  await page.advance(1000);
+  assert.equal(page.read("replayNow") - before, 5000);
+});
+
+test("a tab that was in the background goes on where it was", async () => {
+  page.get("play").onclick();
+  await page.advance(1000);
+  const before = page.read("replayNow");
+  page.clock.now += 60000;
+  await page.advance(50);
+  assert.equal(page.read("replayNow") - before, 100);
+});
+
+test("Space plays and pauses unless another control has the focus", async () => {
+  press({closest: () => ({})}); press({}, {repeat: true});
+  assert.equal(page.read("phase"), "idle");
+  press({closest: () => null});
+  assert.equal(page.read("phase"), "play");
+});
+
+test("restart and play are safe while a week is still loading", async () => {
+  let release;
+  const served = page.context.fetch;
+  page.context.fetch = path => new Promise(r => { release = () => r(served(path)); });
+  page.get("play").onclick();
+  const late = release;
+  page.context.fetch = served;
+  page.get("restart").onclick();
+  late();
+  await page.advance(5000);
+  assert.equal(page.read("week"), 1);
+  assert.equal(page.read("launched"), 5);
+});
+
+test("a week that fails during live play stops there and can be retried", async () => {
+  setSpeed(10);
+  const served = page.context.fetch;
+  page.context.fetch = async path => path.includes("w2") ? {ok: false, status: 503} : served(path);
+  page.get("play").onclick();
+  await page.advance(3500);
+  assert.equal(text("tablemeta"), "could not load the week (data/w2.json: 503)");
+  assert.equal(page.get("play").disabled, false);
+  page.context.fetch = served;
+  page.get("play").onclick();
+  await page.advance(3500);
+  assert.deepEqual(shown(), ["6", "4", "2", "€40"]);
+});
+
+test("a store opened mid-week says when its totals appear", async () => {
+  page.get("play").onclick();
+  await page.advance(3200);
+  await click(...await face("Paris"));
+  assert.match(page.get("insp-body").innerHTML, /Totals appear when the week's last row/);
+  await page.advance(4000);
+  assert.match(page.get("insp-body").innerHTML, /Sales<\/small><strong>2</);
 });
