@@ -397,13 +397,14 @@ function drag(e) {
   last = [e.clientX, e.clientY]; closeCard(); tween = null;
   rot[0] += dx; rot[1] = Math.max(-70, Math.min(70, rot[1] - dy)); vel = [dx * .7, -dy * .7];
 }
+function showTip(st, e) {
+  const {orders, revenue} = {orders: 0, revenue: 0, ...st.now};
+  tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 190) + "px"; tip.style.top = e.clientY + 12 + "px";
+  tip.innerHTML = `<b>${esc(st.name)}</b>, ${esc(st.region)}<br>${count(orders)} sales, ${money(revenue)}`;
+}
 function hover(e) {
   hoverSt = nearest(e, 14); cv.style.cursor = hoverSt ? "pointer" : "";
-  tip.style.display = hoverSt && !insp ? "block" : "none";
-  if (hoverSt && !insp) {
-    tip.style.left = Math.min(e.clientX + 14, innerWidth - 190) + "px"; tip.style.top = e.clientY + 12 + "px";
-    tip.innerHTML = `<b>${esc(hoverSt.name)}</b>, ${esc(hoverSt.region)}<br>${count(hoverSt.now?.orders || 0)} sales, ${money(hoverSt.now?.revenue || 0)}`;
-  }
+  if (hoverSt && !insp) showTip(hoverSt, e); else tip.style.display = "none";
 }
 function endDrag(e) {
   pointers.delete(e.pointerId); pinch = null; dragging = false; idleAt = performance.now() + 3000; cv.classList.remove("grab");
