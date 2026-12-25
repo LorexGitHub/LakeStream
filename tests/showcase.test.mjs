@@ -18,7 +18,7 @@ function element(id) {
     addEventListener: (type, fn) => { listeners[type] = fn; },
     appendChild(child) { this.children.push(child); },
     getBoundingClientRect: () => ({left: 600, top: 700, width: 64, height: 64}),
-    setPointerCapture() {},
+    setPointerCapture() {}, focus() { this.focused = true; },
   };
 }
 // the bars are the only markup the page reads back
@@ -217,6 +217,20 @@ test("an open card updates when the store's last row lands", async () => {
   await play();
   assert.match(page.get("insp-body").innerHTML, /Sales<\/small><strong>2</);
   assert.equal(page.context.scrollY, 0);
+});
+
+test("the arrow opens the details from the first visit and hides while a store is open", async () => {
+  const arrow = page.get("chev").classList;
+  assert.ok(arrow.contains("show"));
+  await click(...await face("Paris"));
+  assert.ok(!arrow.contains("show"));
+  page.listeners.keydown({key: "Escape"});
+  assert.ok(arrow.contains("show"));
+  page.get("chev").onclick();
+  assert.equal(page.context.scrollY, 800 * .92);
+  assert.ok(page.get("details").focused);
+  page.listeners.scroll();
+  assert.ok(!arrow.contains("show"));
 });
 
 test("a click on the empty globe or a drag closes the card", async () => {

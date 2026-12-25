@@ -117,10 +117,11 @@ async function showStages(batch, rejectsFirst, done) {
   node("gold", "done", plus("events"));
   log(`gold_pulse_events ${plus("events")}, gold_pulse_sales_fact ${plus("fact_rows")}`);
 }
+const showDetails = () => scrollTo({top: innerHeight * .92});
 function revealOnce() {
   if (revealed || insp || scrollY >= innerHeight * .3) return;
   revealed = true;
-  setTimeout(() => { if (!insp) scrollTo({top: innerHeight * .92}); }, 500);
+  setTimeout(() => { if (!insp) showDetails(); }, 500);
 }
 async function run() {
   if (busy || week >= FILES.length) return;
@@ -131,7 +132,7 @@ async function run() {
   week++; setBusy(true);
   const {done, rejectsFirst} = begin(batch);
   await showStages(batch, rejectsFirst, done);
-  setBusy(false); showChevron(); revealOnce();
+  setBusy(false); revealOnce();
 }
 function restart() {
   if (busy) return;
@@ -159,7 +160,7 @@ function fit() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-function showChevron() { $("chev").classList.toggle("show", week > 0 && !busy && !insp && scrollP < .05); }
+function showChevron() { $("chev").classList.toggle("show", !insp && scrollP < .05); }
 addEventListener("resize", fit);
 function onScroll() {
   scrollP = Math.min(1, scrollY / (innerHeight * .85));
@@ -410,6 +411,7 @@ cv.addEventListener("wheel", e => {
 }, {passive: false});
 
 $("go").onclick = run; $("restart").onclick = restart; $("inspx").onclick = uninspect;
+$("chev").onclick = () => { showDetails(); $("details").focus({preventScroll: true}); };   // the arrow hides, so focus moves on
 addEventListener("keydown", e => { if (e.key === "Escape") uninspect(); });
 
 // cards slide in as they scroll into view

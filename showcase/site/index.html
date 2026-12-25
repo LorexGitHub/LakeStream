@@ -15,7 +15,7 @@
 <div class="hero"></div>
 <main class="content">
   <div class="grid2">
-    <section class="card"><h2>Raw rows <small id="tablemeta">press + to replay the first week</small></h2>
+    <section class="card" id="details" tabindex="-1"><h2>Raw rows <small id="tablemeta">press + to replay the first week</small></h2>
       <div class="tablewrap"><table id="tbl"><thead><tr><th>transaction_id</th><th>date</th><th>qty</th><th>total</th><th>store</th><th>silver</th></tr></thead><tbody></tbody></table></div>
     </section>
     <section class="card"><h2>Pipeline <small id="pipemeta"></small></h2>
@@ -49,7 +49,7 @@
   </section>
 </main>
 
-<svg class="chev" id="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+<button class="chev" id="chev" title="Show the rows, pipeline and dashboard" aria-label="Show the rows, pipeline and dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <button class="gen" id="go" title="Replay the next week" aria-label="Replay the next week" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <button class="side" id="restart" title="Start over from the first week" aria-label="Start over from the first week" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
 <aside class="insp" id="insp" aria-label="Store details"><button class="x" id="inspx" aria-label="Close">×</button><div id="insp-body"></div></aside>
