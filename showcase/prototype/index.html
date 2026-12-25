@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset="utf-8"><title>PROTOTYPE Store Atlas brand</title>
+<!-- PROTOTYPE, throwaway. Three logos and three video cuts in a README mock-up, switched with ?logo=a|b|c and ?video=tour|loop|reject. -->
+<style>
+body{margin:0;font:16px/1.5 system-ui;background:var(--bg);color:var(--fg);--bg:#fff;--fg:#1f2328;--line:#d1d9e0;padding-bottom:110px}
+body.dark{--bg:#0d1117;--fg:#f0f6fc;--line:#3d444d}
+.tab{display:flex;gap:8px;align-items:center;font-size:12px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 14px;width:200px;margin:24px auto 0}
+main{max-width:860px;margin:0 auto;border:1px solid var(--line);border-radius:6px;padding:32px}
+#lock{display:block;margin:0 auto 24px;height:130px;max-width:100%}video{width:100%;border-radius:6px;display:block}
+.sizes{display:flex;gap:18px;align-items:end;margin-top:24px}
+nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ffd400;color:#000;border-radius:16px;padding:8px 14px;box-shadow:0 6px 24px #0006;font:600 14px system-ui;display:grid;gap:4px}
+nav div{display:flex;gap:8px;align-items:center;justify-content:center}nav b{width:270px;text-align:center}nav button{font:inherit;border:0;border-radius:8px;padding:4px 10px;cursor:pointer;background:#000;color:#fff}
+</style>
+<div class="tab"><img id="fav" width="16" height="16"> Store Atlas</div>
+<main><img id="lock"><video id="vid" controls autoplay muted loop playsinline></video>
+<div class="sizes"><img class="big" width="160"><img class="sm" width="64"><img class="sm" width="32"><img class="sm" width="16"></div></main>
+<nav><div><button data-k="logo" data-d="-1">←</button><b id="l-logo"></b><button data-k="logo" data-d="1">→</button></div>
+<div><button data-k="video" data-d="-1">↑</button><b id="l-video"></b><button data-k="video" data-d="1">↓</button><button id="theme">Light / dark</button></div></nav>
+<script>
+const SETS = {logo: {a: "A (Dot globe)", b: "B (Landing row)", c: "C (Column globe)"}, video: {tour: "Tour, 44 s", loop: "Loop, 16 s", reject: "A bad row, 23 s"}};
+const q = new URLSearchParams(location.search), now = {logo: q.get("logo") || "b", video: q.get("video") || "tour"};
+let shown;
+function draw() {
+  const dark = document.body.classList.contains("dark"), m = n => `marks/${now.logo}-${n}.svg`;
+  lock.src = m(dark ? "dark" : "light"); fav.src = m("small");
+  document.querySelector(".big").src = m("icon"); document.querySelectorAll(".sm").forEach(i => i.src = m("small"));
+  if (shown !== now.video) vid.src = `videos/${shown = now.video}.mp4`;
+  for (const k in SETS) document.getElementById("l-" + k).textContent = SETS[k][now[k]];
+  history.replaceState(0, "", "?" + new URLSearchParams(now));
+}
+function move(k, d) { const ks = Object.keys(SETS[k]); now[k] = ks[(ks.indexOf(now[k]) + d + ks.length) % ks.length]; draw(); }
+document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => move(b.dataset.k, +b.dataset.d));
+theme.onclick = () => { document.body.classList.toggle("dark"); draw(); };
+addEventListener("keydown", e => { const m = {ArrowLeft: ["logo", -1], ArrowRight: ["logo", 1], ArrowUp: ["video", -1], ArrowDown: ["video", 1]}[e.key]; if (m) { e.preventDefault(); move(...m); } });
+if (matchMedia("(prefers-color-scheme:dark)").matches) document.body.classList.add("dark");
+draw();
+</script>
