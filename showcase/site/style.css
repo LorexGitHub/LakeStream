@@ -90,9 +90,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .insp .rej{font-size:12.5px;line-height:1.55}
 .insp .rej code{color:var(--bad);font:12px ui-monospace,Menlo,Consolas,monospace}
 .dim{color:var(--dim)}
-.chev{position:fixed;z-index:4;left:50%;bottom:100px;width:22px;height:22px;transform:translateX(-50%);opacity:0;transition:opacity .4s;pointer-events:none}
-.chev.show{opacity:.7;animation:bob 1.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translate(-50%,6px)}}
+.chev{position:fixed;z-index:4;left:50%;bottom:98px;width:44px;height:44px;transform:translateX(-50%);padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.chev.show{opacity:.7;visibility:visible}
+.chev.show:hover,.chev:focus-visible{opacity:1}
+.chev svg{width:22px;height:22px}
+.chev.show svg{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+#details:focus{outline:none}
 @media(max-width:900px){
   .insp{left:12px;right:12px;width:auto;top:auto;bottom:104px;max-height:50vh;transform:translateY(40px)}
 }
@@ -113,5 +117,5 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .card,.gen svg{transition:none}
-  .chev.show,#tbl.fresh tr{animation:none}
+  .chev.show svg,#tbl.fresh tr{animation:none}
 }
