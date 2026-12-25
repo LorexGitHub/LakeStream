@@ -430,18 +430,29 @@ for (const speed of [1, 10]) test(`live play at ${speed}× reaches every week's 
   assert.ok(page.get("play").classList.contains("playing"));
 });
 
-test("pause freezes the date and the rows in the air, and play goes on from there", async () => {
+test("pause stops the date and new departures, but rows in the air still land", async () => {
   page.get("play").onclick();
-  await page.advance(2000);   // the 09:00 sales are in the air
+  await page.advance(2000);   // the Monday rows are in the air, T2 leaves on Tuesday
   press();
-  const frozen = () => page.read("JSON.stringify([replayNow, landed, flights.map(f => f.t0)])") + text("clock");
-  const before = frozen();
-  await page.advance(5000);
-  assert.equal(frozen(), before);
+  const clock = () => page.read("replayNow") + text("clock"), before = clock();
   assert.equal(page.read("landed"), 0);
-  press();
-  await page.advance(1200);
+  await page.advance(5000);
+  assert.equal(clock(), before);
   assert.equal(page.read("landed"), 4);
+  assert.equal(page.read("flights.map(f => f.row.id).join()"), "T2");
+  press();
+  await page.advance(27900);
+  assert.deepEqual(shown(), ["5", "3", "2", "€30"]);
+});
+
+test("a rejected row finishes its fall while paused", async () => {
+  await open({files: {"data/w1.json": {...WEEK_1, rows: WEEK_1.rows.filter(r => r[7])}}});
+  page.get("play").onclick();
+  await page.advance(2200);
+  press();
+  assert.equal(page.read("flights.filter(f => f.dur).length"), 2);
+  await page.advance(3000);
+  assert.equal(page.read("flights.length"), 0);
 });
 
 test("changing the speed does not move the clock", async () => {
