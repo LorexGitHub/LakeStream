@@ -209,7 +209,7 @@ const proj = d3.geoOrthographic().clipAngle(90).precision(.4);
 const lifted = d3.geoOrthographic().clipAngle(null);
 const DOTS = [], flights = [];
 const t0 = performance.now();
-let rot = [60, -20, 0], zoom = 1, zoomT = 1, W = 0, H = 0, vel = [STILL ? 0 : -9, 0], dragging = false, idleAt = 0, hoverSt = null, last = null, downAt = null, scrollP = 0, pagedAt = -1e9;
+let rot = [60, -20, 0], zoom = 1, zoomT = 1, W = 0, H = 0, vel = [STILL ? 0 : -9, 0], dragging = false, idleAt = 0, hoverSt = null, last = null, downAt = null;
 
 function fillDots(land) {
   for (let lat = -58; lat <= 78; lat += 1.9) {
@@ -221,16 +221,7 @@ function fit() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-function showChevron() { $("chev").classList.toggle("show", !insp && scrollP < .05); }
 addEventListener("resize", fit);
-function onScroll() {
-  pagedAt = performance.now();
-  scrollP = Math.min(1, scrollY / (innerHeight * .85));
-  cv.style.pointerEvents = scrollP > .5 ? "none" : "auto";
-  if (scrollP > .5) uninspect();
-  showChevron();
-}
-addEventListener("scroll", onScroll, {passive: true});
 
 const visible = st => d3.geoDistance([st.lon, st.lat], [-rot[0], -rot[1]]) < Math.PI / 2 - .03;
 const ease = k => 1 - Math.pow(1 - k, 3);
@@ -272,7 +263,22 @@ function spikeHeight(st) {
   return revenue ? .03 + .27 * Math.sqrt(revenue / maxRevenue) : 0;
 }
 
+// ---------- data panel ----------
+let dataOpen = false, dock = 0;   // dock runs from 0 (hidden) to 1 (open)
+function toggleData() {
+  dataOpen = !dataOpen;
+  $("data").classList.toggle("open", dataOpen);
+  $("toggle").ariaExpanded = String(dataOpen); $("toggle").title = dataOpen ? "Hide the data" : "Show the data";
+}
+// the part of the window the panel leaves to the globe
+function freeArea() {
+  dock = STILL ? Number(dataOpen) : dock + (dataOpen - dock) * .12;
+  const {offsetWidth, offsetHeight} = $("data");
+  return wide() ? {left: dock * offsetWidth, w: W - dock * offsetWidth, h: H} : {left: 0, w: W, h: H - dock * offsetHeight};
+}
+
 // ---------- inspect ----------
+const CARD = 386;   // the store card and its margin, in px
 let cardK = 0, insp = null, tween = null, shift = 0, shiftT = 0, focus = 0, CX = 0, CY = 0;
 const wide = () => innerWidth > 900;
 function driveCard(now) {
@@ -307,12 +313,12 @@ function drawReticle(st, now) {
 }
 function inspect(st) {
   insp = st; st.t0 = performance.now(); vel = [0, 0]; shiftT = wide() ? 1 : 0; tip.style.display = "none";
-  camTo([-st.lon, -st.lat + (wide() ? 0 : 12)], 2.6, 1000); renderInspect(st); showChevron();
+  camTo([-st.lon, -st.lat + (wide() || dataOpen ? 0 : 12)], 2.6, 1000); renderInspect(st);
 }
 // closes the card and leaves the camera where it is; uninspect also flies back out to the whole globe
 function closeCard() {
   if (!insp) return;
-  insp = tween = null; shiftT = 0; idleAt = performance.now() + 2500; showChevron();
+  insp = tween = null; shiftT = 0; idleAt = performance.now() + 2500;
 }
 function uninspect() {
   if (!insp) return;
@@ -356,14 +362,15 @@ function moveCamera(now) {
   if (tween) stepTween(now);
   else if (!dragging && !insp) spin(now);
   zoom += (zoomT - zoom) * .2; shift += (shiftT - shift) * .07; focus += ((insp ? 1 : 0) - focus) * .08;
-  CX = W / 2 - shift * W * .16; CY = (H - 130) / 2;
+  const free = freeArea();
+  CX = free.left + (free.w - shift * CARD) / 2; CY = (free.h - 130) / 2;
   const intro = STILL ? 1 : ease(clamp01((now - t0) / 1800));
-  const R = Math.min(W * .46, (H - 210) / 2) * zoom * (.55 + .45 * intro) * (1 - .18 * scrollP);
+  const R = Math.min(free.w * .46, (free.h - 210) / 2) * zoom * (.55 + .45 * intro);
   proj.translate([CX, CY]).scale(R).rotate(rot); lifted.translate([CX, CY]).rotate(rot);
   return R;
 }
 function drawGlobe(R) {
-  ctx.clearRect(0, 0, W, H); cv.style.opacity = 1 - .82 * scrollP;
+  ctx.clearRect(0, 0, W, H);
   ctx.beginPath(); ctx.arc(CX, CY, R, 0, 7); ctx.fillStyle = "#121212"; ctx.fill();
   ctx.globalAlpha = 1 - .5 * focus; ctx.fillStyle = "rgba(255,255,255,.58)";
   const s = Math.max(1.6, R / 190), centre = [-rot[0], -rot[1]];
@@ -504,19 +511,12 @@ cv.addEventListener("pointerup", e => {
   }
   endDrag(e);
 });
-cv.addEventListener("pointercancel", endDrag);   // the browser took a vertical swipe over for scrolling
+cv.addEventListener("pointercancel", endDrag);
 cv.addEventListener("pointerleave", () => { hoverSt = null; tip.style.display = "none"; });
-cv.addEventListener("wheel", e => {
-  const now = performance.now();
-  if (scrollY >= 1) return;
-  if (now - pagedAt < 200) { pagedAt = now; return; }   // still the gesture that scrolled the page back up here
-  e.preventDefault(); zoomTo(zoomT * Math.exp(-wheelPixels(e) * .002));
-}, {passive: false});
-// touch-action still allows a vertical pan, which two spreading fingers would start
-for (const type of ["touchstart", "touchmove"]) cv.addEventListener(type, e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive: false});
+cv.addEventListener("wheel", e => { e.preventDefault(); zoomTo(zoomT * Math.exp(-wheelPixels(e) * .002)); }, {passive: false});
 
 $("go").onclick = () => replay("step"); $("play").onclick = togglePlay; $("restart").onclick = restart; $("inspx").onclick = uninspect;
-$("chev").onclick = () => { scrollTo({top: innerHeight * .92}); $("details").focus({preventScroll: true}); };   // the arrow hides, so focus moves on
+$("toggle").onclick = toggleData;
 $("speeds").onchange = e => { speed = Number(e.target.value); };
 function onKey(e) {
   if (e.key === "Escape") uninspect();
@@ -525,15 +525,11 @@ function onKey(e) {
 }
 addEventListener("keydown", onKey);
 
-// cards slide in as they scroll into view
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), {threshold: .1});
-document.querySelectorAll(".card").forEach(c => io.observe(c));
-
 async function start() {
   const [topo, index] = await Promise.all([getJson("land.json"), getJson("data/index.json")]);
   STORES = index.stores.map(s => ({...s, ...BLANK_STORE, latest: []}));
   byName = Object.fromEntries(STORES.map(s => [s.name, s])); FILES = index.batches; maxRevenue = index.top_revenue;
   renderLineage(index.tables); fillDots(topojson.feature(topo, topo.objects.land)); setPhase("idle");
 }
-fit(); onScroll(); requestAnimationFrame(frame);   // a reload can restore a scrolled position
+fit(); requestAnimationFrame(frame);
 start().catch(e => { $("tablemeta").textContent = `could not load the data (${e.message})`; });
