@@ -1,42 +1,134 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-full-dark-bg.png">
-    <img src="assets/logo-full-light-bg.png" width="420" alt="Store Atlas">
+    <img src="assets/logo-full-light-bg.png" width="440" alt="Store Atlas">
   </picture>
 </p>
 
 # Store Atlas
 
-A hands-on Databricks data engineering project using sample transaction and user data stored in Amazon S3.
+A Databricks pipeline that cleans weekly store sales through bronze, silver and gold tables, and a public globe that replays the result one row at a time.
 
-The project started as LakeStream, so the S3 bucket, the volume path (`/Volumes/workspace/default/lakestream`) and some file names still use that name.
+<p align="center">
+  <a href="https://lorexgithub.github.io/StoreAtlas/demo.mp4"><img src="assets/demo.webp" width="880" alt="The globe turns to Europe, then plays the weeks at 10×. White rows fly to their stores and red rows fall away."></a>
+</p>
 
-## Inspiration
+<p align="center">
+  <a href="https://lorexgithub.github.io/StoreAtlas/"><b>Open the globe</b></a> · <a href="https://lorexgithub.github.io/StoreAtlas/demo.mp4"><b>Watch the 44-second demo</b></a>
+</p>
 
-This project is inspired by the [Data Engineering](https://github.com/AlexTheAnalyst/DatabricksSeries/tree/main/Data%20Engineering) section of Alex The Analyst's DatabricksSeries. The sample datasets come from there; all credit for them goes to the original author.
+Each white dot in flight is a sale that passed the checks in silver. Each red dot is a row that silver rejected. The data is synthetic: 12 weeks, 41 stores, 10,783 raw rows, of which silver keeps 9,763 and explains the other 1,020 in `gold_pulse_rejects`.
 
-## Contents
+## How it works
 
-- `transactions/`: weekly transaction files
-- `users_dirty.csv`: user data for cleaning exercises
+```mermaid
+flowchart LR
+  S3[(S3)] -->|daily copy| V[Volume]
+  V -->|Auto Loader| B[Bronze<br>raw rows]
+  B -->|checks, one row per transaction| S[Silver]
+  S --> G[Gold<br>events, sales fact, customers]
+  B -->|rows silver left out| R[Gold<br>rejects with the reason]
+  G --> D[Databricks dashboard]
+  G -->|JSON export| P[Globe page]
+  R -->|JSON export| P
+```
 
-## Pulse pipeline
+| Path | What it holds |
+| --- | --- |
+| `synthetic/` | The seeded data generator and its CSV files |
+| `ingest/` | The daily copy from S3 to the volume |
+| `pipelines/` | The SQL for the bronze, silver and gold tables, and for the pipeline health view |
+| `dashboards/` | The Databricks dashboard |
+| `showcase/` | The export script and the globe page |
+| `integration/` | The integration test and its assertions |
+| `terraform/` | The AWS resources, see [its README](terraform/README.md) |
+| `transactions/`, `users_dirty.csv` | The original sample datasets, see [Credits](#credits) |
 
-The pipeline behind the globe. It runs on synthetic data (seeded, 9,700 transactions across 41 stores), kept apart from the video datasets above.
+## Run the pipeline
 
-1. `python synthetic/generate.py` writes weekly CSVs and `stores.csv` to `synthetic/`. Each week also gets a `_dirty.csv` with 60 broken rows and 25 duplicates, which silver rejects into `gold_pulse_rejects`.
-2. Upload them to `/Volumes/workspace/default/lakestream/pulse/`, then deploy and run the pipeline from the Databricks Asset Bundle: `databricks bundle deploy -t dev` and `databricks bundle run lakestream_pulse -t dev`. It runs `pipelines/lakestream_pulse.sql`: Auto Loader bronze, silver with data quality expectations, and the `gold_pulse_events` globe feed. The `test` target writes to schema `workspace.lakestream_test` instead of `workspace.default`.
-   To load new weekly files from S3 instead, put them under `s3://lakestream/pulse/` (same layout as the volume's `pulse/` folder) and run the daily job: `databricks bundle run daily_ingest -t dev`. It runs `ingest/copy_s3.py` (copies files the volume lacks, skips identical ones, logs each run to `workspace.default.ingest_run_log`), then updates the pipeline, then recreates the `gold_pipeline_health` view in the bundle's catalog and schema (`pipelines/gold_pipeline_health.sql`: one row per metric; only the pipeline owner can query it, because it reads the event log). It is scheduled for 06:00 UTC.
-   **Integration test:** `python integration/run.py` deploys the `test` target, uploads the small hand-counted fixtures in `integration/fixtures/pulse/` to the volume `workspace.lakestream_test.fixtures`, full-refreshes the pipeline, creates the health view, and runs every query in `integration/assertions/` (row counts per layer, silver dedup, no unknown stores in the fact, fact revenue = silver revenue, health view populated, every rejected row explained). Each query returns one row per violation; any row fails the run. It never touches S3 or `workspace.default`; the test copy of `daily_ingest` is paused.
-   The same deploy creates the Store Atlas dashboard (`dashboards/store_atlas.lvdash.json`) on the SQL warehouse named by the `warehouse_id` variable (default lookup: `Serverless Starter Warehouse`; override with `--var warehouse_id=<id>`). Sales charts read `gold_pulse_sales_fact`, so the date, store and category filters apply to all of them; the pipeline-health panel reads `gold_pipeline_health`. Week-over-week groups by calendar `week_start`, and timestamps are treated as store-local time. The dashboard embeds the owner's credentials because only the pipeline owner can query the health view.
-3. `python showcase/export.py` exports the tables for the globe (see [Showcase site](#showcase-site)).
+You need the Databricks CLI, logged in with the profile `lakestream`.
 
-## Showcase site
+1. Generate the data. This writes `stores.csv` and one CSV per week to `synthetic/`. Each week also gets a `_dirty.csv` with 60 broken rows and 25 duplicates for silver to reject.
 
-A public page that opens on a dot-matrix globe: <https://lorexgithub.github.io/StoreAtlas/>. Each press of + replays one week of rows onto the stores, and rejected rows fall away in red. The play button runs the weeks as a live simulation at 1×, 2×, 5× or 10×: each sale leaves at its own timestamp, and Space pauses; rows already in the air still land. It replays the same exported files, so it uses no Databricks compute. Click a store to inspect it or scroll to zoom. The chart button shows and hides a dashboard, the pipeline, the raw rows and the table lineage next to the globe.
+   ```sh
+   python synthetic/generate.py
+   ```
 
-The site is static. It needs no token, warehouse or backend, and computes no totals itself:
+2. Upload the files to `/Volumes/workspace/default/lakestream/pulse/`.
+3. Deploy the Databricks Asset Bundle and run the pipeline:
 
-1. `python showcase/export.py` runs the queries on Databricks and writes one JSON file per week to `showcase/site/data/`. It stops without writing if bronze, silver, the rejects and the gold tables do not add up. Customer ids are not exported.
-2. `python -m http.server -d showcase/site` serves the page at <http://localhost:8000>.
-3. Commit the JSON. `.github/workflows/pages.yml` publishes `showcase/site/` when it changes on `main`.
+   ```sh
+   databricks bundle deploy -t dev
+   databricks bundle run lakestream_pulse -t dev
+   ```
+
+The project started as LakeStream, so the S3 bucket, the volume path and some file names still use that name.
+
+### Load new files from S3
+
+Put the files under `s3://lakestream/pulse/`, in the same layout as the `pulse/` folder of the volume. Then run the daily job, which is also scheduled for 06:00 UTC:
+
+```sh
+databricks bundle run daily_ingest -t dev
+```
+
+The job has three steps:
+
+1. `ingest/copy_s3.py` copies the files that the volume lacks and skips identical ones. It logs each run to `workspace.default.ingest_run_log`.
+2. The pipeline updates.
+3. `ingest/create_health_view.py` recreates `gold_pipeline_health`, a view with one row per metric. Only the pipeline owner can query the view, because it reads the event log.
+
+### Dashboard
+
+The same deploy creates the Store Atlas dashboard from `dashboards/store_atlas.lvdash.json`. It runs on the SQL warehouse `Serverless Starter Warehouse`. To use another one, pass `--var warehouse_id=<id>`.
+
+- The sales charts read `gold_pulse_sales_fact`, so the date, store and category filters apply to all of them.
+- The pipeline health panel reads `gold_pipeline_health`. The dashboard embeds the owner's credentials, because only the owner can query that view.
+- Week-over-week figures group by the calendar `week_start`. Timestamps count as store-local time.
+
+## Run the globe page
+
+The page is static. It needs no token, warehouse or backend, and it computes no totals itself.
+
+1. Export the tables to `showcase/site/data/`, one JSON file per week. The script stops without writing if the bronze, silver, reject and gold counts do not add up. It does not export customer ids.
+
+   ```sh
+   python showcase/export.py
+   ```
+
+2. Serve the page, then open <http://localhost:8000>:
+
+   ```sh
+   python -m http.server -d showcase/site
+   ```
+
+3. Commit the JSON. When `showcase/site/` changes on `main`, `.github/workflows/pages.yml` publishes it.
+
+### Controls
+
+- **+** replays the next week.
+- **Play** runs the weeks live at 1×, 2×, 5× or 10×, and each sale leaves at its own timestamp. Space pauses. Rows already in the air still land.
+- **The chart button** shows and hides the dashboard, the pipeline, the raw rows and the table lineage beside the globe.
+- **The globe** turns when you drag it and zooms when you scroll. Click a store to inspect it.
+
+## Test
+
+The offline checks that CI runs on every pull request include these:
+
+```sh
+pip install --group dev
+coverage run -m pytest
+node --test tests/showcase.test.mjs
+```
+
+The integration test runs on Databricks:
+
+```sh
+python integration/run.py
+```
+
+It deploys the `test` target, which writes to the schema `workspace.lakestream_test`. It uploads the hand-counted fixtures in `integration/fixtures/pulse/`, refreshes the whole pipeline and creates the health view. Then it runs every query in `integration/assertions/`. Each query returns one row per violation, and any row fails the run. The test never touches S3 or `workspace.default`, and its copy of `daily_ingest` is paused.
+
+## Credits
+
+The [Data Engineering](https://github.com/AlexTheAnalyst/DatabricksSeries/tree/main/Data%20Engineering) section of Alex The Analyst's DatabricksSeries inspired this project. The datasets in `transactions/` and `users_dirty.csv` come from there, and all credit for them goes to the original author.
