@@ -93,6 +93,11 @@ body[data-d="5"]{color-scheme:dark;--font:system-ui,-apple-system,"Segoe UI",san
 [data-d="5"] .card .card.sel{border-color:#f2f2f2;background:#242424}
 [data-d="5"] .tag.gap{background:none;border:1px dashed var(--bad)}
 
+/* Atlas, light mode: same shapes, black on white. The red is darker so it stays readable. */
+body[data-d="5"][data-mode="light"]{color-scheme:light;--bg:#fafafa;--card:#fff;--ink:#0a0a0a;--mute:#666;--line:#e6e6e6;--accent:#0a0a0a;--onaccent:#fff;--bar:#d6d6d6;--hot:#0a0a0a;--bad:#c92a20;--good:#0a0a0a;--warn:#c92a20;--chip:#efefef;--hover:#f3f3f3;--nav:#fff;--navink:#666;--navstrong:#0a0a0a;--navon:#0a0a0a;--navonink:#fff}
+[data-mode="light"] .card .card{background:#f6f6f6}
+[data-mode="light"] .card .card.sel{background:#ececec;border-color:#0a0a0a}
+
 @media(max-width:800px){.split,.two{grid-template-columns:1fr}[data-d="2"] nav,[data-d="4"] nav,[data-d="5"] nav{width:120px;padding:14px 6px;font-size:12px}main{padding:14px}}
 '''
 def sub(a, b):
@@ -117,4 +122,11 @@ h = re.sub(r'function cycle\(d\).*?(?=document\.addEventListener\(\'click\')', '
 sub('[data-v],', '[data-look],')
 sub('if(d.v)return cycle(+d.v);\n  if', 'if(d.look)S.d=+d.look;\n  else if')
 h = re.sub(r"document\.addEventListener\('keydown'.*?\n", '', h)
+# Look 5 is the chosen one: no look switcher, plus a light/dark button in the header.
+sub("d:+q.get('design')||5,", "d:5,mode:q.get('mode')==='light'?'light':'dark',")
+sub("document.body.dataset.d=S.d;", "document.body.dataset.d=S.d;document.body.dataset.mode=S.mode;")
+h = re.sub(r'LOOKS\.map\(.*?\.join\(\x27\x27\)\+', '', h, count=1)
+sub('data as of 26.12. 09:21</span>', 'data as of 26.12. 09:21</span><button id="mode">${S.mode===\'dark\'?\'Light\':\'Dark\'} mode</button>')
+sub('[data-online],#off', '[data-online],#off,#mode')
+sub("if(t.id==='off')S.offline=!S.offline;", "if(t.id==='off')S.offline=!S.offline;\n  else if(t.id==='mode')S.mode=S.mode==='dark'?'light':'dark';")
 open('designs.html', 'w', encoding='utf-8').write(h)

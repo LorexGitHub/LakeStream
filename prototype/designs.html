@@ -98,6 +98,11 @@ body[data-d="5"]{color-scheme:dark;--font:system-ui,-apple-system,"Segoe UI",san
 [data-d="5"] .card .card.sel{border-color:#f2f2f2;background:#242424}
 [data-d="5"] .tag.gap{background:none;border:1px dashed var(--bad)}
 
+/* Atlas, light mode: same shapes, black on white. The red is darker so it stays readable. */
+body[data-d="5"][data-mode="light"]{color-scheme:light;--bg:#fafafa;--card:#fff;--ink:#0a0a0a;--mute:#666;--line:#e6e6e6;--accent:#0a0a0a;--onaccent:#fff;--bar:#d6d6d6;--hot:#0a0a0a;--bad:#c92a20;--good:#0a0a0a;--warn:#c92a20;--chip:#efefef;--hover:#f3f3f3;--nav:#fff;--navink:#666;--navstrong:#0a0a0a;--navon:#0a0a0a;--navonink:#fff}
+[data-mode="light"] .card .card{background:#f6f6f6}
+[data-mode="light"] .card .card.sel{background:#ececec;border-color:#0a0a0a}
+
 @media(max-width:800px){.split,.two{grid-template-columns:1fr}[data-d="2"] nav,[data-d="4"] nav,[data-d="5"] nav{width:120px;padding:14px 6px;font-size:12px}main{padding:14px}}
 </style>
 </head>
@@ -106,7 +111,7 @@ body[data-d="5"]{color-scheme:dark;--font:system-ui,-apple-system,"Segoe UI",san
 <script>
 const LOOKS=['Plain','Operations','Retail','Navy','Atlas (globe)'];
 const q=new URLSearchParams(location.search);
-const S={d:+q.get('design')||5,page:'dash',store:null,role:'admin',offline:false,step:0,openImp:null};
+const S={d:5,mode:q.get('mode')==='light'?'light':'dark',page:'dash',store:null,role:'admin',offline:false,step:0,openImp:null};
 
 // ---------- made-up figures ----------
 // name, region, usual week (EUR), latest week factor, kind
@@ -239,17 +244,18 @@ function render(){
   if(S.role==='manager'&&S.store>1)S.store=null;
   nav.innerHTML=`<b>Store Atlas</b><small>${S.role==='manager'?'Store manager · 2 stores':'Organization admin'}</small>`+pages.map(([k,t])=>`<a class="${k===S.page?'on':''}" data-page="${k}">${t}</a>`).join('');
   const title=PAGES.find(p=>p[0]===S.page)[1];
-  main.innerHTML=`<header><h1>${title}</h1><span class="mute">Rheinkauf GmbH (made up) · data as of 26.12. 09:21</span>${S.page==='dash'&&S.role==='admin'?'<button>↻ Refresh</button>':''}</header>
+  main.innerHTML=`<header><h1>${title}</h1><span class="mute">Rheinkauf GmbH (made up) · data as of 26.12. 09:21</span><button id="mode">${S.mode==='dark'?'Light':'Dark'} mode</button>${S.page==='dash'&&S.role==='admin'?'<button>↻ Refresh</button>':''}</header>
   ${S.offline?'<div class="note">Databricks is not reachable. Dashboards show the last checked copy.</div>':''}`+
   (S.page==='dash'?DASH.A():S.page==='data'?IMPORT.C():`<div class="card">${LATER[S.page]}</div>`);
-  document.body.dataset.d=S.d;
-  bar.innerHTML=LOOKS.map((n,i)=>`<button class="${S.d===i+1?'on':''}" data-look="${i+1}">${i+1} ${n}</button>`).join('')+`<select id="role"><option value="admin">as admin</option><option value="manager" ${S.role==='manager'?'selected':''}>as store manager</option></select><button id="off">Databricks: ${S.offline?'down':'up'}</button>`;
+  document.body.dataset.d=S.d;document.body.dataset.mode=S.mode;
+  bar.innerHTML=`<select id="role"><option value="admin">as admin</option><option value="manager" ${S.role==='manager'?'selected':''}>as store manager</option></select><button id="off">Databricks: ${S.offline?'down':'up'}</button>`;
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-page],[data-store],[data-back],[data-step],[data-imp],[data-look],[data-online],#off');
+  const t=e.target.closest('[data-page],[data-store],[data-back],[data-step],[data-imp],[data-look],[data-online],#off,#mode');
   if(!t)return;const d=t.dataset;
   if(d.look)S.d=+d.look;
   else if(t.id==='off')S.offline=!S.offline;
+  else if(t.id==='mode')S.mode=S.mode==='dark'?'light':'dark';
   else if('online' in d)S.offline=false;
   else if(d.page){S.page=d.page;S.store=null;S.step=0}
   else if(d.store)S.store=+d.store;
