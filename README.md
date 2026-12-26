@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-full-dark-bg.png">
-    <img src="assets/logo-full-light-bg.png" width="360" alt="Store Atlas">
+    <img src="assets/logo-full-light-bg.png" width="440" alt="Store Atlas">
   </picture>
 </p>
 
