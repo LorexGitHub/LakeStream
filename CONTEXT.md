@@ -20,6 +20,24 @@ _Avoid_: Branch, location, outlet
 One checkout point in a store that prints its own receipt numbers.
 _Avoid_: Register, terminal, POS
 
+### Roles
+
+**Organization administrator**:
+A person who runs Store Atlas for one organization. Sees all its stores and manages its files, mappings, categories, users and store grants.
+_Avoid_: Company administrator, admin, owner
+
+**Store manager**:
+A person who reads the figures and rejected rows of the stores granted to them, and changes nothing.
+_Avoid_: Viewer, store user
+
+**Platform administrator**:
+A person who sets up organizations and their first administrators and follows the status of imports, without seeing any organization's sales or files. Belongs to no organization.
+_Avoid_: Superuser, super admin
+
+**Store grant**:
+The permission for one store manager to see one store of their organization.
+_Avoid_: Assignment, access rule
+
 ### Files
 
 **POS source**:
