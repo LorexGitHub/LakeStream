@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- PROTOTYPE for #60, throwaway. All data is made up.
+     Three structures for the same app, switched with ?variant=A|B|C or the bar at the bottom. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store Atlas screens (prototype)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);font-variant-numeric:tabular-nums}
+.app{display:flex;min-height:760px}
+nav{width:216px;flex:none;background:var(--nav);color:var(--navink);padding:22px 14px}
+nav b{display:block;color:var(--navstrong);font-size:17px;padding:0 10px}
+nav small{display:block;padding:2px 10px 18px;opacity:.75}
+nav a{display:block;padding:8px 10px;border-radius:var(--r);cursor:pointer;margin-bottom:2px}
+nav a.on{background:var(--navon);color:var(--navonink);font-weight:600}
+main{flex:1;min-width:0;padding:24px 28px 40px}
+header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:24px;margin:0;flex:1;letter-spacing:-.02em}
+h2{font-size:15px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;overflow-x:auto;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
+.grid .card{margin:0}
+.big{font-size:28px;font-weight:650;letter-spacing:-.025em;line-height:1.25}
+.mute{color:var(--mute);font-size:12px}
+.bad{color:var(--bad)}.good{color:var(--good)}.warn{color:var(--warn)}
+.tag{display:inline-block;padding:1px 9px;border-radius:var(--pill);font-size:12px;font-weight:600;background:var(--chip);color:var(--mute)}
+.tag.alert{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.tag.gap{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent)}
+.tag.rise{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right}
+.click{cursor:pointer}
+tr.click:hover,tr.sel{background:var(--hover)}
+.card .card{box-shadow:none;margin-bottom:8px;padding:12px 14px}
+.card .card.sel{border-color:var(--accent);background:var(--hover)}
+button,select{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r);padding:7px 14px;cursor:pointer}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:600}
+.split{display:grid;gap:18px;grid-template-columns:minmax(240px,1fr) 2.5fr;align-items:start}
+.two{display:grid;gap:14px;grid-template-columns:3fr 2fr;align-items:start}
+.drop{border:1.5px dashed var(--mute);border-radius:var(--r);padding:44px;text-align:center;cursor:pointer;margin-bottom:14px}
+.note{border-radius:var(--r);padding:11px 14px;margin-bottom:14px;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+#bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px;background:#111;color:#fff;font:13px system-ui}
+#bar button,#bar select{background:#2a2a2a;color:#fff;border:1px solid #444;border-radius:6px;padding:4px 10px}
+#bar button.on{background:#fff;color:#111}
+
+/* 1 Plain: white, hairlines, no boxes, top navigation, black actions */
+body[data-d="1"]{--font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--bg:#fff;--card:#fff;--ink:#111214;--mute:#6e7177;--line:#e8e8ea;--accent:#111214;--onaccent:#fff;--bar:#d4d5d9;--hot:#111214;--bad:#c4261d;--good:#18794e;--warn:#9a5b00;--chip:#f1f1f3;--hover:#f6f6f7;--r:6px;--pill:4px;--shadow:none;--nav:#fff;--navink:#6e7177;--navstrong:#111214;--navon:transparent;--navonink:#111214}
+[data-d="1"] .app,[data-d="3"] .app{display:block}
+[data-d="1"] nav,[data-d="3"] nav{width:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:10px 28px;border-bottom:1px solid var(--line)}
+[data-d="1"] nav b,[data-d="3"] nav b{margin-right:14px;padding:0}
+[data-d="1"] nav small,[data-d="3"] nav small{order:9;margin-left:auto;padding:0}
+[data-d="1"] nav a,[data-d="3"] nav a{margin:0}
+[data-d="1"] nav a.on{border-radius:0;box-shadow:inset 0 -2px var(--ink)}
+[data-d="1"] main{max-width:1200px;margin:auto}
+[data-d="1"] .card{border-width:1px 0 0;border-radius:0;padding:14px 0 18px}
+[data-d="1"] .card .card{border-width:0 0 0 2px;border-color:transparent;padding:8px 12px;margin:0}
+[data-d="1"] .card .card.sel{border-color:var(--ink)}
+[data-d="1"] .big{font-weight:500;font-size:32px}
+
+/* 2 Operations: dark, dense, one cyan accent */
+body[data-d="2"]{--font:"Segoe UI",system-ui,sans-serif;--bg:#0d0f12;--card:#15181d;--ink:#e8eaed;--mute:#8b929d;--line:#252a32;--accent:#3cc8e0;--onaccent:#04181c;--bar:#333b46;--hot:#3cc8e0;--bad:#ff6b61;--good:#4cd08a;--warn:#f0b13e;--chip:#222730;--hover:#1d222a;--r:4px;--pill:3px;--shadow:none;--nav:#101216;--navink:#8b929d;--navstrong:#fff;--navon:#1d222a;--navonink:#3cc8e0}
+[data-d="2"]{font-size:13px}
+[data-d="2"] nav{width:180px;border-right:1px solid var(--line)}
+[data-d="2"] main{padding:16px 18px 30px}
+[data-d="2"] .card{padding:12px 14px;margin-bottom:8px}
+[data-d="2"] .grid,[data-d="2"] .split,[data-d="2"] .two{gap:8px;margin-bottom:8px}
+[data-d="2"] th,[data-d="2"] td{padding:5px 8px}
+[data-d="2"] .big{font-size:23px}
+
+/* 3 Retail: warm red brand header, big heavy figures, soft grey ground */
+body[data-d="3"]{--font:Bahnschrift,"Segoe UI",system-ui,sans-serif;--bg:#f2f3f3;--card:#fff;--ink:#14201c;--mute:#5d6b66;--line:#e1e5e3;--accent:#0b6b50;--onaccent:#fff;--bar:#bcd8cd;--hot:#0b6b50;--bad:#d1341f;--good:#0b7a4b;--warn:#a96200;--chip:#edf0ef;--hover:#eaf4f0;--r:14px;--pill:20px;--shadow:none;--nav:#0b3d30;--navink:#b7d3c9;--navstrong:#fff;--navon:#d7f25c;--navonink:#0b3d30}
+[data-d="3"] nav{padding:16px 28px;border:0}
+[data-d="3"] nav a{border-radius:30px;padding:7px 14px}
+[data-d="3"] .card{border:0}
+[data-d="3"] h1{font-size:32px}
+[data-d="3"] .big{font-size:36px;font-weight:700}
+[data-d="3"] .grid .card:first-child{background:#0b3d30;color:#fff}
+[data-d="3"] .grid .card:first-child .mute,[data-d="3"] .grid .card:first-child .bad,[data-d="3"] .grid .card:first-child .warn{color:#d7f25c}
+[data-d="3"] .card .card{border:1px solid var(--line)}
+
+/* 4 Navy: the map's direction, calmer */
+body[data-d="4"]{--font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--bg:#f7f8fa;--card:#fff;--ink:#101828;--mute:#667085;--line:#eaecf0;--accent:#2f5bea;--onaccent:#fff;--bar:#c9d6fb;--hot:#2f5bea;--bad:#d92d20;--good:#067647;--warn:#b54708;--chip:#f2f4f7;--hover:#f0f4ff;--r:10px;--pill:20px;--shadow:0 1px 2px #1018280d,0 4px 14px #1018280a;--nav:#0c1530;--navink:#a4aecb;--navstrong:#fff;--navon:#ffffff17;--navonink:#fff}
+
+@media(max-width:800px){.split,.two{grid-template-columns:1fr}[data-d="2"] nav,[data-d="4"] nav{width:120px;padding:14px 6px;font-size:12px}main{padding:14px}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div class="app"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const LOOKS=['Plain','Operations','Retail','Navy'];
+const q=new URLSearchParams(location.search);
+const S={d:+q.get('design')||1,page:'dash',store:null,role:'admin',offline:false,step:0,openImp:null};
+
+// ---------- made-up figures ----------
+// name, region, usual week (EUR), latest week factor, kind
+const STORES=[
+['Köln Ehrenfeld','West',48200,.71,'alert'],['Bonn Mitte','West',39500,1.02],['Düsseldorf Bilk','West',52800,.97],['Essen Rüttenscheid','West',33100,null,'gap'],
+['Hamburg Altona','North',61200,1.04],['Bremen Viertel','North',29800,.99,'returns'],['Kiel Holtenau','North',24600,1.34,'rise'],['Hannover List','North',41700,.95],
+['Leipzig Süd','East',36900,.78,'alert'],['Dresden Neustadt','East',34400,1.01],['Berlin Pankow','East',57300,.98],['Erfurt Anger','East',22100,1.0,'new']
+].map(([name,region,usual,f,kind],i)=>{
+  const wk=[...Array(8)].map((_,w)=>Math.round(usual*(1+Math.sin(i*3+w*1.7)*.05)));
+  const rev=f===null?Math.round(usual*.66):Math.round(usual*f);
+  return {id:i,name,region,usual:kind==='new'?null:usual,rev,weeks:[...wk,rev],kind,
+    sales:Math.round(rev/(21+i%4*2)),ret:kind==='returns'?7.4:+(1.6+i%3*.4).toFixed(1)};
+});
+const euro=n=>n.toLocaleString('de-DE',{maximumFractionDigits:0})+' €';
+const diff=s=>s.usual?Math.round((s.rev/s.usual-1)*100):null;
+const pct=s=>{const d=diff(s);return d===null?'<span class="mute">–</span>':s.kind==='gap'?'<span class="warn">incomplete</span>':`<span class="${d<=-20?'bad':d>0?'good':''}">${d>0?'+':''}${d}%</span>`};
+const STATUS={alert:['alert','Revenue down'],returns:['alert','Returns up'],gap:['gap','Data gap'],rise:['rise','Unusual rise'],new:['','Not enough history']};
+const tag=s=>s.kind?`<span class="tag ${STATUS[s.kind][0]}">${STATUS[s.kind][1]}</span>`:'<span class="mute">normal</span>';
+const why=s=>({
+  alert:`Revenue ${euro(s.rev)} against a usual week of ${euro(s.usual)}. Sales are down too; average sale value is steady.`,
+  returns:`Return rate 7.4% against a usual 2.1%.`,
+  gap:`No receipts on Thursday and Friday, which are opening days. No sales alert is judged for this week.`,
+  rise:`Revenue ${diff(s)}% above the usual week. Shown, not on the attention list.`,
+  new:`Fewer than 4 earlier weeks, so there is no usual week yet.`}[s.kind]||'In line with its usual week.');
+const mine=()=>S.role==='manager'?STORES.filter(s=>[0,1].includes(s.id)):STORES;
+const attention=()=>mine().filter(s=>['gap','alert','returns'].includes(s.kind)).sort((a,b)=>(b.kind==='gap')-(a.kind==='gap')||(b.usual-b.rev)-(a.usual-a.rev));
+const sum=(l,k)=>l.reduce((t,s)=>t+s[k],0);
+
+// ---------- charts ----------
+function bars(values,usual,h=130){
+  const max=Math.max(...values,usual||0)*1.08,w=600,bw=w/values.length;
+  return `<svg viewBox="0 0 ${w} ${h+16}" width="100%" role="img" aria-label="Weekly revenue">${values.map((v,i)=>
+    `<rect x="${i*bw+6}" y="${h-v/max*h}" width="${bw-12}" height="${v/max*h}" rx="3" fill="${i===values.length-1?'var(--hot)':'var(--bar)'}"><title>${euro(v)}</title></rect><text x="${i*bw+bw/2}" y="${h+13}" font-size="11" text-anchor="middle" fill="var(--mute)">W${43+i}</text>`).join('')}
+    ${usual?`<line x1="0" x2="${w}" y1="${h-usual/max*h}" y2="${h-usual/max*h}" stroke="var(--bad)" stroke-dasharray="5 4"/>`:''}</svg>${usual?'<div class="mute">Dashed line: usual week</div>':''}`;
+}
+const spark=s=>{const m=Math.max(...s.weeks),n=Math.min(...s.weeks);return `<svg width="90" height="22" viewBox="0 0 90 22"><polyline fill="none" stroke="#6d4ae8" stroke-width="1.6" points="${s.weeks.map((v,i)=>i*11+1+','+(20-(v-n)/(m-n||1)*18)).join(' ')}"/></svg>`};
+const totals=()=>mine()[0].weeks.map((_,i)=>mine().reduce((t,s)=>t+s.weeks[i],0));
+const totalUsual=()=>sum(mine().filter(s=>s.usual),'usual')+sum(mine().filter(s=>!s.usual),'rev');
+
+function kpis(){
+  const l=mine(),rev=sum(l,'rev'),n=sum(l,'sales'),d=Math.round((rev/totalUsual()-1)*100);
+  return `<div class="grid">
+  <div class="card"><div class="mute">Revenue, week 51</div><div class="big">${euro(rev)}</div><div class="${d<0?'bad':'good'}">${d>0?'+':''}${d}% vs usual week</div></div>
+  <div class="card"><div class="mute">Sales</div><div class="big">${n.toLocaleString('de-DE')}</div></div>
+  <div class="card"><div class="mute">Average sale value</div><div class="big">${(rev/n).toFixed(2).replace('.',',')} €</div></div>
+  <div class="card"><div class="mute">Need attention</div><div class="big bad">${attention().length}</div><div class="mute">of ${l.length} stores</div></div>
+  <div class="card"><div class="mute">This week so far (Mon–Fri)</div><div class="big">${euro(rev*.74)}</div><div class="mute">raises no alerts</div></div></div>`;
+}
+const CATS=[['Drinks',.27,-31],['Fresh food',.24,-38],['Household',.19,-22],['Snacks',.17,-27],['Uncategorised',.13,-12]];
+const PRODS=['Mineral water 6×1 l','Oat drink 1 l','Coffee beans 500 g','Laundry gel 1.5 l','Dark chocolate 100 g'];
+function detail(s){
+  return `<div class="card"><h2>${s.name} <span class="mute">${s.region}</span> ${tag(s)}</h2><div>${why(s)}</div></div>
+  <div class="grid"><div class="card"><div class="mute">Revenue</div><div class="big">${euro(s.rev)}</div>${pct(s)}</div>
+  <div class="card"><div class="mute">Sales</div><div class="big">${s.sales.toLocaleString('de-DE')}</div></div>
+  <div class="card"><div class="mute">Average sale value</div><div class="big">${(s.rev/s.sales).toFixed(2).replace('.',',')} €</div></div>
+  <div class="card"><div class="mute">Return rate</div><div class="big ${s.kind==='returns'?'bad':''}">${s.ret}%</div></div></div>
+  <div class="card"><h2>Last 9 complete weeks</h2>${bars(s.weeks,s.usual)}</div>
+  ${s.kind==='gap'?`<div class="card"><h2>Days in week 51</h2><table><tr>${['Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<th>${d}</th>`).join('')}</tr><tr>${[1,1,1,0,0,1].map(x=>x?'<td class="good">received</td>':'<td class="warn">no receipts</td>').join('')}</tr></table><p><button data-page="data">Upload the missing days</button></p></div>`:''}
+  <div class="two"><div class="card"><h2>Categories</h2><table><tr><th>Category</th><th class="n">Revenue</th><th class="n">vs usual</th></tr>${CATS.map(([c,p,d])=>`<tr><td>${c}</td><td class="n">${euro(s.rev*p)}</td><td class="n">${s.kind==='alert'?d+'%':'±'+Math.abs(d)%7+'%'}</td></tr>`).join('')}</table></div>
+  <div class="card"><h2>Top products</h2><table>${PRODS.map((p,i)=>`<tr><td>${p}</td><td class="n">${euro(s.rev*(.06-i*.008))}</td></tr>`).join('')}</table></div></div>`;
+}
+
+// ---------- the three dashboards ----------
+const DASH={
+A(){ // inbox: what needs me, and why
+  const list=attention(),sel=STORES[S.store??list[0]?.id??0];
+  return `${kpis()}<div class="split"><div>
+    <div class="card"><h2>Attention list</h2>${list.map(s=>`<div class="click card ${s===sel?'sel':''}" data-store="${s.id}" ><b>${s.name}</b><br>${tag(s)} ${s.kind==='alert'?`<span class="bad">−${euro(s.usual-s.rev)}</span>`:''}</div>`).join('')||'<span class="good">Nothing needs attention.</span>'}</div>
+    <div class="card"><h2>All other stores</h2><table>${mine().filter(s=>!list.includes(s)).map(s=>`<tr class="click ${s===sel?'sel':''}" data-store="${s.id}"><td>${s.name}</td><td class="n">${pct(s)}</td></tr>`).join('')}</table></div></div>
+    <div>${detail(sel)}</div></div>`;
+},
+B(){ // one dense table; a store opens as its own page
+  if(S.store!==null) return `<p><button data-back>← All stores</button></p>${detail(STORES[S.store])}`;
+  const rows=[...mine()].sort((a,b)=>!!b.kind-!!a.kind||(diff(a)??0)-(diff(b)??0));
+  return `${kpis()}<div class="card"><h2>Stores, week 51</h2><table><tr><th>Store</th><th>Region</th><th>Status</th><th class="n">Revenue</th><th class="n">vs usual</th><th class="n">Sales</th><th class="n">Avg sale</th><th class="n">Returns</th><th>9 weeks</th></tr>
+  ${rows.map(s=>`<tr class="click" data-store="${s.id}"><td><b>${s.name}</b></td><td>${s.region}</td><td>${tag(s)}</td><td class="n">${euro(s.rev)}</td><td class="n">${pct(s)}</td><td class="n">${s.sales}</td><td class="n">${(s.rev/s.sales).toFixed(2)}</td><td class="n">${s.ret}%</td><td>${spark(s)}</td></tr>`).join('')}</table></div>`;
+},
+C(){ // read top to bottom: the company, then regions
+  if(S.store!==null) return `<p><button data-back>← Weekly report</button></p>${detail(STORES[S.store])}`;
+  const list=attention();
+  return `<div class="card"><h2 style="font-size:19px">Week 51: ${list.length} ${list.length===1?'store needs':'stores need'} attention</h2>
+  ${list.map(s=>`<p class="click" data-store="${s.id}">${tag(s)} <b>${s.name}</b> · ${why(s)} →</p>`).join('')}</div>
+  ${kpis()}<div class="card"><h2>${S.role==='manager'?'My stores':'Company'} revenue by week</h2>${bars(totals(),totalUsual(),150)}</div>
+  ${[...new Set(mine().map(s=>s.region))].map(r=>{const l=mine().filter(s=>s.region===r);return `<h2>${r} <span class="mute">${euro(sum(l,'rev'))}</span></h2><div class="grid">${l.map(s=>`<div class="card click" data-store="${s.id}"><b>${s.name}</b><div>${tag(s)}</div><div class="big">${euro(s.rev)}</div><div>${pct(s)} ${spark(s)}</div></div>`).join('')}</div>`}).join('')}`;
+}};
+
+// ---------- import ----------
+const COLS=[['Filiale','12, 14, 99','Store'],['Bon-Nr','004817','Receipt number'],['Datum','18.12.2026','Date'],['Uhrzeit','14:32','Time'],['Artikel','Hafermilch 1l','Product name'],['Menge','2','Quantity'],['Betrag','3,98','Amount paid, gross'],['Warengruppe','Getränke','Category'],['Kunde','M. Muster','Ignore (removed before upload)']];
+const FIELDS=['Store','Receipt number','Date','Time','Till','Line number','Product number','Product name','Quantity','Unit price','Amount paid, gross','Discount','VAT rate','Category','Payment method','Ignore (removed before upload)'];
+const columns=()=>`<div class="card"><h2>Columns found in kasse-west_KW51.csv</h2><table><tr><th>Column in file</th><th>Example</th><th>Means</th></tr>${COLS.map(([c,e,m])=>`<tr><td><b>${c}</b></td><td>${e}</td><td><select>${FIELDS.map(f=>`<option ${f===m?'selected':''}>${f}</option>`).join('')}</select></td></tr>`).join('')}</table><p class="mute">Filled in from the saved mapping of POS source "Kasse West". All required fields are set.</p></div>`;
+const values=()=>`<div class="card"><h2>Values to assign</h2><table><tr><th>In file</th><th>Rows</th><th>Assign to</th></tr>
+<tr><td>Store 99 <span class="tag gap">unknown</span></td><td>38</td><td><select><option>Choose a store or skip…</option><option>Skip these rows</option>${STORES.map(s=>`<option>${s.name}</option>`).join('')}</select></td></tr>
+<tr><td>Category "Getränke"</td><td>1.204</td><td><select><option>Drinks</option></select></td></tr>
+<tr><td>Category "Aktion" <span class="tag">new</span></td><td>61</td><td><select><option>Uncategorised</option><option>Snacks</option></select></td></tr></table></div>`;
+const REJ=[[214,'12','004902','Amount higher than quantity × unit price'],[388,'14','005113','Date cannot be read: "31.02.2026"'],[771,'12','005540','Line number repeats on this receipt'],[902,'99','—','Store skipped by you (38 rows)']];
+const result=()=>S.offline?`<div class="note"><b>Waiting for Databricks.</b> The warehouse could not be reached (daily quota). The file is saved and will be processed on retry.</div><div class="card"><h2>Checked on this computer</h2>4.210 rows · all required columns found · 1 unreadable date<p class="mute">Duplicates, business rules and final counts come from Databricks.</p><button class="pri" data-online>Retry</button></div>`
+:`<div class="grid"><div class="card"><div class="mute">Rows in file</div><div class="big">4.210</div></div><div class="card"><div class="mute">Accepted</div><div class="big good">4.169</div></div><div class="card"><div class="mute">Rejected</div><div class="big bad">41</div><div class="mute">1,0% · 3 incomplete receipts</div></div></div>
+<div class="card"><h2>Rejected rows</h2><table><tr><th>Row</th><th>Store</th><th>Receipt</th><th>Reason</th></tr>${REJ.filter(r=>S.role!=='manager'||r[1]==='12').map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table><p><button>Download all rejected rows</button> <button data-page="dash" class="pri">See it on the dashboard</button></p></div>`;
+const HIST=[['kasse-west_KW51.csv','Kasse West','26.12. 09:14','4.210','41','Imported'],['nord-export-dez.csv','Nord POS','22.12. 08:02','9.877','0','Imported'],['ost_kw50.csv','Ost Kasse','15.12. 17:40','3.015','212','Imported, check'],['ost_kw49.csv','Ost Kasse','08.12. 17:12','—','—','Failed: no receipt number column']];
+function history(){
+  const h=S.offline?[['kasse-west_KW51.csv','Kasse West','26.12. 09:14','4.210','—','Waiting for Databricks'],...HIST.slice(1)]:HIST;
+  return `<div class="card"><h2>Import history</h2><table><tr><th>File</th><th>POS source</th><th>Uploaded</th><th class="n">Rows</th><th class="n">Rejected</th><th>Status</th></tr>${h.map((r,i)=>`<tr class="click ${S.openImp===i?'sel':''}" data-imp="${i}">${r.map((c,j)=>`<td class="${j===3||j===4?'n':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+const drop=t=>`<div class="drop" data-step="1"><b>${t}</b><div class="mute">CSV export from a till system. Click to pretend.</div></div>`;
+const IMPORT={
+A(){ // one step per screen
+  const n=['1 Upload','2 Columns','3 Stores and categories','4 Result'];
+  const body=[drop('Drop a sales file here')+history(),
+    columns()+'<button data-step="0">Cancel</button> <button class="pri" data-step="2">Continue</button>',
+    values()+'<button data-step="1">Back</button> <button class="pri" data-step="3">Import</button>',
+    result()+'<button data-step="0">Back to history</button>'][S.step];
+  return `<div class="steps">${n.map((x,i)=>`<span class="${i===S.step?'on':''}">${x}</span>`).join('')}</div>${body}`;
+},
+B(){ // history table; the chosen import expands underneath on one page
+  const open=S.step?(S.step<3?`<div class="two">${columns()}${values()}</div><button data-step="0">Cancel</button> <button class="pri" data-step="3">Import</button>`:result()):'';
+  return `<p><button class="pri" data-step="1">+ Upload file</button></p>${history()}${open}`;
+},
+C(){ // files in the left column, the chosen one on the right
+  const body=S.step===0?drop('Drop a sales file here'):S.step<3?`<div class="note">One thing to decide: store 99 is unknown. Everything else was recognised.</div>${values()}<button class="pri" data-step="3">Import</button><details style="margin-top:12px"><summary>Check the 9 detected columns</summary>${columns()}</details>`:result();
+  const files=(S.offline?['Waiting for Databricks']:['Imported']).concat(HIST.slice(1).map(r=>r[5]));
+  return `<div class="split"><div class="card"><p><button class="pri" data-step="0">+ Upload file</button></p>${HIST.map((r,i)=>`<div class="click card" data-imp="${i}"><b>${r[0]}</b><div class="mute">${r[2]} · ${files[i]}</div></div>`).join('')}</div><div>${body}</div></div>`;
+}};
+
+// ---------- shell ----------
+const PAGES=[['dash','Dashboard'],['data','Data & Imports'],['an','Analytics'],['ai','AI Assistant'],['dq','Data Quality'],['set','Settings']];
+const LATER={an:'Comparisons of regions, categories and products over time. Not part of this prototype.',ai:'Arrives in the next phase. The app is complete without it.',dq:'Data gaps and rejected rows across all imports. Question for you: does this need its own screen, or is Data & Imports enough?',set:'Stores (opening days, federal state, closures), users and store grants, categories. Not drawn yet.'};
+function render(){
+  const pages=S.role==='manager'?PAGES.filter(p=>['dash','an','ai','dq'].includes(p[0])):PAGES;
+  if(!pages.some(p=>p[0]===S.page))S.page='dash';
+  if(S.role==='manager'&&S.store>1)S.store=null;
+  nav.innerHTML=`<b>Store Atlas</b><small>${S.role==='manager'?'Store manager · 2 stores':'Organization admin'}</small>`+pages.map(([k,t])=>`<a class="${k===S.page?'on':''}" data-page="${k}">${t}</a>`).join('');
+  const title=PAGES.find(p=>p[0]===S.page)[1];
+  main.innerHTML=`<header><h1>${title}</h1><span class="mute">Rheinkauf GmbH (made up) · data as of 26.12. 09:21</span>${S.page==='dash'&&S.role==='admin'?'<button>↻ Refresh</button>':''}</header>
+  ${S.offline?'<div class="note">Databricks is not reachable. Dashboards show the last checked copy.</div>':''}`+
+  (S.page==='dash'?DASH.A():S.page==='data'?IMPORT.C():`<div class="card">${LATER[S.page]}</div>`);
+  document.body.dataset.d=S.d;
+  bar.innerHTML=LOOKS.map((n,i)=>`<button class="${S.d===i+1?'on':''}" data-look="${i+1}">${i+1} ${n}</button>`).join('')+`<select id="role"><option value="admin">as admin</option><option value="manager" ${S.role==='manager'?'selected':''}>as store manager</option></select><button id="off">Databricks: ${S.offline?'down':'up'}</button>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-page],[data-store],[data-back],[data-step],[data-imp],[data-look],[data-online],#off');
+  if(!t)return;const d=t.dataset;
+  if(d.look)S.d=+d.look;
+  else if(t.id==='off')S.offline=!S.offline;
+  else if('online' in d)S.offline=false;
+  else if(d.page){S.page=d.page;S.store=null;S.step=0}
+  else if(d.store)S.store=+d.store;
+  else if('back' in d)S.store=null;
+  else if(d.step)S.step=+d.step;
+  else if(d.imp){S.openImp=+d.imp;S.step=3}
+  render();
+});
+document.addEventListener('change',e=>{if(e.target.id==='role'){S.role=e.target.value;S.store=null;S.step=0;render()}});
+render();
+</script>
+</body>
+</html>
