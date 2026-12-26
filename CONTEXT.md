@@ -1,0 +1,79 @@
+# Store Atlas
+
+Store Atlas brings the sales files of a retail company's stores together, so the company can compare stores, spot problems and trust the figures. This file fixes the words used for that in the product, the code and the issues.
+
+The existing pipeline still uses older words, such as "transaction" for a receipt line. New work uses the words below.
+
+## Language
+
+### Who and where
+
+**Organization**:
+A retail company that uses Store Atlas. Its data is separate from every other organization's data.
+_Avoid_: Tenant, client, account, company
+
+**Store**:
+One physical shop of an organization.
+_Avoid_: Branch, location, outlet
+
+**Till**:
+One checkout point in a store that prints its own receipt numbers.
+_Avoid_: Register, terminal, POS
+
+### Files
+
+**POS source**:
+A till system whose exports share one file format. A store uses one POS source at a time.
+_Avoid_: POS type, vendor, feed
+
+**Mapping**:
+The rules that translate the columns, store numbers and category names of one POS source into the standard ones.
+_Avoid_: Schema, template, config
+
+**Import**:
+One uploaded file and everything that happened to it.
+_Avoid_: Batch, load, upload job
+
+**Rejected row**:
+A row of an imported file that was left out of the figures, kept with the reason.
+_Avoid_: Error, bad record
+
+### Sales
+
+**Receipt**:
+One checkout at one store, with one or more receipt lines. It is identified by its organization, store, till if known, date and receipt number.
+_Avoid_: Transaction, order, basket
+
+**Receipt line**:
+One product on a receipt, sold or returned.
+_Avoid_: Transaction, item, position
+
+**Incomplete receipt**:
+A receipt that counts in the figures although at least one of its lines was rejected.
+_Avoid_: Partial receipt, broken receipt
+
+**Sale**:
+A receipt with at least one product sold. A receipt that only takes products back is not a sale.
+_Avoid_: Transaction, purchase, order
+
+**Return**:
+A receipt line for a product taken back. Its amount is negative.
+_Avoid_: Refund, cancellation, void
+
+**Category**:
+An entry in an organization's own list of product groups. The category names of every POS source are assigned to it.
+_Avoid_: Product group, department
+
+### Figures
+
+**Revenue**:
+What customers paid, including VAT, after discounts and minus returns.
+_Avoid_: Turnover, gross sales, total amount
+
+**Net revenue**:
+Revenue without VAT, known only for receipt lines whose file states the VAT rate.
+_Avoid_: Net sales
+
+**Average sale value**:
+The amount paid on sales divided by the number of sales. Receipts that only contain returns are left out of both.
+_Avoid_: Average transaction value, average order value, basket size
