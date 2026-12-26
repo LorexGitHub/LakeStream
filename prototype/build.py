@@ -80,7 +80,20 @@ body[data-d="3"]{--font:Bahnschrift,"Segoe UI",system-ui,sans-serif;--bg:#f2f3f3
 /* 4 Navy: the map's direction, calmer */
 body[data-d="4"]{--font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--bg:#f7f8fa;--card:#fff;--ink:#101828;--mute:#667085;--line:#eaecf0;--accent:#2f5bea;--onaccent:#fff;--bar:#c9d6fb;--hot:#2f5bea;--bad:#d92d20;--good:#067647;--warn:#b54708;--chip:#f2f4f7;--hover:#f0f4ff;--r:10px;--pill:20px;--shadow:0 1px 2px #1018280d,0 4px 14px #1018280a;--nav:#0c1530;--navink:#a4aecb;--navstrong:#fff;--navon:#ffffff17;--navonink:#fff}
 
-@media(max-width:800px){.split,.two{grid-template-columns:1fr}[data-d="2"] nav,[data-d="4"] nav{width:120px;padding:14px 6px;font-size:12px}main{padding:14px}}
+/* 5 Atlas: the globe page's look (showcase/site/style.css). Near black, white, one coral red. */
+body[data-d="5"]{color-scheme:dark;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#0a0a0a;--card:#141414;--ink:#f2f2f2;--mute:#949494;--line:#272727;--accent:#fff;--onaccent:#0a0a0a;--bar:#3a3a3a;--hot:#f2f2f2;--bad:#ff5a4f;--good:#f2f2f2;--warn:#ff5a4f;--chip:#242424;--hover:#1e1e1e;--r:10px;--pill:20px;--shadow:none;--nav:#0a0a0a;--navink:#949494;--navstrong:#f2f2f2;--navon:#fff;--navonink:#0a0a0a}
+[data-d="5"] nav{border-right:1px solid var(--line)}
+[data-d="5"] nav a{border-radius:22px;padding:8px 14px}
+[data-d="5"] h1{font-size:22px}
+[data-d="5"] h2{font-size:17px;font-weight:650}
+[data-d="5"] .card{padding:18px 20px}
+[data-d="5"] .big{font-weight:700;font-size:28px}
+[data-d="5"] button,[data-d="5"] select{border-radius:22px}
+[data-d="5"] .card .card{border-color:transparent;background:#1b1b1b;border-radius:8px}
+[data-d="5"] .card .card.sel{border-color:#f2f2f2;background:#242424}
+[data-d="5"] .tag.gap{background:none;border:1px dashed var(--bad)}
+
+@media(max-width:800px){.split,.two{grid-template-columns:1fr}[data-d="2"] nav,[data-d="4"] nav,[data-d="5"] nav{width:120px;padding:14px 6px;font-size:12px}main{padding:14px}}
 '''
 def sub(a, b):
     global h
@@ -89,8 +102,8 @@ def sub(a, b):
 h = re.sub(r'<style>.*?</style>', lambda m: '<style>' + css + '</style>', h, flags=re.S)
 sub('<div class="app">', '<div id="bar"></div><div class="app">')
 sub('\n<div id="bar"></div>\n<script>', '\n<script>')
-sub("v:NAMES[q.get('variant')]?q.get('variant'):'A',", "d:+q.get('design')||1,")
-sub("const NAMES={A:'Attention first',B:'Store table',C:'Weekly report'};", "const LOOKS=['Plain','Operations','Retail','Navy'];")
+sub("v:NAMES[q.get('variant')]?q.get('variant'):'A',", "d:+q.get('design')||5,")
+sub("const NAMES={A:'Attention first',B:'Store table',C:'Weekly report'};", "const LOOKS=['Plain','Operations','Retail','Navy','Atlas (globe)'];")
 sub("""style="${s===sel?'border-color:#4f46e5;background:#f3f4ff':''}\"""", '')
 sub('class="click card" data-store', 'class="click card ${s===sel?\'sel\':\'\'}" data-store')
 sub("'#6d4ae8':'#b9bdf0'", "'var(--hot)':'var(--bar)'")
