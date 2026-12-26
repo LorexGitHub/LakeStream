@@ -16,6 +16,10 @@ _Avoid_: Tenant, client, account, company
 One physical shop of an organization.
 _Avoid_: Branch, location, outlet
 
+**Region**:
+A group of stores that an organization names itself. A store's current region applies to all its figures, past ones included.
+_Avoid_: Area, district, territory
+
 **Till**:
 One checkout point in a store that prints its own receipt numbers.
 _Avoid_: Register, terminal, POS
@@ -77,6 +81,10 @@ _Avoid_: Transaction, purchase, order
 **Return**:
 A receipt line for a product taken back. Its amount is negative.
 _Avoid_: Refund, cancellation, void
+
+**Product**:
+Something sold, as one POS source knows it, by its product number or, without one, its name. The same goods in two POS sources are two products.
+_Avoid_: Article, item, SKU
 
 **Category**:
 An entry in an organization's own list of product groups. The category names of every POS source are assigned to it.
