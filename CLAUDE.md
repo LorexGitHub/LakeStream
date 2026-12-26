@@ -21,7 +21,7 @@ The project was once called LakeStream. The S3 bucket, the volume path and some 
 
 ## Workflow
 
-- A new session starts with a ticket link. Run `/mattpocock-skills:wayfinder` on it: load the map or ticket, claim it, resolve one decision per session. A ticket that is one obvious change skips charting and goes straight to the worktree and PR steps below. If no tracker config exists, run `/setup-matt-pocock-skills`.
+- A new session starts with a ticket link, pasted on its own or with a short note. Call the `wayfinder-ticket` skill on it without asking; it loads `/mattpocock-skills:wayfinder`: load the map or ticket, claim it, resolve one decision per session. A ticket that is one obvious change skips charting and goes straight to the worktree and PR steps below. If no tracker config exists, run `/setup-matt-pocock-skills`.
 - Before changing any file, run `git fetch origin` and create a git worktree on a new branch from `origin/main`. Work only in that worktree, never in the main checkout.
 - If a ticket is ambiguous in a way that changes the design, ask before building. If the ambiguity is minor, take the simplest reading, state the assumption in the PR, and continue.
 
