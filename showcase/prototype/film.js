@@ -5,7 +5,7 @@
 //   NODE_PATH=<node_modules> FFMPEG=<ffmpeg> node showcase/prototype/film.js <tour|loop|reject> <out.mp4> [fps]
 const {chromium} = require("playwright-core"), {spawn} = require("child_process"), fs = require("fs"), path = require("path");
 const [,, cut, out, fpsArg] = process.argv, FPS = Number(fpsArg || 60), SKIP = 60 / FPS, DT = 1000 / 60;
-const LOGO = fs.readFileSync(path.join(__dirname, "marks", (process.env.LOGO || "b") + "-dark.svg"), "utf8").replaceAll('"t"', '"end"').replaceAll("#t)", "#end)");
+const LOGO = fs.readFileSync(path.join(__dirname, "marks", (process.env.LOGO || "a") + "-dark.svg"), "utf8").replaceAll('"t"', '"end"').replaceAll("#t)", "#end)");
 
 function shim() {
   let now = 0, id = 0, queue = new Map(), seed = 7;
@@ -26,7 +26,7 @@ function shim() {
 const overlay = logo => {
   const root = document.createElement("div");
   root.innerHTML = `<style>
-   #f-cap{position:fixed;z-index:50;left:40px;top:34px;max-width:430px;font:650 25px/1.25 system-ui;letter-spacing:-.015em;color:#f2f2f2;text-shadow:0 0 12px #0a0a0a,0 0 4px #0a0a0a;pointer-events:none}
+   #f-cap{position:fixed;z-index:50;left:40px;top:84px;max-width:400px;font:650 25px/1.25 system-ui;letter-spacing:-.015em;color:#f2f2f2;text-shadow:0 0 12px #0a0a0a,0 0 4px #0a0a0a;pointer-events:none}
    #f-cur{position:fixed;z-index:60;left:0;top:0;width:26px;height:26px;pointer-events:none;opacity:0}
    #f-ring{position:fixed;z-index:59;width:44px;height:44px;margin:-22px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
    #f-end{position:fixed;inset:0;z-index:70;background:#0a0a0a;display:grid;place-content:center;justify-items:center;gap:26px;opacity:0;pointer-events:none;font:500 19px system-ui;color:#949494}
@@ -46,7 +46,8 @@ const overlay = logo => {
   await page.evaluate(overlay, LOGO);
   const cdp = await page.context().newCDPSession(page);
   const ff = spawn(process.env.FFMPEG, ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-",
-    "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], {stdio: ["pipe", "inherit", "inherit"]});
+    "-vf", "scale=1920:1080:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+    "-c:v", "libx264", "-preset", "slow", "-crf", "23","-movflags", "+faststart", out], {stdio: ["pipe", "inherit", "inherit"]});
   let n = 0, cur = [900, 760], cap = {text: "", a: 0}, ring = 9, end = 0, endT = 0, showCur = 0, showCurT = 0, scroll = null;
   async function frame() {
     if (cap.next !== undefined) { cap.a -= .1; if (cap.a <= 0) { cap.text = cap.next; delete cap.next; } } else if (cap.a < 1) cap.a = Math.min(1, cap.a + .07);
@@ -57,7 +58,8 @@ const overlay = logo => {
     await page.evaluate(([dt, o]) => {
       const $$ = i => document.getElementById(i);
       $$("f-cap").textContent = o.cap; $$("f-cap").style.opacity = o.a;
-      $$("f-cap").style.left = 40 + dock * document.getElementById("data").offsetWidth + "px";
+      $$("f-cap").style.left = 40 + dock * (document.getElementById("data").offsetWidth - 14) + "px";
+      $$("f-cap").style.maxWidth = 400 - 235 * dock + "px";  // stay clear of the globe beside the panel
       $$("f-cur").style.transform = `translate(${o.cur[0] - 4}px,${o.cur[1] - 2}px)`; $$("f-cur").style.opacity = o.showCur;
       const r = $$("f-ring").style, q = Math.min(1, o.ring); r.left = o.cur[0] + "px"; r.top = o.cur[1] + "px"; r.opacity = (1 - q) * .9; r.transform = `scale(${.3 + q})`;
       $$("f-end").style.opacity = o.end;
@@ -65,7 +67,7 @@ const overlay = logo => {
       __step(dt);
     }, [DT, o]);
     if (n++ % SKIP) return;
-    const {data} = await cdp.send("Page.captureScreenshot", {format: "jpeg", quality: 95});
+    const {data} = await cdp.send("Page.captureScreenshot", {format: "jpeg", quality: 95, clip: {x: 0, y: 0, width: 1280, height: 720, scale: 1.5}});
     if (!ff.stdin.write(Buffer.from(data, "base64"))) await new Promise(r => ff.stdin.once("drain", r));
   }
   const run = async s => { for (let i = 0; i < s * 60; i++) await frame(); };
