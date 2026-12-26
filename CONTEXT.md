@@ -95,3 +95,36 @@ _Avoid_: Net sales
 **Average sale value**:
 The amount paid on sales divided by the number of sales. Receipts that only contain returns are left out of both.
 _Avoid_: Average transaction value, average order value, basket size
+
+### Attention
+
+**Opening day**:
+A day on which a store is expected to sell, according to its usual weekdays, the public holidays of its federal state and its closures.
+_Avoid_: Business day, working day, trading day
+
+**Closure**:
+A planned period in which a store does not open, such as a renovation.
+_Avoid_: Downtime, outage
+
+**Usual week**:
+What a store would normally take on the opening days of a given week, judged from its own recent history.
+_Avoid_: Baseline, forecast, target
+
+**Attention list**:
+The stores that have a sales alert or a data gap in the latest complete week.
+
+**Sales alert**:
+A store's complete week in which revenue is far below the usual week, or the return rate far above what is usual for the store. A week with a data gap has none.
+_Avoid_: Anomaly, warning, incident
+
+**Unusual rise**:
+A store's complete week with revenue far above the usual week. It is shown but does not put the store on the attention list.
+_Avoid_: Positive anomaly, spike
+
+**Data gap**:
+A store's week in which sales data is missing: an opening day without any receipts, or too many rejected rows.
+_Avoid_: Missing data, data error, outage
+
+**Return rate**:
+The value of returned products divided by the value of products sold.
+_Avoid_: Refund rate
